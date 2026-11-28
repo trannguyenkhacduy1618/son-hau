@@ -98,11 +98,11 @@ img{display:block;max-width:100%}
 .gi-char-mask{width:100%;height:150px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
 .gi-char-mask img{max-height:100%;width:auto;transition:transform .3s ease}
 .gi-char:hover .gi-char-mask img{transform:scale(1.06)}
-.gi-char-body{position:relative;z-index:1}
+.gi-char-body{position:relative;z-index:1;flex:1 1 auto;display:flex;flex-direction:column;align-items:center;width:100%}
 .gi-char h3{margin:6px 0 2px;font-family:'Noto Serif Display',Georgia,serif;font-size:16px;letter-spacing:.04em;color:#10205e}
 .gi-char em{display:block;font-style:normal;font-size:10px;letter-spacing:.1em;color:#8a5a16;margin-bottom:8px}
 .gi-char p{margin:0 0 10px;font-size:11px;line-height:1.7;color:#3a4260}
-.gi-char-ch{display:inline-block;padding:3px 9px;border:1px solid rgba(43,73,224,.4);border-radius:2px;font-size:9px;letter-spacing:.12em;color:#2B49E0}
+.gi-char-ch{display:inline-block;margin-top:auto;padding:3px 9px;border:1px solid rgba(43,73,224,.4);border-radius:2px;font-size:9px;letter-spacing:.12em;color:#2B49E0}
 
 /* chapter cards */
 .gi-chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
