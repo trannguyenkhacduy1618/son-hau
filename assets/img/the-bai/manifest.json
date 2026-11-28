@@ -1,0 +1,90 @@
+[
+  {
+    "file": "01-chuong-1-yen-tiec.png",
+    "card": {
+      "w": 288,
+      "h": 454
+    },
+    "px": {
+      "w": 1216,
+      "h": 1880
+    }
+  },
+  {
+    "file": "02-chuong-2-muu-cuu-gia.png",
+    "card": {
+      "w": 288,
+      "h": 454
+    },
+    "px": {
+      "w": 1216,
+      "h": 1880
+    }
+  },
+  {
+    "file": "03-chuong-3-ngon-duoc.png",
+    "card": {
+      "w": 288,
+      "h": 454
+    },
+    "px": {
+      "w": 1216,
+      "h": 1880
+    }
+  },
+  {
+    "file": "04-chuong-4-thanh-san-hau.png",
+    "card": {
+      "w": 288,
+      "h": 454
+    },
+    "px": {
+      "w": 1216,
+      "h": 1880
+    }
+  },
+  {
+    "file": "05-dong-kim-lan.png",
+    "card": {
+      "w": 258,
+      "h": 354
+    },
+    "px": {
+      "w": 1096,
+      "h": 1480
+    }
+  },
+  {
+    "file": "06-ta-on-dinh.png",
+    "card": {
+      "w": 258,
+      "h": 354
+    },
+    "px": {
+      "w": 1096,
+      "h": 1480
+    }
+  },
+  {
+    "file": "07-khuong-linh-ta.png",
+    "card": {
+      "w": 258,
+      "h": 354
+    },
+    "px": {
+      "w": 1096,
+      "h": 1480
+    }
+  },
+  {
+    "file": "08-ta-thien-lang.png",
+    "card": {
+      "w": 258,
+      "h": 354
+    },
+    "px": {
+      "w": 1096,
+      "h": 1480
+    }
+  }
+]

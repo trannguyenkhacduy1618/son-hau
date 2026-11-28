@@ -14,3 +14,6 @@ desktop.ini
 *.log
 *.tmp
 node_modules/
+
+# Trang dựng tạm để xuất ảnh thẻ bài (không đưa lên web)
+_export/
