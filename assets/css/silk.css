@@ -427,6 +427,33 @@ a.tarot .tarot__art img{position:relative;z-index:1}
 .tarot--enemy{border-color:rgba(184,32,28,.5)}
 .tarot--enemy .tarot__num{background:linear-gradient(180deg,#F6BDB6,#B8241A);color:#3E0805}
 
+/* mặt thẻ nhân vật đã vẽ sẵn viền, số La Mã và chân thẻ — dùng luôn làm mặt bài,
+   chú thích đặt dưới để không lồng hai lớp khung */
+.plate-card{display:flex;flex-direction:column}
+.plate-card__face{
+  border-radius:12px;overflow:hidden;
+  box-shadow:0 24px 46px -26px rgba(0,0,0,.95);
+  transition:transform .5s cubic-bezier(.2,.7,.3,1),box-shadow .5s;
+}
+.plate-card__face img{display:block;width:100%;height:auto}
+.plate-card:hover .plate-card__face,
+.plate-card:focus-within .plate-card__face{transform:translateY(-8px);box-shadow:0 34px 60px -24px rgba(0,0,0,1)}
+.plate-card__cap{text-align:center;margin:15px 0 0}
+.plate-card__tag{
+  display:inline-block;padding:3px 9px;border:1px solid rgba(43,73,224,.6);border-radius:1px;
+  font-size:8px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8B9DF5;
+}
+.plate-card--enemy .plate-card__tag{border-color:rgba(184,32,28,.55);color:#E88A80}
+.plate-card__name{
+  margin:10px 0 0;font-family:var(--serif);font-weight:600;
+  font-size:clamp(15px,1.5vw,19px);line-height:1.25;color:#FBF3E4;
+}
+.plate-card__sub{
+  margin:5px 0 0;font-size:8.5px;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:#E3B264;
+}
+.plate-card__note{margin:9px 0 0;font-size:11px;line-height:1.65;color:var(--on-silk-3)}
+
 .tarot-legend{
   display:flex;flex-wrap:wrap;gap:14px 26px;margin:clamp(18px,2.2vw,28px) 0 0;
   font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--on-silk-3);
