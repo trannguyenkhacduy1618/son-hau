@@ -4,91 +4,106 @@
 <meta charset="utf-8">
 <title>Sơn Hậu — Bảng trình bày logo</title>
 <link rel="stylesheet" href="../assets/css/site-fonts.css">
+<link rel="stylesheet" href="../assets/css/fonts.css">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{background:#E7DAC4}
+  html,body{background:#050B52}
   .sheet{
     position:relative;width:1240px;height:920px;margin:0 auto;overflow:hidden;
-    background:#F2E6D2;color:#1D1207;
+    background:#0818A5;color:#F6EFE3;
     font-family:'Be Vietnam Pro',Arial,sans-serif;
     -webkit-font-smoothing:antialiased;
   }
-  .doc-title{position:absolute;left:40px;top:26px;font-size:13px;letter-spacing:.02em;color:#9C8B74}
+  /* hoa văn chìm như các dải lụa trên web */
+  .pattern{
+    position:absolute;inset:0;
+    background-image:url('../assets/img/deco/damask.svg'),url('../assets/img/deco/weave.svg'),url('../assets/img/deco/damask.svg');
+    background-size:760px 760px,24px 24px,1240px 1240px;
+    background-position:0 0,0 0,380px 430px;
+    opacity:.11;mix-blend-mode:screen;
+  }
+  .glow{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(120% 82% at 10% -12%,rgba(67,96,255,.5),transparent 62%),
+      radial-gradient(90% 70% at 94% 110%,rgba(168,21,17,.26),transparent 64%);
+  }
 
-  .label{position:absolute;font-size:15px;letter-spacing:.01em;color:#1D1207}
-  .label b{font-weight:600}
-  .label i{font-style:normal;color:#8A7A64}
+  .doc-title{position:absolute;left:40px;top:26px;font-size:13px;letter-spacing:.02em;color:rgba(246,239,227,.58)}
 
-  .card{position:absolute;background:#FFFBF1;border-radius:6px}
+  .label{position:absolute;font-size:15px;color:#F6EFE3}
+  .label b{font-weight:600;color:#F1D277}
+  .label i{font-style:normal;color:rgba(246,239,227,.45)}
+
+  .card{position:absolute;background:#FBF3E4;border-radius:6px}
 
   /* 01 */
   #s01 .card{left:40px;top:118px;width:150px;height:150px;display:flex;align-items:center;justify-content:center}
   #s01 img{width:auto;height:118px}
 
   /* 02 */
-  #s02 .card{left:450px;top:118px;width:330px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
-  .wm{font-family:'Noto Serif Display',Georgia,serif;font-weight:700;font-size:38px;letter-spacing:.04em;line-height:1;color:#1D1207}
-  .wm span{color:#B8201C}
-  .tag{font-size:8.5px;letter-spacing:.22em;color:#7C6C56}
+  #s02 .card{left:450px;top:118px;width:330px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+  .wm{font-family:'Protest Guerrilla',Impact,sans-serif;font-weight:400;font-size:46px;line-height:1;letter-spacing:.01em;color:#E59423}
+  .tag{font-size:8.5px;letter-spacing:.22em;color:#8A7554}
 
   /* 03 */
   #s03 .card{left:860px;top:118px;width:340px;height:150px;display:flex;align-items:center;justify-content:center}
   #s03 img{height:122px;width:auto}
 
   /* 04 */
-  #s04 .card{left:40px;top:340px;width:118px;height:118px;display:flex;align-items:center;justify-content:center}
+  #s04 .card{left:40px;top:340px;width:118px;height:118px;display:block}
   .gridbox{position:relative;width:118px;height:118px}
   .gridbox img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:88px;width:auto}
   .gridlines{position:absolute;inset:0;
     background-image:
-      repeating-linear-gradient(to right,rgba(29,18,7,.12) 0 1px,transparent 1px 11.8px),
-      repeating-linear-gradient(to bottom,rgba(29,18,7,.12) 0 1px,transparent 1px 11.8px);
-    border:1px solid rgba(29,18,7,.22);border-radius:2px}
-  .gridnum{position:absolute;left:176px;top:340px;font-family:'Noto Serif Display',Georgia,serif;font-weight:700;font-size:38px;line-height:1.1;color:#1D1207}
-  .gridmeta{position:absolute;left:176px;top:392px;width:180px;font-size:11px;line-height:1.75;color:#6B5B4A}
+      repeating-linear-gradient(to right,rgba(31,17,5,.14) 0 1px,transparent 1px 11.8px),
+      repeating-linear-gradient(to bottom,rgba(31,17,5,.14) 0 1px,transparent 1px 11.8px);
+    border:1px solid rgba(31,17,5,.24);border-radius:2px}
+  .gridnum{position:absolute;left:176px;top:340px;font-family:'Noto Serif Display',Georgia,serif;font-weight:700;font-size:38px;line-height:1.1;color:#F1D277}
+  .gridmeta{position:absolute;left:176px;top:392px;width:180px;font-size:11px;line-height:1.75;color:rgba(246,239,227,.72)}
 
   /* 05 */
   .sw-card{position:absolute;left:40px;width:264px;height:116px;border-radius:6px;display:flex;align-items:center;justify-content:center}
   .sw-card img{height:92px;width:auto}
-  #p05a{top:562px;background:#FFFBF1}
-  #p05b{top:690px;background:#081898}
+  #p05a{top:562px;background:#FBF3E4}
+  #p05b{top:690px;background:#0A1FBF;border:1px solid rgba(241,210,119,.4)}
 
-  /* dividers */
-  .vline{position:absolute;top:322px;width:1px;height:566px;background:rgba(29,18,7,.18)}
+  .vline{position:absolute;top:322px;width:1px;height:556px;background:rgba(241,210,119,.26)}
 
   /* 06 */
-  .swatch{position:absolute;left:450px;width:84px;height:84px;border-radius:4px;border:1px solid rgba(29,18,7,.12)}
-  .sw-name{position:absolute;left:556px;font-size:14px;letter-spacing:.06em;font-weight:600;color:#1D1207}
-  .sw-code{position:absolute;left:556px;font-size:10.5px;color:#6B5B4A;letter-spacing:.02em}
+  .swatch{position:absolute;left:450px;width:84px;height:84px;border-radius:4px;border:1px solid rgba(251,243,228,.6)}
+  .sw-name{position:absolute;left:556px;font-size:14px;letter-spacing:.06em;font-weight:600;color:#F6EFE3}
+  .sw-code{position:absolute;left:556px;font-size:10.5px;color:rgba(246,239,227,.62);letter-spacing:.02em}
 
   /* 07 */
-  .type-label{position:absolute;left:860px;font-size:13px;font-weight:600;color:#1D1207}
-  .type-serif{position:absolute;left:860px;font-family:'Noto Serif Display',Georgia,serif;font-weight:700;font-size:44px;line-height:1.05;color:#1D1207}
-  .type-serif em{font-style:normal;color:#B8201C}
-  .type-mid{position:absolute;left:860px;font-family:'Noto Serif Display',Georgia,serif;font-weight:600;font-size:22px;letter-spacing:.12em;color:#1D1207}
-  .type-glyph{position:absolute;left:860px;font-size:12px;letter-spacing:.06em;color:#6B5B4A}
-  .rule{position:absolute;left:860px;width:340px;height:1px;background:rgba(29,18,7,.2)}
-  .type-sans{position:absolute;left:860px;font-size:19px;font-weight:600;color:#1D1207;letter-spacing:.01em}
-  .type-sans-2{position:absolute;left:860px;font-size:13px;font-weight:400;color:#3D2E1C}
+  .type-label{position:absolute;left:860px;font-size:13px;font-weight:600;color:#F1D277}
+  .type-display{position:absolute;left:860px;font-family:'Protest Guerrilla',Impact,sans-serif;font-weight:400;font-size:44px;line-height:1;color:#F1D277;letter-spacing:.01em}
+  .type-glyph{position:absolute;left:860px;font-size:12px;letter-spacing:.06em;color:rgba(246,239,227,.62)}
+  .rule{position:absolute;left:860px;width:340px;height:1px;background:rgba(241,210,119,.26)}
+  .type-sans{position:absolute;left:860px;font-size:19px;font-weight:600;color:#F6EFE3;letter-spacing:.01em}
+  .type-sans-2{position:absolute;left:860px;font-size:13px;font-weight:400;color:rgba(246,239,227,.78)}
 
-  .foot{position:absolute;left:40px;bottom:18px;font-size:9.5px;letter-spacing:.04em;color:#9C8B74}
+  .foot{position:absolute;left:40px;bottom:16px;font-size:9.5px;letter-spacing:.04em;color:rgba(246,239,227,.45)}
 </style>
 </head>
 <body>
 <div class="sheet">
+  <div class="pattern"></div>
+  <div class="glow"></div>
+
   <p class="doc-title">Logo — Sơn Hậu</p>
 
   <!-- 01 -->
   <div id="s01">
     <p class="label" style="left:40px;top:88px"><b>01</b> <i>/</i> Biểu tượng</p>
-    <div class="card"><img src="../assets/img/brand/bieu-tuong-dark.png" alt="Biểu tượng hai mặt nạ"></div>
+    <div class="card"><img src="../assets/img/brand/bieu-tuong-sheet.png" alt="Biểu tượng hai mặt nạ"></div>
   </div>
 
   <!-- 02 -->
   <div id="s02">
     <p class="label" style="left:450px;top:88px"><b>02</b> <i>/</i> Logo chữ</p>
     <div class="card">
-      <div class="wm">SƠN <span>HẬU</span></div>
+      <div class="wm">SƠN HẬU</div>
       <div class="tag">TUỒNG CỔ VIỆT NAM · BEYOND THE MOUNTAIN</div>
     </div>
   </div>
@@ -96,15 +111,15 @@
   <!-- 03 -->
   <div id="s03">
     <p class="label" style="left:860px;top:88px"><b>03</b> <i>/</i> Logo kết hợp</p>
-    <div class="card"><img src="../assets/img/logo-son-hau.png" alt="Logo kết hợp Sơn Hậu"></div>
+    <div class="card"><img src="../assets/img/brand/logo-sheet-dark.png" alt="Logo kết hợp Sơn Hậu"></div>
   </div>
 
   <!-- 04 -->
   <div id="s04">
     <p class="label" style="left:40px;top:310px"><b>04</b> <i>/</i> Lưới cấu trúc</p>
-    <div class="card" style="display:block">
+    <div class="card">
       <div class="gridbox">
-        <img src="../assets/img/brand/bieu-tuong-dark-vuong.png" alt="">
+        <img src="../assets/img/brand/bieu-tuong-sheet-vuong.png" alt="">
         <div class="gridlines"></div>
       </div>
     </div>
@@ -114,8 +129,8 @@
 
   <!-- 05 -->
   <p class="label" style="left:40px;top:522px"><b>05</b> <i>/</i> Logo Dương Bản &amp; Âm Bản</p>
-  <div class="sw-card" id="p05a"><img src="../assets/img/logo-son-hau.png" alt="Logo dương bản"></div>
-  <div class="sw-card" id="p05b"><img src="../assets/img/logo-son-hau-light.png" alt="Logo âm bản"></div>
+  <div class="sw-card" id="p05a"><img src="../assets/img/brand/logo-sheet-dark.png" alt="Logo dương bản"></div>
+  <div class="sw-card" id="p05b"><img src="../assets/img/brand/logo-sheet-light.png" alt="Logo âm bản"></div>
 
   <div class="vline" style="left:428px"></div>
   <div class="vline" style="left:838px"></div>
@@ -123,40 +138,41 @@
   <!-- 06 -->
   <p class="label" style="left:450px;top:310px"><b>06</b> <i>/</i> Bộ Màu</p>
 
-  <div class="swatch" style="top:352px;background:#081898"></div>
+  <div class="swatch" style="top:352px;background:#0818A5"></div>
   <p class="sw-name" style="top:352px">LAM SƠN</p>
-  <p class="sw-code" style="top:378px">#081898 · RGB: 8, 24, 152</p>
+  <p class="sw-code" style="top:378px">#0818A5 · RGB: 8, 24, 165</p>
 
-  <div class="swatch" style="top:458px;background:#B8201C"></div>
-  <p class="sw-name" style="top:458px">ĐỎ SON</p>
-  <p class="sw-code" style="top:484px">#B8201C · RGB: 184, 32, 28</p>
+  <div class="swatch" style="top:448px;background:#A81511"></div>
+  <p class="sw-name" style="top:448px">ĐỎ SON</p>
+  <p class="sw-code" style="top:474px">#A81511 · RGB: 168, 21, 17</p>
 
-  <div class="swatch" style="top:564px;background:#D89838"></div>
-  <p class="sw-name" style="top:564px">VÀNG SON</p>
-  <p class="sw-code" style="top:590px">#D89838 · RGB: 216, 152, 56</p>
+  <div class="swatch" style="top:544px;background:#B8313F"></div>
+  <p class="sw-name" style="top:544px">ĐỎ CÁNH SEN</p>
+  <p class="sw-code" style="top:570px">#B8313F · RGB: 184, 49, 63</p>
 
-  <div class="swatch" style="top:670px;background:#AD843A"></div>
-  <p class="sw-name" style="top:670px">VÀNG CỔ</p>
-  <p class="sw-code" style="top:696px">#AD843A · RGB: 173, 132, 58</p>
+  <div class="swatch" style="top:640px;background:#E59423"></div>
+  <p class="sw-name" style="top:640px">VÀNG SON</p>
+  <p class="sw-code" style="top:666px">#E59423 · RGB: 229, 148, 35</p>
 
-  <div class="swatch" style="top:776px;background:#FBF3E4"></div>
-  <p class="sw-name" style="top:776px">KEM</p>
-  <p class="sw-code" style="top:802px">#FBF3E4 · RGB: 251, 243, 228</p>
+  <div class="swatch" style="top:736px;background:#F1D277"></div>
+  <p class="sw-name" style="top:736px">VÀNG NHẠT</p>
+  <p class="sw-code" style="top:762px">#F1D277 · RGB: 241, 210, 119</p>
+
+  <p class="sw-code" style="top:836px;left:450px;width:330px;color:rgba(246,239,227,.55)">Nét viền &amp; chữ đậm: #1F1105</p>
 
   <!-- 07 -->
   <p class="label" style="left:860px;top:310px"><b>07</b> <i>/</i> Type</p>
 
-  <p class="type-label" style="top:352px">Noto Serif Display</p>
-  <p class="type-serif" style="top:376px">Sơn <em>Hậu</em></p>
-  <p class="type-mid" style="top:440px">SƠN HẬU</p>
-  <p class="type-glyph" style="top:478px">Ầ ĐỔ Ộ Ừ | 0123456789</p>
+  <p class="type-label" style="top:352px">Protest Guerrilla</p>
+  <p class="type-display" style="top:378px">SƠN HẬU</p>
+  <p class="type-glyph" style="top:440px">Ầ ĐỔ Ộ Ừ | 0123456789</p>
 
-  <div class="rule" style="top:516px"></div>
+  <div class="rule" style="top:484px"></div>
 
-  <p class="type-label" style="top:548px">Be Vietnam Pro</p>
-  <p class="type-sans" style="top:574px">Tuồng cổ Việt Nam</p>
-  <p class="type-sans-2" style="top:606px">Bốn gương mặt làm nên vở diễn</p>
-  <p class="type-glyph" style="top:638px">Ầ ĐỔ Ộ Ừ | 0123456789</p>
+  <p class="type-label" style="top:518px">Be Vietnam Pro</p>
+  <p class="type-sans" style="top:544px">Tuồng cổ Việt Nam</p>
+  <p class="type-sans-2" style="top:578px">Bốn gương mặt làm nên vở diễn</p>
+  <p class="type-glyph" style="top:610px">Ầ ĐỔ Ộ Ừ | 0123456789</p>
 
   <p class="foot">Sơn Hậu · Bảng trình bày logo · Bản dựng cho web</p>
 </div>
