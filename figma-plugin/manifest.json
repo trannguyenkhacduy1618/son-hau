@@ -1,0 +1,10 @@
+{
+  "name": "Sơn Hậu — Bộ màn hình",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "networkAccess": {
+    "allowedDomains": ["https://trannguyenkhacduy1618.github.io"],
+    "reasoning": "Tải 26 ảnh màn hình của website Sơn Hậu đã xuất sẵn trên GitHub Pages."
+  }
+}
