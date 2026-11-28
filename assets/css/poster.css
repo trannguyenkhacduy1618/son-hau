@@ -90,6 +90,16 @@
 .p-ticket:hover{transform:scale(1.09) rotate(-1.5deg);filter:drop-shadow(0 0 14px rgba(247,209,103,.8))}
 .p-ticket:focus-visible{outline:2px solid #FFFFFF;outline-offset:4px}
 
+/* Mã QR đối trọng với nút Mua vé: cùng mép đáy, cùng trục dọc với cột ngày diễn */
+.p-qr{
+  position:absolute;left:11.8%;bottom:4.8%;width:11cqw;z-index:3;
+  filter:drop-shadow(0 12px 26px rgba(4,8,30,.7));
+}
+.p-qr img{display:block;width:100%;height:auto}
+/* Chromium vẽ lệch hẳn lớp composited của khối này khi vừa có filter vừa chạy
+   posterFade (khối biến mất dù opacity = 1) → tắt hiệu ứng fade riêng cho QR. */
+.poster-overlay>.p-qr{animation:none}
+
 .poster-scroll{
   margin:0;padding:15px 0 18px;text-align:center;
   font-size:10px;letter-spacing:.32em;color:rgba(247,209,103,.62);
@@ -204,6 +214,7 @@
   .p-title{left:50%;top:auto;bottom:110px;transform:translateX(-50%);font-size:clamp(50px,16.5vw,88px);-webkit-text-stroke:.8px #FFFFFF}
   .p-ticket{top:auto;bottom:20px;left:50%;transform:translateX(-50%);width:58px}
   .p-ticket:hover{transform:translateX(-50%) scale(1.07)}
+  .p-qr{display:none}
   .poster-scroll{display:none}
 }
 @media (max-width:600px){
