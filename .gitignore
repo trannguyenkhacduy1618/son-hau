@@ -17,3 +17,5 @@ node_modules/
 
 # Trang dựng tạm để xuất ảnh thẻ bài (không đưa lên web)
 _export/
+
+.vercel
