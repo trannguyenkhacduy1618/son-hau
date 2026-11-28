@@ -1,14 +1,12 @@
 <svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mặt nạ tuồng Tạ Thiên Lăng">
   <g fill="none" stroke="#2B49E0" stroke-width="5" stroke-linejoin="miter" stroke-linecap="square">
-    <path d="M100 8 L121 35 L112 47 L100 31 L88 47 L79 35 Z"/>
-    <path d="M62 22 L85 52 L77 67 L54 40 Z"/>
-    <path d="M138 22 L115 52 L123 67 L146 40 Z"/>
-    <path d="M100 31 L150 62 L158 121 L138 191 L100 239 L62 191 L42 121 L50 62 Z"/>
-    <path d="M57 104 L92 112 L88 125 L59 118 Z"/>
-    <path d="M143 104 L108 112 L112 125 L141 118 Z"/>
-    <path d="M63 128 L92 134 L88 151 L65 144 Z"/>
-    <path d="M137 128 L108 134 L112 151 L135 144 Z"/>
-    <path d="M100 120 L112 160 L100 187 L88 160 Z"/>
-    <path d="M69 180 L100 207 L131 180 L120 197 L100 215 L80 197 Z"/>
+    <path d="M50 58 L60 8 L60 31 L80 31 L80 8 L120 8 L120 31 L140 31 L140 8 L150 58 Z"/>
+    <path d="M50 58 L42 122 L62 190 L100 238 L138 190 L158 122 L150 58"/>
+    <path d="M54 100 L94 110 L90 126 L56 116 Z"/>
+    <path d="M146 100 L106 110 L110 126 L144 116 Z"/>
+    <path d="M61 132 L94 138 L92 151 L63 144 Z"/>
+    <path d="M139 132 L106 138 L108 151 L137 144 Z"/>
+    <path d="M100 126 L112 168 L100 193 L88 168 Z"/>
+    <path d="M71 186 L100 213 L129 186 L118 200 L100 217 L82 200 Z"/>
   </g>
 </svg>
