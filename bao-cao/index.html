@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sơn Hậu · Bộ ảnh báo cáo 1440×900</title>
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<style>
+  :root{
+    --bg:#0d0a09; --bg2:#15100e; --ink:#f6ecd8; --muted:#b9a58d; --muted2:#8d7b68;
+    --red:#b8201c; --gold:#d3a557; --gold-hi:#f1d9a5; --line:rgba(211,165,87,.22);
+    --serif:'Noto Serif Display',Georgia,"Times New Roman",serif;
+    --sans:'Be Vietnam Pro',system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:var(--gold-hi)}
+  .wrap{max-width:1360px;margin:0 auto;padding:0 28px}
+
+  header.top{position:relative;padding:76px 0 54px;border-bottom:1px solid var(--line);
+    background:radial-gradient(90% 120% at 12% 0%,rgba(184,32,28,.22),transparent 62%),linear-gradient(180deg,#180f0c,var(--bg))}
+  .kicker{margin:0 0 16px;font-size:10.5px;font-weight:700;letter-spacing:.34em;color:var(--gold)}
+  header.top h1{margin:0 0 14px;font-family:var(--serif);font-size:clamp(34px,4.6vw,58px);font-weight:600;line-height:1.08;letter-spacing:.01em}
+  header.top h1 em{font-style:italic;color:var(--gold-hi);font-weight:400}
+  .lead{margin:0;max-width:720px;color:var(--muted);font-size:14px;line-height:1.95}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+  .meta span{padding:6px 13px;border:1px solid var(--line);border-radius:999px;font-size:10.5px;letter-spacing:.14em;color:var(--gold-hi);background:rgba(211,165,87,.06)}
+  .note{margin:24px 0 0;padding:14px 18px;border-left:2px solid var(--red);background:rgba(184,32,28,.07);color:#e6d8c2;font-size:12.5px;line-height:1.85}
+
+  .group{padding:64px 0 8px}
+  .group-head{position:relative;margin:0 0 30px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .group-head h2{margin:0 0 6px;font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.01em}
+  .group-head p{margin:0;color:var(--muted);font-size:13px;line-height:1.8;max-width:760px}
+  .group-count{position:absolute;right:0;bottom:18px;font-size:10px;letter-spacing:.2em;color:var(--gold)}
+
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+  .card{margin:0}
+  .card-btn{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);background:#080606;cursor:zoom-in;overflow:hidden;transition:border-color .3s,transform .3s}
+  .card-btn img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.3,1),filter .4s}
+  .card-btn:hover{border-color:var(--gold);transform:translateY(-3px)}
+  .card-btn:hover img{transform:scale(1.02);filter:brightness(1.05)}
+  .card-no{position:absolute;top:10px;left:10px;z-index:2;padding:3px 9px;border-radius:999px;background:rgba(8,6,6,.82);border:1px solid rgba(211,165,87,.4);font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--gold-hi)}
+  .card-zoom{position:absolute;right:10px;bottom:10px;z-index:2;padding:4px 10px;border-radius:999px;background:rgba(8,6,6,.8);border:1px solid rgba(211,165,87,.32);font-size:9px;letter-spacing:.16em;color:var(--gold-hi);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+  .card-btn:hover .card-zoom,.card-btn:focus-visible .card-zoom{opacity:1;transform:none}
+  figcaption{margin:11px 0 0;padding-left:12px;border-left:1px solid var(--red);font-size:11.5px;line-height:1.7;color:var(--muted)}
+  figcaption b{color:var(--gold);margin-right:6px;font-weight:700}
+
+  footer{margin-top:70px;padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted2);font-size:11.5px;line-height:1.9}
+  footer b{color:var(--gold-hi)}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:26px;background:rgba(4,3,3,.96);backdrop-filter:blur(6px)}
+  .lb.is-open{display:grid}
+  .lb figure{margin:0;max-width:min(1440px,96vw)}
+  .lb img{display:block;width:100%;height:auto;max-height:82vh;object-fit:contain;border:1px solid rgba(211,165,87,.3);background:#000}
+  .lb figcaption{margin-top:12px;font-size:12px;color:var(--muted)}
+  .lb-close,.lb-prev,.lb-next{position:fixed;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(20,12,10,.9);color:var(--gold-hi);font-size:17px;cursor:pointer;display:grid;place-items:center}
+  .lb-close{top:20px;right:20px}
+  .lb-prev{left:20px;top:50%;transform:translateY(-50%)}
+  .lb-next{right:20px;top:50%;transform:translateY(-50%)}
+  .lb-close:hover,.lb-prev:hover,.lb-next:hover{border-color:var(--gold);background:rgba(211,165,87,.14)}
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr}
+    .group-count{position:static;display:inline-block;margin-top:8px}
+  }
+  @media print{
+    body{background:#fff;color:#111}
+    header.top,.group-head,.card-no,.card-zoom{background:none;color:#111}
+    .grid{grid-template-columns:1fr;gap:0}
+    .card{break-inside:avoid;page-break-after:always}
+    .card-btn{border:0}
+    .card-btn img{aspect-ratio:auto}
+    figcaption{color:#333;border-color:#999}
+    .lb,.meta{display:none}
+    a{color:#111}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">SƠN HẬU · TUỒNG VIỆT NAM</p>
+    <h1>Bộ ảnh báo cáo<br><em>toàn bộ giao diện 1440 × 900</em></h1>
+    <p class="lead">Bộ ảnh chụp trực tiếp từ website đang chạy, mỗi ảnh đúng tỉ lệ khung 1440 × 900 pixel. Ảnh được chụp theo từng khối nội dung của trang chủ, trang mua vé, trang giới thiệu và toàn bộ các màn hình của visual novel, theo đúng thứ tự trình bày khi người xem cuộn trang.</p>
+    <div class="meta">
+      <span>46 ẢNH</span>
+      <span>1440 × 900 PX</span>
+      <span>PNG · KHÔNG NÉN</span>
+      <span>4 TRANG</span>
+    </div>
+    <p class="note"><b>Ghi chú khi trình bày:</b> ảnh chụp ở trạng thái tĩnh, đã tắt hiệu ứng chuyển động để khung hình không bị nhoè. Với các khối nội dung dài hơn một màn hình, ảnh được chụp thành nhiều phần liên tiếp và ghi rõ “phần 1/3, 2/3…”. Ảnh chụp màn hình visual novel dùng dữ liệu chơi thật: lần chơi đầu chỉ mở Chương I, sau khi chạm một kết thúc thì Chương II–IV mới mở khoá.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="group">
+    <header class="group-head">
+      <h2>Trang chủ · index.html</h2>
+      <p>Poster bìa, mở đầu, vở diễn, nghệ thuật, nhân vật, hành trình quảng bá, mua vé, visual novel và chân trang.</p>
+      <span class="group-count">17 ảnh</span>
+    </header>
+    <div class="grid">
+      <figure class="card" data-i="0">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 1: Trang chủ · poster bìa · y=0">
+          <img src="slides/01-trang-chu-poster-bia.png" alt="Trang chủ · poster bìa · y=0" loading="lazy" decoding="async">
+          <span class="card-no">01</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>01</b> Trang chủ · poster bìa · y=0</figcaption>
+      </figure>
+      <figure class="card" data-i="1">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 2: Mở đầu (phần 1/2) · y=991">
+          <img src="slides/02-mo-dau-1.png" alt="Mở đầu (phần 1/2) · y=991" loading="lazy" decoding="async">
+          <span class="card-no">02</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>02</b> Mở đầu (phần 1/2) · y=991</figcaption>
+      </figure>
+      <figure class="card" data-i="2">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 3: Mở đầu (phần 2/2) · y=1467">
+          <img src="slides/03-mo-dau-2.png" alt="Mở đầu (phần 2/2) · y=1467" loading="lazy" decoding="async">
+          <span class="card-no">03</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>03</b> Mở đầu (phần 2/2) · y=1467</figcaption>
+      </figure>
+      <figure class="card" data-i="3">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 4: Vở diễn · cốt truyện (phần 1/2) · y=2367">
+          <img src="slides/04-vo-dien-cot-truyen-1.png" alt="Vở diễn · cốt truyện (phần 1/2) · y=2367" loading="lazy" decoding="async">
+          <span class="card-no">04</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>04</b> Vở diễn · cốt truyện (phần 1/2) · y=2367</figcaption>
+      </figure>
+      <figure class="card" data-i="4">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 5: Vở diễn · cốt truyện (phần 2/2) · y=3027">
+          <img src="slides/05-vo-dien-cot-truyen-2.png" alt="Vở diễn · cốt truyện (phần 2/2) · y=3027" loading="lazy" decoding="async">
+          <span class="card-no">05</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>05</b> Vở diễn · cốt truyện (phần 2/2) · y=3027</figcaption>
+      </figure>
+      <figure class="card" data-i="5">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 6: Nghệ thuật tuồng (phần 1/2) · y=3927">
+          <img src="slides/06-nghe-thuat-tuong-1.png" alt="Nghệ thuật tuồng (phần 1/2) · y=3927" loading="lazy" decoding="async">
+          <span class="card-no">06</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>06</b> Nghệ thuật tuồng (phần 1/2) · y=3927</figcaption>
+      </figure>
+      <figure class="card" data-i="6">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 7: Nghệ thuật tuồng (phần 2/2) · y=4207">
+          <img src="slides/07-nghe-thuat-tuong-2.png" alt="Nghệ thuật tuồng (phần 2/2) · y=4207" loading="lazy" decoding="async">
+          <span class="card-no">07</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>07</b> Nghệ thuật tuồng (phần 2/2) · y=4207</figcaption>
+      </figure>
+      <figure class="card" data-i="7">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 8: Bốn chương · bộ thẻ tarot (phần 1/2) · y=5106">
+          <img src="slides/08-bon-chuong-bo-the-tarot-1.png" alt="Bốn chương · bộ thẻ tarot (phần 1/2) · y=5106" loading="lazy" decoding="async">
+          <span class="card-no">08</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>08</b> Bốn chương · bộ thẻ tarot (phần 1/2) · y=5106</figcaption>
+      </figure>
+      <figure class="card" data-i="8">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 9: Bốn chương · bộ thẻ tarot (phần 2/2) · y=5915">
+          <img src="slides/09-bon-chuong-bo-the-tarot-2.png" alt="Bốn chương · bộ thẻ tarot (phần 2/2) · y=5915" loading="lazy" decoding="async">
+          <span class="card-no">09</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>09</b> Bốn chương · bộ thẻ tarot (phần 2/2) · y=5915</figcaption>
+      </figure>
+      <figure class="card" data-i="9">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 10: Bốn nhân vật · thẻ tarot (phần 1/2) · y=6816">
+          <img src="slides/10-bon-nhan-vat-the-tarot-1.png" alt="Bốn nhân vật · thẻ tarot (phần 1/2) · y=6816" loading="lazy" decoding="async">
+          <span class="card-no">10</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>10</b> Bốn nhân vật · thẻ tarot (phần 1/2) · y=6816</figcaption>
+      </figure>
+      <figure class="card" data-i="10">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 11: Bốn nhân vật · thẻ tarot (phần 2/2) · y=7424">
+          <img src="slides/11-bon-nhan-vat-the-tarot-2.png" alt="Bốn nhân vật · thẻ tarot (phần 2/2) · y=7424" loading="lazy" decoding="async">
+          <span class="card-no">11</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>11</b> Bốn nhân vật · thẻ tarot (phần 2/2) · y=7424</figcaption>
+      </figure>
+      <figure class="card" data-i="11">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 12: Hành trình quảng bá (phần 1/2) · y=8324">
+          <img src="slides/12-hanh-trinh-quang-ba-1.png" alt="Hành trình quảng bá (phần 1/2) · y=8324" loading="lazy" decoding="async">
+          <span class="card-no">12</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>12</b> Hành trình quảng bá (phần 1/2) · y=8324</figcaption>
+      </figure>
+      <figure class="card" data-i="12">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 13: Hành trình quảng bá (phần 2/2) · y=9124">
+          <img src="slides/13-hanh-trinh-quang-ba-2.png" alt="Hành trình quảng bá (phần 2/2) · y=9124" loading="lazy" decoding="async">
+          <span class="card-no">13</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>13</b> Hành trình quảng bá (phần 2/2) · y=9124</figcaption>
+      </figure>
+      <figure class="card" data-i="13">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 14: Đăng ký mua vé · y=10024">
+          <img src="slides/14-dang-ky-mua-ve.png" alt="Đăng ký mua vé · y=10024" loading="lazy" decoding="async">
+          <span class="card-no">14</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>14</b> Đăng ký mua vé · y=10024</figcaption>
+      </figure>
+      <figure class="card" data-i="14">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 15: Visual novel · y=10670">
+          <img src="slides/15-visual-novel.png" alt="Visual novel · y=10670" loading="lazy" decoding="async">
+          <span class="card-no">15</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>15</b> Visual novel · y=10670</figcaption>
+      </figure>
+      <figure class="card" data-i="15">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 16: Nguồn tham khảo &amp; chân trang · y=11120">
+          <img src="slides/16-nguon-tham-khao-chan-trang.png" alt="Nguồn tham khảo &amp; chân trang · y=11120" loading="lazy" decoding="async">
+          <span class="card-no">16</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>16</b> Nguồn tham khảo &amp; chân trang · y=11120</figcaption>
+      </figure>
+      <figure class="card" data-i="16">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 17: Mua vé · đầu trang · y=84">
+          <img src="slides/17-mua-ve-dau-trang.png" alt="Mua vé · đầu trang · y=84" loading="lazy" decoding="async">
+          <span class="card-no">17</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>17</b> Mua vé · đầu trang · y=84</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="group">
+    <header class="group-head">
+      <h2>Trang mua vé · mua-ve.html</h2>
+      <p>Đầu trang, sơ đồ chỗ ngồi tương tác, lịch diễn trong tuần và biểu mẫu đặt vé.</p>
+      <span class="group-count">7 ảnh</span>
+    </header>
+    <div class="grid">
+      <figure class="card" data-i="17">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 18: Sơ đồ chỗ ngồi (phần 1/2) · y=632">
+          <img src="slides/18-so-do-cho-ngoi-1.png" alt="Sơ đồ chỗ ngồi (phần 1/2) · y=632" loading="lazy" decoding="async">
+          <span class="card-no">18</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>18</b> Sơ đồ chỗ ngồi (phần 1/2) · y=632</figcaption>
+      </figure>
+      <figure class="card" data-i="18">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 19: Sơ đồ chỗ ngồi (phần 2/2) · y=823">
+          <img src="slides/19-so-do-cho-ngoi-2.png" alt="Sơ đồ chỗ ngồi (phần 2/2) · y=823" loading="lazy" decoding="async">
+          <span class="card-no">19</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>19</b> Sơ đồ chỗ ngồi (phần 2/2) · y=823</figcaption>
+      </figure>
+      <figure class="card" data-i="19">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 20: Lịch diễn trong tuần · y=1723">
+          <img src="slides/20-lich-dien-trong-tuan.png" alt="Lịch diễn trong tuần · y=1723" loading="lazy" decoding="async">
+          <span class="card-no">20</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>20</b> Lịch diễn trong tuần · y=1723</figcaption>
+      </figure>
+      <figure class="card" data-i="20">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 21: Biểu mẫu đặt vé (phần 1/2) · y=2283">
+          <img src="slides/21-bieu-mau-dat-ve-1.png" alt="Biểu mẫu đặt vé (phần 1/2) · y=2283" loading="lazy" decoding="async">
+          <span class="card-no">21</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>21</b> Biểu mẫu đặt vé (phần 1/2) · y=2283</figcaption>
+      </figure>
+      <figure class="card" data-i="21">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 22: Biểu mẫu đặt vé (phần 2/2) · y=2539">
+          <img src="slides/22-bieu-mau-dat-ve-2.png" alt="Biểu mẫu đặt vé (phần 2/2) · y=2539" loading="lazy" decoding="async">
+          <span class="card-no">22</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>22</b> Biểu mẫu đặt vé (phần 2/2) · y=2539</figcaption>
+      </figure>
+      <figure class="card" data-i="22">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 23: Mua vé · chân trang · y=2615">
+          <img src="slides/23-mua-ve-chan-trang.png" alt="Mua vé · chân trang · y=2615" loading="lazy" decoding="async">
+          <span class="card-no">23</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>23</b> Mua vé · chân trang · y=2615</figcaption>
+      </figure>
+      <figure class="card" data-i="23">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 24: Giới thiệu · đầu trang · y=69">
+          <img src="slides/24-gioi-thieu-dau-trang.png" alt="Giới thiệu · đầu trang · y=69" loading="lazy" decoding="async">
+          <span class="card-no">24</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>24</b> Giới thiệu · đầu trang · y=69</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="group">
+    <header class="group-head">
+      <h2>Trang giới thiệu · gioi-thieu.html</h2>
+      <p>Tóm tắt vở tuồng, bốn nhân vật và bốn chương của game.</p>
+      <span class="group-count">4 ảnh</span>
+    </header>
+    <div class="grid">
+      <figure class="card" data-i="24">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 25: Về vở tuồng · y=618">
+          <img src="slides/25-ve-vo-tuong.png" alt="Về vở tuồng · y=618" loading="lazy" decoding="async">
+          <span class="card-no">25</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>25</b> Về vở tuồng · y=618</figcaption>
+      </figure>
+      <figure class="card" data-i="25">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 26: Nhân vật · y=1086">
+          <img src="slides/26-nhan-vat.png" alt="Nhân vật · y=1086" loading="lazy" decoding="async">
+          <span class="card-no">26</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>26</b> Nhân vật · y=1086</figcaption>
+      </figure>
+      <figure class="card" data-i="26">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 27: Bốn chương game · y=1619">
+          <img src="slides/27-bon-chuong-game.png" alt="Bốn chương game · y=1619" loading="lazy" decoding="async">
+          <span class="card-no">27</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>27</b> Bốn chương game · y=1619</figcaption>
+      </figure>
+      <figure class="card" data-i="27">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 28: Visual novel · màn hình đầu (lần đầu chơi)">
+          <img src="slides/28-vn-man-hinh-dau.png" alt="Visual novel · màn hình đầu (lần đầu chơi)" loading="lazy" decoding="async">
+          <span class="card-no">28</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>28</b> Visual novel · màn hình đầu (lần đầu chơi)</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="group">
+    <header class="group-head">
+      <h2>Visual novel · visual-novel.html</h2>
+      <p>Màn hình đầu, khoá chương, sân khấu bốn hồi, lựa chọn rẽ nhánh, màn hình kết thúc và các bảng tra cứu.</p>
+      <span class="group-count">18 ảnh</span>
+    </header>
+    <div class="grid">
+      <figure class="card" data-i="28">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 29: Chọn chương · lần đầu chỉ mở Chương I, ba chương còn lại khoá">
+          <img src="slides/29-vn-chon-chuong-khoa.png" alt="Chọn chương · lần đầu chỉ mở Chương I, ba chương còn lại khoá" loading="lazy" decoding="async">
+          <span class="card-no">29</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>29</b> Chọn chương · lần đầu chỉ mở Chương I, ba chương còn lại khoá</figcaption>
+      </figure>
+      <figure class="card" data-i="29">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 30: Chương I · sân khấu cung điện, một nhân vật và hộp thoại">
+          <img src="slides/30-vn-san-khau-01-mot-nguoi.png" alt="Chương I · sân khấu cung điện, một nhân vật và hộp thoại" loading="lazy" decoding="async">
+          <span class="card-no">30</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>30</b> Chương I · sân khấu cung điện, một nhân vật và hộp thoại</figcaption>
+      </figure>
+      <figure class="card" data-i="30">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 31: Chương I · hai nhân vật đối đầu, quay mặt vào nhau">
+          <img src="slides/31-vn-san-khau-02-doi-dau.png" alt="Chương I · hai nhân vật đối đầu, quay mặt vào nhau" loading="lazy" decoding="async">
+          <span class="card-no">31</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>31</b> Chương I · hai nhân vật đối đầu, quay mặt vào nhau</figcaption>
+      </figure>
+      <figure class="card" data-i="31">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 32: Chương I · cảnh ba nhân vật">
+          <img src="slides/32-vn-san-khau-03-ba-nguoi.png" alt="Chương I · cảnh ba nhân vật" loading="lazy" decoding="async">
+          <span class="card-no">32</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>32</b> Chương I · cảnh ba nhân vật</figcaption>
+      </figure>
+      <figure class="card" data-i="32">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 33: Lựa chọn rẽ nhánh · bộ đếm 0/11">
+          <img src="slides/33-vn-lua-chon.png" alt="Lựa chọn rẽ nhánh · bộ đếm 0/11" loading="lazy" decoding="async">
+          <span class="card-no">33</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>33</b> Lựa chọn rẽ nhánh · bộ đếm 0/11</figcaption>
+      </figure>
+      <figure class="card" data-i="33">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 34: Màn hình kết thúc · thống kê và các nút điều hướng">
+          <img src="slides/34-vn-ket-thuc.png" alt="Màn hình kết thúc · thống kê và các nút điều hướng" loading="lazy" decoding="async">
+          <span class="card-no">34</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>34</b> Màn hình kết thúc · thống kê và các nút điều hướng</figcaption>
+      </figure>
+      <figure class="card" data-i="34">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 35: Chọn chương · đã mở khoá toàn bộ sau khi chạm một kết thúc">
+          <img src="slides/35-vn-chon-chuong-mo-khoa.png" alt="Chọn chương · đã mở khoá toàn bộ sau khi chạm một kết thúc" loading="lazy" decoding="async">
+          <span class="card-no">35</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>35</b> Chọn chương · đã mở khoá toàn bộ sau khi chạm một kết thúc</figcaption>
+      </figure>
+      <figure class="card" data-i="35">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 36: Lựa chọn đã chơi được đánh dấu ✓ kèm nhánh sẽ dẫn tới">
+          <img src="slides/36-vn-lua-chon-danh-dau.png" alt="Lựa chọn đã chơi được đánh dấu ✓ kèm nhánh sẽ dẫn tới" loading="lazy" decoding="async">
+          <span class="card-no">36</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>36</b> Lựa chọn đã chơi được đánh dấu ✓ kèm nhánh sẽ dẫn tới</figcaption>
+      </figure>
+      <figure class="card" data-i="36">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 37: Chương II · sân khấu ngục tối">
+          <img src="slides/37-vn-san-khau-04-prison.png" alt="Chương II · sân khấu ngục tối" loading="lazy" decoding="async">
+          <span class="card-no">37</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>37</b> Chương II · sân khấu ngục tối</figcaption>
+      </figure>
+      <figure class="card" data-i="37">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 38: Chương III · sân khấu đèo núi">
+          <img src="slides/38-vn-san-khau-05-mountain.png" alt="Chương III · sân khấu đèo núi" loading="lazy" decoding="async">
+          <span class="card-no">38</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>38</b> Chương III · sân khấu đèo núi</figcaption>
+      </figure>
+      <figure class="card" data-i="38">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 39: Chương IV · sân khấu cổng thành">
+          <img src="slides/39-vn-san-khau-06-fortress.png" alt="Chương IV · sân khấu cổng thành" loading="lazy" decoding="async">
+          <span class="card-no">39</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>39</b> Chương IV · sân khấu cổng thành</figcaption>
+      </figure>
+      <figure class="card" data-i="39">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 40: Chương IV · cao trào — sân khấu trận chiến">
+          <img src="slides/40-vn-san-khau-07-battle.png" alt="Chương IV · cao trào — sân khấu trận chiến" loading="lazy" decoding="async">
+          <span class="card-no">40</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>40</b> Chương IV · cao trào — sân khấu trận chiến</figcaption>
+      </figure>
+      <figure class="card" data-i="40">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 41: Chương IV · ngai vàng — đại điện lúc kết vở">
+          <img src="slides/41-vn-san-khau-08-throne.png" alt="Chương IV · ngai vàng — đại điện lúc kết vở" loading="lazy" decoding="async">
+          <span class="card-no">41</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>41</b> Chương IV · ngai vàng — đại điện lúc kết vở</figcaption>
+      </figure>
+      <figure class="card" data-i="41">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 42: Bảng nhân vật · thứ tự ghép ảnh trái → phải">
+          <img src="slides/42-vn-modal-nhan-vat.png" alt="Bảng nhân vật · thứ tự ghép ảnh trái → phải" loading="lazy" decoding="async">
+          <span class="card-no">42</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>42</b> Bảng nhân vật · thứ tự ghép ảnh trái → phải</figcaption>
+      </figure>
+      <figure class="card" data-i="42">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 43: Bảng tư liệu &amp; nguồn tham khảo">
+          <img src="slides/43-vn-modal-tu-lieu.png" alt="Bảng tư liệu &amp; nguồn tham khảo" loading="lazy" decoding="async">
+          <span class="card-no">43</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>43</b> Bảng tư liệu &amp; nguồn tham khảo</figcaption>
+      </figure>
+      <figure class="card" data-i="43">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 44: Danh sách 7 kết thúc đã mở">
+          <img src="slides/44-vn-modal-ket-thuc.png" alt="Danh sách 7 kết thúc đã mở" loading="lazy" decoding="async">
+          <span class="card-no">44</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>44</b> Danh sách 7 kết thúc đã mở</figcaption>
+      </figure>
+      <figure class="card" data-i="44">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 45: Bộ đếm và danh sách nhánh đã đi">
+          <img src="slides/45-vn-modal-lua-chon.png" alt="Bộ đếm và danh sách nhánh đã đi" loading="lazy" decoding="async">
+          <span class="card-no">45</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>45</b> Bộ đếm và danh sách nhánh đã đi</figcaption>
+      </figure>
+      <figure class="card" data-i="45">
+        <button class="card-btn" type="button" aria-label="Mở ảnh 46: Lịch sử thoại">
+          <img src="slides/46-vn-modal-lich-su.png" alt="Lịch sử thoại" loading="lazy" decoding="async">
+          <span class="card-no">46</span>
+          <span class="card-zoom">XEM LỚN ⤢</span>
+        </button>
+        <figcaption><b>46</b> Lịch sử thoại</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Nguồn ảnh tư liệu trong website:</b> các ảnh chụp nghề tuồng được tải từ Wikimedia Commons, ghi rõ tác giả và giấy phép (CC BY-SA 3.0, CC BY-SA 4.0, public domain) ngay dưới mỗi khung ảnh trên trang chủ.</p>
+    <p>Bộ ảnh này phục vụ mục đích học tập, chụp từ bản dựng cục bộ của website.</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn">
+  <button class="lb-close" type="button" id="lbClose" aria-label="Đóng">✕</button>
+  <button class="lb-prev" type="button" id="lbPrev" aria-label="Ảnh trước">‹</button>
+  <button class="lb-next" type="button" id="lbNext" aria-label="Ảnh sau">›</button>
+  <figure>
+    <img id="lbImg" src="" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</div>
+
+<script>
+var SLIDES = [{"f": "01-trang-chu-poster-bia.png", "n": "Trang chủ · poster bìa · y=0"}, {"f": "02-mo-dau-1.png", "n": "Mở đầu (phần 1/2) · y=991"}, {"f": "03-mo-dau-2.png", "n": "Mở đầu (phần 2/2) · y=1467"}, {"f": "04-vo-dien-cot-truyen-1.png", "n": "Vở diễn · cốt truyện (phần 1/2) · y=2367"}, {"f": "05-vo-dien-cot-truyen-2.png", "n": "Vở diễn · cốt truyện (phần 2/2) · y=3027"}, {"f": "06-nghe-thuat-tuong-1.png", "n": "Nghệ thuật tuồng (phần 1/2) · y=3927"}, {"f": "07-nghe-thuat-tuong-2.png", "n": "Nghệ thuật tuồng (phần 2/2) · y=4207"}, {"f": "08-bon-chuong-bo-the-tarot-1.png", "n": "Bốn chương · bộ thẻ tarot (phần 1/2) · y=5106"}, {"f": "09-bon-chuong-bo-the-tarot-2.png", "n": "Bốn chương · bộ thẻ tarot (phần 2/2) · y=5915"}, {"f": "10-bon-nhan-vat-the-tarot-1.png", "n": "Bốn nhân vật · thẻ tarot (phần 1/2) · y=6816"}, {"f": "11-bon-nhan-vat-the-tarot-2.png", "n": "Bốn nhân vật · thẻ tarot (phần 2/2) · y=7424"}, {"f": "12-hanh-trinh-quang-ba-1.png", "n": "Hành trình quảng bá (phần 1/2) · y=8324"}, {"f": "13-hanh-trinh-quang-ba-2.png", "n": "Hành trình quảng bá (phần 2/2) · y=9124"}, {"f": "14-dang-ky-mua-ve.png", "n": "Đăng ký mua vé · y=10024"}, {"f": "15-visual-novel.png", "n": "Visual novel · y=10670"}, {"f": "16-nguon-tham-khao-chan-trang.png", "n": "Nguồn tham khảo & chân trang · y=11120"}, {"f": "17-mua-ve-dau-trang.png", "n": "Mua vé · đầu trang · y=84"}, {"f": "18-so-do-cho-ngoi-1.png", "n": "Sơ đồ chỗ ngồi (phần 1/2) · y=632"}, {"f": "19-so-do-cho-ngoi-2.png", "n": "Sơ đồ chỗ ngồi (phần 2/2) · y=823"}, {"f": "20-lich-dien-trong-tuan.png", "n": "Lịch diễn trong tuần · y=1723"}, {"f": "21-bieu-mau-dat-ve-1.png", "n": "Biểu mẫu đặt vé (phần 1/2) · y=2283"}, {"f": "22-bieu-mau-dat-ve-2.png", "n": "Biểu mẫu đặt vé (phần 2/2) · y=2539"}, {"f": "23-mua-ve-chan-trang.png", "n": "Mua vé · chân trang · y=2615"}, {"f": "24-gioi-thieu-dau-trang.png", "n": "Giới thiệu · đầu trang · y=69"}, {"f": "25-ve-vo-tuong.png", "n": "Về vở tuồng · y=618"}, {"f": "26-nhan-vat.png", "n": "Nhân vật · y=1086"}, {"f": "27-bon-chuong-game.png", "n": "Bốn chương game · y=1619"}, {"f": "28-vn-man-hinh-dau.png", "n": "Visual novel · màn hình đầu (lần đầu chơi)"}, {"f": "29-vn-chon-chuong-khoa.png", "n": "Chọn chương · lần đầu chỉ mở Chương I, ba chương còn lại khoá"}, {"f": "30-vn-san-khau-01-mot-nguoi.png", "n": "Chương I · sân khấu cung điện, một nhân vật và hộp thoại"}, {"f": "31-vn-san-khau-02-doi-dau.png", "n": "Chương I · hai nhân vật đối đầu, quay mặt vào nhau"}, {"f": "32-vn-san-khau-03-ba-nguoi.png", "n": "Chương I · cảnh ba nhân vật"}, {"f": "33-vn-lua-chon.png", "n": "Lựa chọn rẽ nhánh · bộ đếm 0/11"}, {"f": "34-vn-ket-thuc.png", "n": "Màn hình kết thúc · thống kê và các nút điều hướng"}, {"f": "35-vn-chon-chuong-mo-khoa.png", "n": "Chọn chương · đã mở khoá toàn bộ sau khi chạm một kết thúc"}, {"f": "36-vn-lua-chon-danh-dau.png", "n": "Lựa chọn đã chơi được đánh dấu ✓ kèm nhánh sẽ dẫn tới"}, {"f": "37-vn-san-khau-04-prison.png", "n": "Chương II · sân khấu ngục tối"}, {"f": "38-vn-san-khau-05-mountain.png", "n": "Chương III · sân khấu đèo núi"}, {"f": "39-vn-san-khau-06-fortress.png", "n": "Chương IV · sân khấu cổng thành"}, {"f": "40-vn-san-khau-07-battle.png", "n": "Chương IV · cao trào — sân khấu trận chiến"}, {"f": "41-vn-san-khau-08-throne.png", "n": "Chương IV · ngai vàng — đại điện lúc kết vở"}, {"f": "42-vn-modal-nhan-vat.png", "n": "Bảng nhân vật · thứ tự ghép ảnh trái → phải"}, {"f": "43-vn-modal-tu-lieu.png", "n": "Bảng tư liệu & nguồn tham khảo"}, {"f": "44-vn-modal-ket-thuc.png", "n": "Danh sách 7 kết thúc đã mở"}, {"f": "45-vn-modal-lua-chon.png", "n": "Bộ đếm và danh sách nhánh đã đi"}, {"f": "46-vn-modal-lich-su.png", "n": "Lịch sử thoại"}];
+var idx = 0;
+var lb = document.getElementById('lb');
+var lbImg = document.getElementById('lbImg');
+var lbCap = document.getElementById('lbCap');
+function show(i){
+  idx = (i + SLIDES.length) % SLIDES.length;
+  var s = SLIDES[idx];
+  lbImg.src = 'slides/' + s.f;
+  lbImg.alt = s.n;
+  lbCap.textContent = String(idx + 1).padStart(2, '0') + ' · ' + s.n;
+  lb.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+}
+function close(){
+  lb.classList.remove('is-open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.card').forEach(function(c){
+  c.querySelector('.card-btn').addEventListener('click', function(){
+    show(parseInt(c.getAttribute('data-i'), 10));
+  });
+});
+document.getElementById('lbClose').addEventListener('click', close);
+document.getElementById('lbPrev').addEventListener('click', function(){ show(idx - 1); });
+document.getElementById('lbNext').addEventListener('click', function(){ show(idx + 1); });
+lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
+document.addEventListener('keydown', function(e){
+  if (!lb.classList.contains('is-open')) return;
+  if (e.key === 'Escape') close();
+  if (e.key === 'ArrowLeft') show(idx - 1);
+  if (e.key === 'ArrowRight') show(idx + 1);
+});
+</script>
+</body>
+</html>

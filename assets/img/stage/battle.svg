@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="b-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#030720"/><stop offset=".45" stop-color="#0A1870"/><stop offset=".8" stop-color="#3E0805"/><stop offset="1" stop-color="#1A0705"/>
+    </linearGradient>
+    <radialGradient id="b-fire" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#F3CE8C" stop-opacity=".9"/><stop offset=".45" stop-color="#D63A2C" stop-opacity=".5"/><stop offset="1" stop-color="#982018" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="b-smoke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1A0705" stop-opacity=".9"/><stop offset="1" stop-color="#1A0705" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="b-hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A1024"/><stop offset="1" stop-color="#02040F"/>
+    </linearGradient>
+    <g id="b-ember"><circle r="2.4" fill="#F3CE8C"/></g>
+    <g id="b-spear">
+      <path d="M0 0v-54" stroke="#02040F" stroke-width="5"/>
+      <path d="M0 -54l6 -14-6 -8-6 8z" fill="#02040F"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#b-sky)"/>
+
+  <!-- khói -->
+  <path d="M0 0h1600v340c-220 90-420 40-620 96-260 72-520 8-980 96z" fill="url(#b-smoke)" opacity=".8"/>
+
+  <!-- trăng mờ -->
+  <circle cx="1180" cy="176" r="150" fill="#F3CE8C" opacity=".05"/>
+  <circle cx="1180" cy="176" r="84" fill="#F8E2B8" opacity=".42"/>
+  <path d="M1096 176a84 84 0 0 0 168 0 84 84 0 0 1-168 0z" fill="#0A1870" opacity=".35"/>
+
+  <!-- đồi + thành xa -->
+  <path d="M0 520c180-70 320-40 470-10 150 30 260-40 420-30 170 10 300 60 470 30 90-16 170-40 240-30v420H0z" fill="url(#b-hill)"/>
+  <g opacity=".95">
+    <path d="M980 470h420v130H980z" fill="#050C3E"/>
+    <path d="M980 470h22v-26h22v26h22v-26h22v26h22v-26h22v26h22v-26h22v26h22v-26h22v26h22v-26h22v26h22v-26h22v26h22v-26h22v26h22v-26h22v26" fill="#050C3E"/>
+    <path d="M1000 470v-84h44v84zM1336 470v-84h44v84z" fill="#040A33"/>
+    <path d="M1000 386h44l-8-14h-28zM1336 386h44l-8-14h-28z" fill="#7A110B"/>
+    <path d="M1160 600v-64a40 40 0 0 1 80 0v64z" fill="#02040F"/>
+    <circle cx="1200" cy="520" r="90" fill="url(#b-fire)" opacity=".55"/>
+  </g>
+
+  <!-- tháp công thành -->
+  <g>
+    <path d="M286 760 300 330h120l14 430z" fill="#0A1024" stroke="#1A0705" stroke-width="3"/>
+    <path d="M300 330h120l-14-26H314z" fill="#02040F"/>
+    <path d="M298 400h124M296 470h128M294 540h132M292 610h136M290 680h140" stroke="#1A0705" stroke-width="3"/>
+    <path d="M420 380 560 340v40L420 420z" fill="#02040F"/>
+    <path d="M560 360v-16M560 380v16" stroke="#02040F" stroke-width="4"/>
+    <path d="M300 760 420 380" stroke="#1A0705" stroke-width="3" opacity=".6"/>
+    <path d="M420 760 300 380" stroke="#1A0705" stroke-width="3" opacity=".6"/>
+    <!-- thang -->
+    <path d="M470 760 512 470M520 760 562 470" stroke="#1A0705" stroke-width="4"/>
+    <path d="M482 700h68M488 650h62M494 600h56M500 550h50M506 500h44" stroke="#1A0705" stroke-width="3"/>
+  </g>
+
+  <!-- cọc chông + lính -->
+  <g>
+    <use href="#b-spear" x="120" y="760"/><use href="#b-spear" x="180" y="790"/>
+    <use href="#b-spear" x="700" y="770"/><use href="#b-spear" x="760" y="800"/>
+    <use href="#b-spear" x="1420" y="770"/><use href="#b-spear" x="1480" y="795"/>
+    <g fill="#02040F">
+      <path d="M210 800c0-26 12-42 26-42s26 16 26 42z"/><circle cx="236" cy="748" r="13"/>
+      <path d="M330 812c0-24 11-38 24-38s24 14 24 38z"/><circle cx="354" cy="764" r="12"/>
+      <path d="M860 806c0-24 11-38 24-38s24 14 24 38z"/><circle cx="884" cy="758" r="12"/>
+      <path d="M1290 818c0-26 12-42 26-42s26 16 26 42z"/><circle cx="1316" cy="766" r="13"/>
+    </g>
+  </g>
+
+  <!-- lửa cháy -->
+  <g>
+    <circle cx="520" cy="700" r="170" fill="url(#b-fire)" opacity=".55"/>
+    <g fill="#D63A2C">
+      <path d="M520 660c18 24 30 40 30 58a30 30 0 0 1-60 0c0-18 12-34 30-58z" opacity=".9"/>
+      <path d="M488 690c11 15 18 25 18 36a18 18 0 0 1-36 0c0-11 7-21 18-36z" opacity=".75"/>
+      <path d="M552 686c11 15 18 25 18 36a18 18 0 0 1-36 0c0-11 7-21 18-36z" opacity=".75"/>
+    </g>
+    <path d="M520 700c8 11 13 19 13 27a13 13 0 0 1-26 0c0-8 5-16 13-27z" fill="#F3CE8C"/>
+    <!-- giỏ lửa -->
+    <path d="M472 742h96l-12 22h-72z" fill="#1A0705" stroke="#3E0805" stroke-width="2"/>
+    <path d="M484 764v22M516 764v26M548 764v22" stroke="#1A0705" stroke-width="5"/>
+    <path d="M470 742h100" stroke="#D89838" stroke-width="2" opacity=".5"/>
+    <!-- cổng thành cháy -->
+    <circle cx="1200" cy="600" r="120" fill="url(#b-fire)" opacity=".5"/>
+    <g fill="#D63A2C">
+      <path d="M1200 556c14 19 23 31 23 45a23 23 0 0 1-46 0c0-14 9-26 23-45z" opacity=".9"/>
+      <path d="M1174 580c9 12 15 20 15 29a15 15 0 0 1-30 0c0-9 6-17 15-29z" opacity=".7"/>
+      <path d="M1226 578c9 12 15 20 15 29a15 15 0 0 1-30 0c0-9 6-17 15-29z" opacity=".7"/>
+    </g>
+    <path d="M1200 596c6 8 10 14 10 20a10 10 0 0 1-20 0c0-6 4-12 10-20z" fill="#F3CE8C"/>
+  </g>
+
+  <!-- cột khói -->
+  <g fill="#1A0705" opacity=".55">
+    <path d="M1160 500c-30-60 10-90 40-120 20-20 10-50-10-70h60c24 30 20 60 0 84-24 28-40 46-30 106z"/>
+    <path d="M1300 500c-20-50 10-80 34-104 16-16 8-40-8-58h48c20 24 16 50 0 70-20 24-34 40-26 92z"/>
+  </g>
+  <!-- tàn lửa -->
+  <g opacity=".85">
+    <use href="#b-ember" x="260" y="470"/><use href="#b-ember" x="420" y="520"/><use href="#b-ember" x="600" y="430"/>
+    <use href="#b-ember" x="760" y="500"/><use href="#b-ember" x="900" y="420"/><use href="#b-ember" x="1080" y="470"/>
+    <use href="#b-ember" x="1240" y="520"/><use href="#b-ember" x="1380" y="440"/><use href="#b-ember" x="1500" y="500"/>
+  </g>
+
+  <!-- nền đất -->
+  <path d="M0 800h1600v100H0z" fill="#02040F"/>
+  <path d="M0 800h1600" stroke="#3E0805" stroke-width="3" opacity=".8"/>
+  <rect width="1600" height="900" fill="none" stroke="#02040F" stroke-width="60" opacity=".5"/>
+</svg>

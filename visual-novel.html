@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sơn Hậu — Visual Novel 4 chương | Tuồng cổ Việt Nam</title>
+<meta name="description" content="Visual novel 2D bốn chương theo cốt truyện tuồng Sơn Hậu (San Hậu): Đổng Kim Lân, Khương Linh Tá, Tạ Ôn Đình, Tạ Thiên Lăng, với sân khấu chuyển động, hộp thoại và lựa chọn phương án.">
+<link rel="stylesheet" href="assets/css/site-fonts.css">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/vn.css">
+</head>
+<body>
+<div class="vn-app">
+
+  <div class="vn-backdrop" aria-hidden="true"></div>
+  <div class="vn-vignette" aria-hidden="true"></div>
+  <div class="vn-dust" aria-hidden="true"></div>
+
+  <!-- ==================== TITLE SCREEN ==================== -->
+  <section class="vn-title" id="titleScreen" aria-labelledby="vnTitle">
+    <div class="vn-title-inner">
+      <p class="vn-eyebrow">TUỒNG CỔ VIỆT NAM · TRẢI NGHIỆM TƯƠNG TÁC</p>
+      <img class="vn-logo-img" src="assets/img/logo-son-hau-light.png" width="247" height="342" alt="Sơn Hậu — biểu trưng hai mặt nạ tuồng">
+      <h1 class="vn-logo" id="vnTitle">SƠN HẬU</h1>
+      <p class="vn-sub">SAN HẬU · VISUAL NOVEL 4 CHƯƠNG</p>
+      <p class="vn-lead">Một tích tuồng hư cấu, một đêm cứu giá, một ngọn đuốc giữa rừng.<br>
+        Bốn chương, bốn nhân vật — mỗi chương một bố cục sân khấu.</p>
+
+      <div class="vn-roster-strip" aria-label="Bốn nhân vật theo thứ tự trái sang phải">
+        <div class="vn-roster-item">
+          <img src="assets/img/vn/char-1-dong-kim-lan.png" alt="Đổng Kim Lân, mặt đỏ, áo xanh lam, cầm đao">
+          <strong>ĐỔNG KIM LÂN</strong><span>01 · Tướng trung thần</span>
+        </div>
+        <div class="vn-roster-item">
+          <img src="assets/img/vn/char-2-ta-on-dinh.png" alt="Tạ Ôn Đình, mặt trắng vẽ đen, râu đen, cầm giáo">
+          <strong>TẠ ÔN ĐÌNH</strong><span>02 · Em thái sư</span>
+        </div>
+        <div class="vn-roster-item">
+          <img src="assets/img/vn/char-3-khuong-linh-ta.png" alt="Khương Linh Tá, mặt đỏ, áo đỏ, mão đỏ">
+          <strong>KHƯƠNG LINH TÁ</strong><span>03 · Bạn cùng Lân</span>
+        </div>
+        <div class="vn-roster-item">
+          <img src="assets/img/vn/char-4-ta-thien-lang.png" alt="Tạ Thiên Lăng, râu đen, áo đen viền vàng, giơ kiếm">
+          <strong>TẠ THIÊN LĂNG</strong><span>04 · Thái sư</span>
+        </div>
+      </div>
+
+      <div class="vn-title-actions">
+        <button class="vn-plaque" type="button" id="btnStart">BẮT ĐẦU CÂU CHUYỆN</button>
+        <button class="vn-plaque" type="button" id="btnContinue" hidden>TIẾP TỤC ĐANG DỞ</button>
+        <button class="vn-plaque vn-plaque-ghost" type="button" data-open="endings">BẢNG KẾT THÚC</button>
+        <button class="vn-plaque vn-plaque-ghost" type="button" data-open="sources">TƯ LIỆU &amp; NGUỒN</button>
+      </div>
+
+      <p class="vn-title-note">Minh hoạ giao diện · lời thoại là chuyển ngữ kịch tính hoá, khung sự kiện đối chiếu từ
+        <a href="index.html#tl-1">[1] Wikipedia tiếng Việt</a> và
+        <a href="index.html#tl-2">[2] Vietnam News</a>. Không phải sản phẩm diễn xướng chính thức.</p>
+      <a class="vn-title-home" href="index.html">← Về trang giới thiệu Sơn Hậu</a>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER HUB ==================== -->
+  <section class="vn-chapters" id="chapterScreen" hidden aria-labelledby="chapterHubTitle">
+    <div class="vn-chapters-inner">
+      <p class="vn-eyebrow">BỐN CHƯƠNG · BỐN BỐI CẢNH SÂN KHẤU</p>
+      <h2 class="vn-chapters-title" id="chapterHubTitle">CHỌN CHƯƠNG</h2>
+      <p class="vn-chapters-sub">Lần chơi đầu chỉ mở <strong>Chương I</strong>. Mở một kết thúc bất kỳ để mở khoá Chương II–IV, rồi có thể nhảy tới chương nào cũng được.</p>
+
+      <div class="vn-chapter-grid" id="chapterGrid">
+        <button class="vn-chapter-card" type="button" data-chapter="1" id="chuong-1">
+          <span class="vn-ch-num">CHƯƠNG I</span>
+          <img src="assets/img/tarot/ch-1.svg" alt="">
+          <strong>YẾN TIỆC</strong>
+          <em>Tạ Thiên Lăng · Tạ Ôn Đình</em>
+          <span class="vn-ch-scene">Sân khấu cung điện</span>
+          <span class="vn-ch-found" hidden></span>
+        </button>
+        <button class="vn-chapter-card" type="button" data-chapter="2" id="chuong-2">
+          <span class="vn-ch-lock" hidden>KHOÁ</span>
+          <span class="vn-ch-num">CHƯƠNG II</span>
+          <img src="assets/img/tarot/ch-2.svg" alt="">
+          <strong>MƯU CỨU GIÁ</strong>
+          <em>Đổng Kim Lân · Khương Linh Tá</em>
+          <span class="vn-ch-scene">Ngục tối · đêm mưa</span>
+          <span class="vn-ch-found" hidden></span>
+        </button>
+        <button class="vn-chapter-card" type="button" data-chapter="3" id="chuong-3">
+          <span class="vn-ch-lock" hidden>KHOÁ</span>
+          <span class="vn-ch-num">CHƯƠNG III</span>
+          <img src="assets/img/tarot/ch-3.svg" alt="">
+          <strong>NGỌN ĐUỐC</strong>
+          <em>Khương Linh Tá</em>
+          <span class="vn-ch-scene">Đèo núi · rừng sâu</span>
+          <span class="vn-ch-found" hidden></span>
+        </button>
+        <button class="vn-chapter-card" type="button" data-chapter="4" id="chuong-4">
+          <span class="vn-ch-lock" hidden>KHOÁ</span>
+          <span class="vn-ch-num">CHƯƠNG IV</span>
+          <img src="assets/img/tarot/ch-4.svg" alt="">
+          <strong>THÀNH SAN HẬU</strong>
+          <em>Đổng Kim Lân · Tạ Thiên Lăng</em>
+          <span class="vn-ch-scene">Cổng thành · ngày thắng trận</span>
+          <span class="vn-ch-found" hidden></span>
+        </button>
+      </div>
+
+      <p class="vn-chapters-note" id="chapterNote" aria-live="polite"></p>
+      <p class="vn-hub-hint">Phím tắt: <kbd>1</kbd>–<kbd>4</kbd> chọn chương · <kbd>Esc</kbd> về màn hình đầu</p>
+
+      <div class="vn-chapters-actions">
+        <button class="vn-plaque" type="button" id="btnPlayAll">CHƠI LIÊN TỤC TỪ CHƯƠNG I</button>
+        <button class="vn-plaque vn-plaque-ghost" type="button" id="btnChapterBack">← VỀ MÀN HÌNH ĐẦU</button>
+        <a class="vn-plaque vn-plaque-ghost" href="mua-ve.html">ĐĂNG KÝ MUA VÉ →</a>
+      </div>
+      <p class="vn-title-note">Bốn chương bám khung sự kiện có chú thích [1]–[2]; thoại là chuyển ngữ kịch tính hoá, không phải nguyên văn kịch bản tuồng.</p>
+    </div>
+  </section>
+
+  <!-- ==================== GAME SCREEN ==================== -->
+  <section class="vn-game" id="gameScreen" hidden aria-label="Màn hình chơi visual novel">
+    <header class="vn-hud">
+      <a class="vn-hud-home" href="index.html">← Trang giới thiệu</a>
+      <div class="vn-hud-title"><img src="assets/img/logo-son-hau-light.png" alt="" width="18" height="25"><strong>SƠN HẬU</strong><span>· VISUAL NOVEL</span></div>
+      <div class="vn-hud-right">
+        <button type="button" class="vn-choice-counter" id="choiceCounter" data-open="picks" aria-live="polite">Lựa chọn: 0/11</button>
+        <nav class="vn-hud-actions" aria-label="Tiện ích">
+          <button type="button" id="btnHub">Chương</button>
+          <button type="button" data-open="roster">Nhân vật</button>
+          <button type="button" data-open="sources">Tư liệu</button>
+          <button type="button" data-open="endings">Kết thúc</button>
+          <button type="button" data-open="history">Lịch sử</button>
+        </nav>
+      </div>
+    </header>
+
+    <p class="vn-chapter" id="chapterLabel">MỞ ĐẦU</p>
+
+    <div class="vn-stage theme-court" id="stage">
+      <div class="vn-scene-bg" id="sceneBg" aria-hidden="true"></div>
+      <div class="vn-arch" aria-hidden="true"></div>
+      <div class="vn-curtain vn-curtain-l" aria-hidden="true"></div>
+      <div class="vn-curtain vn-curtain-r" aria-hidden="true"></div>
+      <div class="vn-stage-fx" aria-hidden="true">
+        <span class="vn-beam vn-beam-a"></span>
+        <span class="vn-beam vn-beam-b"></span>
+      </div>
+      <div class="vn-scene-title" id="sceneTitle"></div>
+      <div class="vn-stage-glow" aria-hidden="true"></div>
+      <div class="vn-cast" id="cast" aria-hidden="true"></div>
+      <div class="vn-footlights" aria-hidden="true"></div>
+
+      <div class="vn-overlay">
+        <div class="vn-choices" id="choices" hidden role="group" aria-label="Lựa chọn phương án"></div>
+
+        <div class="vn-dialogue-row">
+          <div class="vn-portrait" id="portrait" aria-hidden="true"><span>山<br>後</span></div>
+          <div class="vn-dialogue" id="dialogue" role="button" tabindex="0" aria-label="Hộp thoại, bấm để tiếp tục">
+            <p class="vn-nameplate" id="nameplate">DẪN CHUYỆN</p>
+            <p class="vn-text" id="dialogueText" aria-live="polite"></p>
+            <p class="vn-fact" id="dialogueFact" hidden></p>
+            <span class="vn-continue" id="continueHint" aria-hidden="true">▼</span>
+          </div>
+        </div>
+
+        <div class="vn-toolbar">
+          <button type="button" id="btnBack">◂ Lùi</button>
+          <button type="button" id="btnAuto">Tự động</button>
+          <button type="button" id="btnSkip">Chuyển nhanh ▸</button>
+          <button type="button" id="btnRestart">Lại từ đầu</button>
+          <span class="vn-progress" id="progressLabel"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== ENDING SCREEN ==================== -->
+    <div class="vn-ending" id="endingScreen" hidden role="dialog" aria-modal="true" aria-labelledby="endingTitle">
+      <div class="vn-ending-card">
+        <p class="vn-ending-kicker" id="endingKicker"></p>
+        <h2 class="vn-ending-title" id="endingTitle"></h2>
+        <div class="vn-ending-rule" aria-hidden="true"></div>
+        <p class="vn-ending-lead" id="endingLead"></p>
+        <div class="vn-ending-body" id="endingBody"></div>
+        <p class="vn-ending-note" id="endingNote"></p>
+        <div class="vn-ending-stats" id="endingStats"></div>
+        <div class="vn-ending-actions">
+          <button class="vn-plaque" type="button" id="endingRetry">CHƠI LẠI CHƯƠNG NÀY</button>
+          <button class="vn-plaque vn-plaque-ghost" type="button" id="endingOthers">CÁC KẾT THÚC KHÁC</button>
+          <button class="vn-plaque vn-plaque-ghost" type="button" id="endingHub">MỤC LỤC CHƯƠNG</button>
+          <a class="vn-plaque vn-plaque-ghost" href="mua-ve.html">ĐĂNG KÝ MUA VÉ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODALS ==================== -->
+  <div class="vn-modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="vn-modal-card">
+      <div class="vn-modal-head">
+        <h2 id="modalTitle"></h2>
+        <button type="button" id="modalClose" aria-label="Đóng">✕</button>
+      </div>
+      <div class="vn-modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+</div>
+<script src="assets/js/vn.js"></script>
+</body>
+</html>

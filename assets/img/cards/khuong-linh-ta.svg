@@ -1,0 +1,12 @@
+<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mặt nạ tuồng Khương Linh Tá">
+  <g fill="none" stroke="#2B49E0" stroke-width="5" stroke-linejoin="miter" stroke-linecap="square">
+    <path d="M69 6 L131 6 L139 40 L61 40 Z"/>
+    <path d="M79 6 L79 27 L121 27 L121 6"/>
+    <path d="M100 40 L150 64 L158 122 L138 190 L100 238 L62 190 L42 122 L50 64 Z"/>
+    <path d="M57 112 L94 120 L90 141 L59 130 Z"/>
+    <path d="M143 112 L106 120 L110 141 L141 130 Z"/>
+    <path d="M100 128 L111 167 L100 191 L89 167 Z"/>
+    <path d="M74 186 L100 211 L126 186"/>
+    <path d="M40 60 L160 210"/>
+  </g>
+</svg>

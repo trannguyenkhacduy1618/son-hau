@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 96" fill="none"
+     stroke="#000" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter">
+  <!-- Dải hoa văn: sóng bậc thang (lặp 48px) + ô trám + chấm, nối liền hai mép -->
+  <path d="M0 76 H24 V28 H48 V76 H72 V28 H96 V76 H120 V28 H144 V76 H168 V28 H192 V76 H216 V28 H240 V76 H264 V28 H288 V76 H312 V28 H336 V76 H360 V28 H384 V76 H408 V28 H432 V76 H456 V28 H480 V76"/>
+  <path d="M0 12 H480"/>
+  <path d="M0 90 H480"/>
+  <g stroke-width="2.5">
+    <path d="M12 44 L20 52 L12 60 L4 52 Z"/>
+    <path d="M60 44 L68 52 L60 60 L52 52 Z"/>
+    <path d="M108 44 L116 52 L108 60 L100 52 Z"/>
+    <path d="M156 44 L164 52 L156 60 L148 52 Z"/>
+    <path d="M204 44 L212 52 L204 60 L196 52 Z"/>
+    <path d="M252 44 L260 52 L252 60 L244 52 Z"/>
+    <path d="M300 44 L308 52 L300 60 L292 52 Z"/>
+    <path d="M348 44 L356 52 L348 60 L340 52 Z"/>
+    <path d="M396 44 L404 52 L396 60 L388 52 Z"/>
+    <path d="M444 44 L452 52 L444 60 L436 52 Z"/>
+  </g>
+</svg>

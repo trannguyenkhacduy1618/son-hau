@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1030">
+<meta name="description" content="Trang đặt vé minh hoạ cho ấn phẩm giới thiệu vở tuồng cổ Sơn Hậu (San Hậu), với sơ đồ chỗ ngồi tương tác. Ngày giờ, địa điểm, sơ đồ và giá vé là dữ liệu giả định.">
+<title>Mua vé &amp; chọn chỗ (minh hoạ) | Sơn Hậu — Tuồng Việt Nam</title>
+<link rel="stylesheet" href="assets/css/site-fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/poster.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Sơn Hậu — về trang bìa">
+      <span class="brand-seal" aria-hidden="true">山<br>後</span>
+      <span class="brand-text"><strong>SƠN HẬU</strong><small>TUỒNG CỔ VIỆT NAM · TƯ LIỆU</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
+      <a class="nav-link" href="index.html#gioi-thieu">Mở đầu</a>
+      <a class="nav-link" href="index.html#vo-dien">Vở diễn</a>
+      <a class="nav-link" href="index.html#nghe-thuat">Nghệ thuật</a>
+      <a class="nav-link" href="index.html#nhan-vat">Nhân vật</a>
+      <a class="nav-link" href="index.html#hanh-trinh">Hành trình</a>
+      <a class="nav-link" href="#chon-cho">Sơ đồ ghế</a>
+      <a class="nav-link" href="visual-novel.html">Visual novel</a>
+      <a href="#dat-ve" class="btn btn-gold nav-cta">Giữ chỗ</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Mở menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main class="ticket-main">
+
+  <section class="ticket-hero" aria-labelledby="ticketTitle">
+    <div class="container ticket-hero-inner">
+      <p class="eyebrow"><span class="eyebrow-line"></span>ĐẶT VÉ · TUỒNG CỔ VIỆT NAM</p>
+      <h1 id="ticketTitle">MUA VÉ <em>SƠN HẬU</em></h1>
+      <p class="lead">Trang đặt vé <strong>minh hoạ</strong> cho ấn phẩm giới thiệu vở tuồng cổ Sơn Hậu (San Hậu). Hãy thử chọn ghế trên sơ đồ khán phòng như rạp chiếu phim; ngày giờ, địa điểm, sơ đồ và giá vé đều là dữ liệu giả định — không phải thông báo suất diễn chính thức.</p>
+      <a href="#chon-cho" class="btn btn-red">Mở sơ đồ chỗ ngồi →</a>
+    </div>
+  </section>
+
+  <section class="seat-section" id="chon-cho" aria-labelledby="chonchoTitle">
+    <div class="container">
+      <p class="section-label"><span>01</span> CHỌN CHỖ</p>
+      <div class="seat-head">
+        <div>
+          <h2 class="h2" id="chonchoTitle">Sơ đồ khán phòng <em>minh hoạ</em></h2>
+          <p class="seat-disclaimer">Sơ đồ, hàng ghế, khu vực giá và ghế “đã giữ” là <strong>dữ liệu giả định</strong>, không phải mặt bằng của một nhà hát có thật. Nhãn “cửa sinh / cửa tử” mượn cách gọi hai bên sân khấu tuồng được ghi nhận trong Wikipedia tiếng Việt.<sup class="cite"><a href="index.html#tl-3">[3]</a></sup> Chọn tối đa 6 ghế để thử luồng đặt vé.</p>
+        </div>
+        <div class="seat-rules">
+          <strong>Cách thử</strong>
+          <ul>
+            <li>Bấm ghế trống để chọn, bấm lại để bỏ chọn.</li>
+            <li>Dùng Tab để focus, mũi tên để đi trong sơ đồ.</li>
+            <li>Ghế màu xám đã bị khoá; không thể chọn.</li>
+            <li>Danh sách ghế và tạm tính tự động đi xuống biểu mẫu.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="seat-layout">
+        <div class="seat-map-panel">
+          <p class="seat-scroll-hint">← Vuốt ngang để xem hết 14 ghế →</p>
+          <div class="seat-map-scroll" tabindex="0" role="region" aria-label="Sơ đồ chỗ ngồi; cuộn ngang trên màn hình hẹp" aria-describedby="seatHelp">
+            <div class="seat-map-inner">
+              <div class="stage-wrap">
+                <div class="stage-entrance">CỬA TỬ</div>
+                <div class="stage"><strong>SÂN KHẤU</strong><small>HƯỚNG NHÌN TỪ KHÁN GIẢ</small></div>
+                <div class="stage-entrance">CỬA SINH</div>
+              </div>
+              <div class="seat-grid" id="seatMap" role="grid" aria-label="Sơ đồ chỗ ngồi minh hoạ: 8 hàng, mỗi hàng 14 ghế" aria-rowcount="8" aria-colcount="14"></div>
+            </div>
+          </div>
+          <noscript><p class="seat-map-note">Sơ đồ tương tác cần bật JavaScript trên trình duyệt.</p></noscript>
+
+          <div class="seat-legend" aria-label="Chú giải sơ đồ ghế">
+            <span class="legend-item"><i class="legend-seat z-vang" aria-hidden="true"></i> Khu Vàng · 350.000 ₫</span>
+            <span class="legend-item"><i class="legend-seat z-bac" aria-hidden="true"></i> Khu Bạc · 250.000 ₫</span>
+            <span class="legend-item"><i class="legend-seat z-dong" aria-hidden="true"></i> Khu Đồng · 150.000 ₫</span>
+            <span class="legend-item"><i class="legend-seat is-selected" aria-hidden="true"></i> Đang chọn</span>
+            <span class="legend-item"><i class="legend-seat is-occupied" aria-hidden="true"></i> Đã giữ</span>
+          </div>
+          <p class="seat-map-note" id="seatHelp">Mỗi lần thử tối đa <strong>6 ghế</strong>. Rê chuột hoặc focus vào một ghế để xem hàng, số ghế, khu vực và trạng thái. Số thứ tự ghế chỉ để minh hoạ giao diện.</p>
+        </div>
+
+        <aside class="seat-selection" aria-labelledby="selectionTitle">
+          <p class="selection-kicker">DANH SÁCH GHẾ</p>
+          <h3 id="selectionTitle">Ghế đã chọn <span id="seatCountBadge">0/6</span></h3>
+          <p class="seat-status" id="seatStatus" role="status" aria-live="polite">Chưa chọn ghế nào.</p>
+          <div class="seat-chips" id="seatChips" aria-label="Các ghế đã chọn, bấm dấu × để bỏ"></div>
+          <p class="seat-empty" id="seatEmpty">Chạm vào một ghế trống trên sơ đồ để bắt đầu.</p>
+          <p class="seat-breakdown" id="seatBreakdown">Chưa có ghế nào.</p>
+          <p class="seat-info" id="seatInfo" aria-live="polite">Thông tin ghế sẽ hiện ở đây khi bạn rê chuột hoặc focus bằng bàn phím.</p>
+          <div class="seat-total"><span>TẠM TÍNH</span><strong id="mapTotal">0 ₫</strong></div>
+          <button class="seat-clear" id="clearSeats" type="button" disabled>Xoá tất cả ghế đã chọn</button>
+          <a class="seat-form-link" href="#dat-ve">Đi tới thông tin giữ chỗ ↓</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LỊCH DIỄN THEO TUẦN ============ -->
+  <section class="schedule-section" id="lich-dien" aria-labelledby="scheduleTitle">
+    <div class="container">
+      <p class="section-label"><span>02</span> LỊCH DIỄN THEO TUẦN</p>
+      <h2 class="h2" id="scheduleTitle">Lịch diễn <em>minh hoạ</em></h2>
+      <p class="schedule-sub">Bảng giờ diễn tham khảo theo tuần. <strong>Toàn bộ ngày giờ dưới đây là dữ liệu giả định</strong> cho giao diện, không phải lịch công bố chính thức.</p>
+      <div class="schedule-grid">
+        <article class="schedule-day">
+          <header><span>THỨ TƯ</span><em>Wed</em></header>
+          <ul><li><time>19:30</time><span>Suất tối</span></li></ul>
+        </article>
+        <article class="schedule-day">
+          <header><span>THỨ SÁU</span><em>Fri</em></header>
+          <ul><li><time>18:00</time><span>Suất chiều</span></li><li><time>20:00</time><span>Suất tối</span></li></ul>
+        </article>
+        <article class="schedule-day is-featured">
+          <header><span>THỨ BẢY</span><em>Sat</em></header>
+          <ul><li><time>14:00</time><span>Suất chiều</span></li><li><time>18:00</time><span>Suất tối</span></li><li><time>20:30</time><span>Suất đêm</span></li></ul>
+        </article>
+        <article class="schedule-day is-featured">
+          <header><span>CHỦ NHẬT</span><em>Sun</em></header>
+          <ul><li><time>09:00</time><span>Suất sáng</span></li><li><time>14:00</time><span>Suất chiều</span></li><li><time>19:00</time><span>Suất tối</span></li></ul>
+        </article>
+      </div>
+      <p class="schedule-note">Mỗi hồi hát độ 4 giờ nếu diễn trọn vẹn <sup class="cite"><a href="index.html#tl-1">[1]</a></sup>; giờ trên bảng chỉ là ví dụ minh hoạ.</p>
+    </div>
+  </section>
+
+  <section class="ticket-body" id="dat-ve" aria-labelledby="datveTitle">
+    <div class="container ticket-grid">
+
+      <div class="ticket-info">
+        <h2 id="datveTitle">Về vở <em>Sơn Hậu</em></h2>
+        <div class="info-poster">
+          <img src="assets/img/son-hau-bg.jpg" width="902" height="506" alt="Mặt nạ tuồng Sơn Hậu trên nền hoa văn xanh lam">
+        </div>
+        <ul class="ticket-facts">
+          <li><span>Tên vở</span><div><strong>Sơn Hậu</strong> · còn gọi <strong>San Hậu</strong>; tuồng cổ khuyết danh, bản gốc hiện không còn <sup class="cite"><a href="index.html#tl-1">[1]</a></sup></div></li>
+          <li><span>Cấu trúc</span><div>3 hồi · mỗi hồi độ 4 giờ nếu diễn trọn vẹn; các hồi không có tựa riêng <sup class="cite"><a href="index.html#tl-1">[1]</a><a href="index.html#tl-2">[2]</a></sup></div></li>
+          <li><span>Cốt truyện</span><div>Tích tuồng hư cấu, bối cảnh nước Tề; cuộc cứu giá đưa hoàng tử mới sinh về thành San Hậu <sup class="cite"><a href="index.html#tl-1">[1]</a></sup></div></li>
+          <li><span>Diễn xướng</span><div>Tại Nam Bộ, vở thường được các đoàn hát bội diễn trong lễ Kỳ yên ở đình làng <sup class="cite"><a href="index.html#tl-1">[1]</a></sup></div></li>
+          <li><span>Trên poster</span><div>Dãy số 21 / 06 / 20 / 27 và dòng “NHÀ HÁT THÀNH PHỐ HỒ CHÍ MINH” là chữ in trên ấn phẩm thiết kế</div></li>
+        </ul>
+        <p class="demo-note">Toàn bộ <strong>sơ đồ chỗ ngồi, ngày giờ, địa điểm, khu vực giá và giá vé</strong> trên trang này là <strong>dữ liệu giả định</strong> để minh hoạ luồng đặt vé. Đây không phải thông báo suất diễn, không có vé thật được phát hành và không kết nối cổng thanh toán. Các chữ số [1][2][3] trỏ tới <a href="index.html#nguon-tham-khao">danh mục tư liệu tham khảo</a> ở trang bìa.</p>
+        <a class="ticket-back" href="index.html">← Về trang bìa</a>
+      </div>
+
+      <form class="ticket-form" id="ticketForm" novalidate>
+        <p class="form-head"><span>山 後</span> ĐẶT VÉ · MINH HOẠ</p>
+        <h3>Thông tin giữ chỗ</h3>
+        <p class="form-sub">Danh sách ghế, số lượng và tạm tính được đồng bộ tự động từ sơ đồ bên trên.</p>
+
+        <div class="form-seat-box" id="formSeatBox">
+          <span>GHẾ ĐÃ CHỌN</span>
+          <strong id="formSeatCount">0 / 6 ghế</strong>
+          <p id="formSeatList">Hãy chọn ít nhất một ghế trên sơ đồ trước khi xác nhận.</p>
+        </div>
+        <input type="hidden" id="t-seats" name="t-seats" value="">
+        <input type="hidden" id="t-total" name="t-total" value="0">
+
+        <div class="form-row">
+          <div>
+            <label for="t-name">Họ và tên</label>
+            <input type="text" id="t-name" name="t-name" placeholder="Nguyễn Văn A" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="t-phone">Số điện thoại</label>
+            <input type="tel" id="t-phone" name="t-phone" placeholder="09xx xxx xxx" autocomplete="tel" required>
+          </div>
+        </div>
+        <label for="t-email">Email nhận vé</label>
+        <input type="email" id="t-email" name="t-email" placeholder="ban@email.vn" autocomplete="email" required>
+
+        <div class="form-row">
+          <div>
+            <label for="t-qty">Số lượng vé</label>
+            <input type="text" id="t-qty" name="t-qty" value="0" readonly aria-describedby="qtyHint">
+            <small class="field-hint" id="qtyHint">Tự động tính theo số ghế đã chọn · tối đa 6 ghế.</small>
+          </div>
+          <div>
+            <label for="t-note">Ghi chú (không bắt buộc)</label>
+            <input type="text" id="t-note" name="t-note" placeholder="Ví dụ: ghế gần lối đi">
+            <small class="field-hint">Dữ liệu chỉ xử lý trên trình duyệt, không gửi đi đâu.</small>
+          </div>
+        </div>
+
+        <div class="ticket-total"><span>TẠM TÍNH</span><strong id="ticketTotal">0 ₫</strong></div>
+        <button class="btn btn-red btn-block" type="submit">Xác nhận giữ chỗ →</button>
+        <p class="ticket-msg" id="ticketMsg" role="status" aria-live="polite"></p>
+        <p class="form-note">Giao diện minh hoạ: thông tin chỉ được xử lý trên trình duyệt, không gửi đi đâu và không phát sinh thanh toán.</p>
+      </form>
+
+    </div>
+  </section>
+</main>
+
+<footer class="ticket-footer">
+  <div class="container">
+    <span>© 2026 SƠN HẬU · Chiến dịch quảng bá Tuồng Việt Nam · Giao diện minh hoạ</span>
+    <span><a href="index.html">Về trang bìa</a> · <a href="#chon-cho">Sơ đồ chỗ ngồi</a> · <a href="visual-novel.html">Visual novel</a> · <a href="index.html#nguon-tham-khao">Tư liệu tham khảo</a> · <a href="index.html#hanh-trinh">Đề xuất quảng bá</a></span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Cuộn lên đầu trang">↑</button>
+
+<script src="assets/js/ticket.js"></script>
+</body>
+</html>

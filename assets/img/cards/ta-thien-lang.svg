@@ -1,0 +1,12 @@
+<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mặt nạ tuồng Tạ Thiên Lăng">
+  <g fill="none" stroke="#2B49E0" stroke-width="5" stroke-linejoin="miter" stroke-linecap="square">
+    <path d="M50 58 L60 8 L60 31 L80 31 L80 8 L120 8 L120 31 L140 31 L140 8 L150 58 Z"/>
+    <path d="M50 58 L42 122 L62 190 L100 238 L138 190 L158 122 L150 58"/>
+    <path d="M54 100 L94 110 L90 126 L56 116 Z"/>
+    <path d="M146 100 L106 110 L110 126 L144 116 Z"/>
+    <path d="M61 132 L94 138 L92 151 L63 144 Z"/>
+    <path d="M139 132 L106 138 L108 151 L137 144 Z"/>
+    <path d="M100 126 L112 168 L100 193 L88 168 Z"/>
+    <path d="M71 186 L100 213 L129 186 L118 200 L100 217 L82 200 Z"/>
+  </g>
+</svg>

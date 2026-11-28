@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <!-- Tile lụa: mây xoắn khắc gỗ + sợi dọc/ngang. Dùng làm hoa văn chìm. -->
+  <defs>
+    <g id="hook" fill="none" stroke="#D89838" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M24 24 H44 V4 H4 V44 H34 V16 H16"/>
+    </g>
+  </defs>
+  <g opacity=".5">
+    <use href="#hook" x="0" y="0"/>
+    <use href="#hook" x="120" y="0"/>
+    <use href="#hook" x="0" y="120"/>
+    <use href="#hook" x="120" y="120"/>
+    <use href="#hook" x="60" y="60"/>
+  </g>
+  <g stroke="#D89838" stroke-width="1" opacity=".22">
+    <path d="M0 60 H120"/>
+    <path d="M60 0 V120"/>
+  </g>
+</svg>

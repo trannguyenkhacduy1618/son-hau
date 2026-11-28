@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" fill="none"
+     stroke="#000" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter">
+  <!-- Sen cách điệu: 5 cánh tam giác + đài sen + tua -->
+  <path d="M120 18 L134 66 L120 58 L106 66 Z"/>
+  <path d="M74 40 L104 74 L88 74 L76 88 Z"/>
+  <path d="M166 40 L164 88 L152 74 L136 74 Z"/>
+  <path d="M40 78 L86 92 L70 102 L52 112 Z"/>
+  <path d="M200 78 L188 112 L170 102 L154 92 Z"/>
+  <path d="M120 62 L146 104 H94 Z"/>
+  <path d="M94 104 H146"/>
+  <path d="M120 104 V126"/>
+  <path d="M104 126 H136"/>
+  <path d="M64 126 H96"/>
+  <path d="M144 126 H176"/>
+</svg>

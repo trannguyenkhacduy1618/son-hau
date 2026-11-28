@@ -1,0 +1,186 @@
+[
+ {
+  "file": "01-trang-chu-poster-bia.png",
+  "note": "Trang chủ · poster bìa · y=0"
+ },
+ {
+  "file": "02-mo-dau-1.png",
+  "note": "Mở đầu (phần 1/2) · y=991"
+ },
+ {
+  "file": "03-mo-dau-2.png",
+  "note": "Mở đầu (phần 2/2) · y=1467"
+ },
+ {
+  "file": "04-vo-dien-cot-truyen-1.png",
+  "note": "Vở diễn · cốt truyện (phần 1/2) · y=2367"
+ },
+ {
+  "file": "05-vo-dien-cot-truyen-2.png",
+  "note": "Vở diễn · cốt truyện (phần 2/2) · y=3027"
+ },
+ {
+  "file": "06-nghe-thuat-tuong-1.png",
+  "note": "Nghệ thuật tuồng (phần 1/2) · y=3927"
+ },
+ {
+  "file": "07-nghe-thuat-tuong-2.png",
+  "note": "Nghệ thuật tuồng (phần 2/2) · y=4207"
+ },
+ {
+  "file": "08-bon-chuong-bo-the-tarot-1.png",
+  "note": "Bốn chương · bộ thẻ tarot (phần 1/2) · y=5106"
+ },
+ {
+  "file": "09-bon-chuong-bo-the-tarot-2.png",
+  "note": "Bốn chương · bộ thẻ tarot (phần 2/2) · y=5915"
+ },
+ {
+  "file": "10-bon-nhan-vat-the-tarot-1.png",
+  "note": "Bốn nhân vật · thẻ tarot (phần 1/2) · y=6816"
+ },
+ {
+  "file": "11-bon-nhan-vat-the-tarot-2.png",
+  "note": "Bốn nhân vật · thẻ tarot (phần 2/2) · y=7424"
+ },
+ {
+  "file": "12-hanh-trinh-quang-ba-1.png",
+  "note": "Hành trình quảng bá (phần 1/2) · y=8324"
+ },
+ {
+  "file": "13-hanh-trinh-quang-ba-2.png",
+  "note": "Hành trình quảng bá (phần 2/2) · y=9124"
+ },
+ {
+  "file": "14-dang-ky-mua-ve.png",
+  "note": "Đăng ký mua vé · y=10024"
+ },
+ {
+  "file": "15-visual-novel.png",
+  "note": "Visual novel · y=10670"
+ },
+ {
+  "file": "16-nguon-tham-khao-chan-trang.png",
+  "note": "Nguồn tham khảo & chân trang · y=11120"
+ },
+ {
+  "file": "17-mua-ve-dau-trang.png",
+  "note": "Mua vé · đầu trang · y=84"
+ },
+ {
+  "file": "18-so-do-cho-ngoi-1.png",
+  "note": "Sơ đồ chỗ ngồi (phần 1/2) · y=632"
+ },
+ {
+  "file": "19-so-do-cho-ngoi-2.png",
+  "note": "Sơ đồ chỗ ngồi (phần 2/2) · y=823"
+ },
+ {
+  "file": "20-lich-dien-trong-tuan.png",
+  "note": "Lịch diễn trong tuần · y=1723"
+ },
+ {
+  "file": "21-bieu-mau-dat-ve-1.png",
+  "note": "Biểu mẫu đặt vé (phần 1/2) · y=2283"
+ },
+ {
+  "file": "22-bieu-mau-dat-ve-2.png",
+  "note": "Biểu mẫu đặt vé (phần 2/2) · y=2539"
+ },
+ {
+  "file": "23-mua-ve-chan-trang.png",
+  "note": "Mua vé · chân trang · y=2615"
+ },
+ {
+  "file": "24-gioi-thieu-dau-trang.png",
+  "note": "Giới thiệu · đầu trang · y=69"
+ },
+ {
+  "file": "25-ve-vo-tuong.png",
+  "note": "Về vở tuồng · y=618"
+ },
+ {
+  "file": "26-nhan-vat.png",
+  "note": "Nhân vật · y=1086"
+ },
+ {
+  "file": "27-bon-chuong-game.png",
+  "note": "Bốn chương game · y=1619"
+ },
+ {
+  "file": "28-vn-man-hinh-dau.png",
+  "note": "Visual novel · màn hình đầu (lần đầu chơi)"
+ },
+ {
+  "file": "29-vn-chon-chuong-khoa.png",
+  "note": "Chọn chương · lần đầu chỉ mở Chương I, ba chương còn lại khoá"
+ },
+ {
+  "file": "30-vn-san-khau-01-mot-nguoi.png",
+  "note": "Chương I · sân khấu cung điện, một nhân vật và hộp thoại"
+ },
+ {
+  "file": "31-vn-san-khau-02-doi-dau.png",
+  "note": "Chương I · hai nhân vật đối đầu, quay mặt vào nhau"
+ },
+ {
+  "file": "32-vn-san-khau-03-ba-nguoi.png",
+  "note": "Chương I · cảnh ba nhân vật"
+ },
+ {
+  "file": "33-vn-lua-chon.png",
+  "note": "Lựa chọn rẽ nhánh · bộ đếm 0/11"
+ },
+ {
+  "file": "34-vn-ket-thuc.png",
+  "note": "Màn hình kết thúc · thống kê và các nút điều hướng"
+ },
+ {
+  "file": "35-vn-chon-chuong-mo-khoa.png",
+  "note": "Chọn chương · đã mở khoá toàn bộ sau khi chạm một kết thúc"
+ },
+ {
+  "file": "36-vn-lua-chon-danh-dau.png",
+  "note": "Lựa chọn đã chơi được đánh dấu ✓ kèm nhánh sẽ dẫn tới"
+ },
+ {
+  "file": "37-vn-san-khau-04-prison.png",
+  "note": "Chương II · sân khấu ngục tối"
+ },
+ {
+  "file": "38-vn-san-khau-05-mountain.png",
+  "note": "Chương III · sân khấu đèo núi"
+ },
+ {
+  "file": "39-vn-san-khau-06-fortress.png",
+  "note": "Chương IV · sân khấu cổng thành"
+ },
+ {
+  "file": "40-vn-san-khau-07-battle.png",
+  "note": "Chương IV · cao trào — sân khấu trận chiến"
+ },
+ {
+  "file": "41-vn-san-khau-08-throne.png",
+  "note": "Chương IV · ngai vàng — đại điện lúc kết vở"
+ },
+ {
+  "file": "42-vn-modal-nhan-vat.png",
+  "note": "Bảng nhân vật · thứ tự ghép ảnh trái → phải"
+ },
+ {
+  "file": "43-vn-modal-tu-lieu.png",
+  "note": "Bảng tư liệu & nguồn tham khảo"
+ },
+ {
+  "file": "44-vn-modal-ket-thuc.png",
+  "note": "Danh sách 7 kết thúc đã mở"
+ },
+ {
+  "file": "45-vn-modal-lua-chon.png",
+  "note": "Bộ đếm và danh sách nhánh đã đi"
+ },
+ {
+  "file": "46-vn-modal-lich-su.png",
+  "note": "Lịch sử thoại"
+ }
+]

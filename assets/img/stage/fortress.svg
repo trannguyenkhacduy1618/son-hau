@@ -1,0 +1,140 @@
+<svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="f-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050a2e"/><stop offset=".34" stop-color="#15308f"/><stop offset=".62" stop-color="#7a4a8e"/>
+      <stop offset=".8" stop-color="#d08a3e"/><stop offset="1" stop-color="#f3ce8c"/>
+    </linearGradient>
+    <radialGradient id="f-sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFF6E2" stop-opacity="1"/><stop offset=".3" stop-color="#FFD98A" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#FFB347" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="f-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2a20"/><stop offset=".5" stop-color="#241a16"/><stop offset="1" stop-color="#120d0c"/>
+    </linearGradient>
+    <linearGradient id="f-stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a3a2e"/><stop offset="1" stop-color="#1c1512"/>
+    </linearGradient>
+    <linearGradient id="f-banner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C42A1E"/><stop offset="1" stop-color="#5E0F0A"/>
+    </linearGradient>
+    <linearGradient id="f-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1f18"/><stop offset="1" stop-color="#070505"/>
+    </linearGradient>
+    <linearGradient id="f-carpet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8e1a12"/><stop offset="1" stop-color="#2e0705"/>
+    </linearGradient>
+    <linearGradient id="f-ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF3D2" stop-opacity=".3"/><stop offset="1" stop-color="#FFF3D2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="f-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070505" stop-opacity="0"/><stop offset="1" stop-color="#070505" stop-opacity=".9"/>
+    </linearGradient>
+    <pattern id="f-blocks" width="160" height="80" patternUnits="userSpaceOnUse">
+      <g stroke="#000" stroke-opacity=".38" stroke-width="3">
+        <path d="M0 0 H160 M0 40 H160 M0 80 H160"/>
+        <path d="M0 0 V40 M80 0 V40 M160 0 V40"/>
+        <path d="M40 40 V80 M120 40 V80"/>
+      </g>
+      <g fill="#ffffff" fill-opacity=".03">
+        <rect x="3" y="3" width="74" height="34"/><rect x="83" y="3" width="74" height="34"/>
+        <rect x="43" y="43" width="74" height="34"/>
+      </g>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#f-sky)"/>
+
+  <!-- sun + rays -->
+  <circle cx="800" cy="560" r="360" fill="url(#f-sun)" opacity=".55"/>
+  <circle cx="800" cy="560" r="74" fill="#FFF6E2" opacity=".95"/>
+  <g opacity=".28">
+    <path d="M800 560 L560 200 L640 200 Z" fill="url(#f-ray)"/>
+    <path d="M800 560 L1040 200 L960 200 Z" fill="url(#f-ray)"/>
+    <path d="M800 560 L300 420 L300 500 Z" fill="url(#f-ray)"/>
+    <path d="M800 560 L1300 420 L1300 500 Z" fill="url(#f-ray)"/>
+  </g>
+
+  <!-- distant hills -->
+  <path d="M0 600 L180 540 L340 590 L520 520 L700 585 L880 525 L1060 590 L1240 530 L1420 592 L1600 540 L1600 700 L0 700 Z" fill="#2a1c3e" opacity=".65"/>
+  <path d="M0 640 L200 600 L400 645 L620 596 L840 648 L1060 600 L1280 650 L1480 606 L1600 645 L1600 720 L0 720 Z" fill="#1a1226" opacity=".8"/>
+
+  <!-- fortress wall -->
+  <g>
+    <rect x="0" y="360" width="1600" height="400" fill="url(#f-wall)"/>
+    <rect x="0" y="360" width="1600" height="400" fill="url(#f-blocks)"/>
+    <!-- crenellations -->
+    <g fill="url(#f-wall)">
+      <rect x="20" y="310" width="86" height="60"/><rect x="160" y="310" width="86" height="60"/>
+      <rect x="300" y="310" width="86" height="60"/><rect x="440" y="310" width="86" height="60"/>
+      <rect x="580" y="310" width="86" height="60"/><rect x="720" y="310" width="86" height="60"/>
+      <rect x="860" y="310" width="86" height="60"/><rect x="1000" y="310" width="86" height="60"/>
+      <rect x="1140" y="310" width="86" height="60"/><rect x="1280" y="310" width="86" height="60"/>
+      <rect x="1420" y="310" width="86" height="60"/><rect x="1560" y="310" width="40" height="60"/>
+    </g>
+    <g stroke="#6b4f36" stroke-width="2" opacity=".4">
+      <path d="M20 370 H1600"/><path d="M20 470 H1600"/><path d="M20 570 H1600"/><path d="M20 670 H1600"/>
+    </g>
+  </g>
+
+  <!-- towers -->
+  <g>
+    <rect x="86" y="150" width="190" height="470" fill="url(#f-stone)"/>
+    <rect x="86" y="150" width="190" height="470" fill="url(#f-blocks)" opacity=".7"/>
+    <rect x="70" y="130" width="222" height="34" fill="#241a16" stroke="#6b4f36" stroke-width="2"/>
+    <g fill="#241a16">
+      <rect x="70" y="86" width="46" height="48"/><rect x="158" y="86" width="46" height="48"/><rect x="246" y="86" width="46" height="48"/>
+    </g>
+    <rect x="1324" y="150" width="190" height="470" fill="url(#f-stone)"/>
+    <rect x="1324" y="150" width="190" height="470" fill="url(#f-blocks)" opacity=".7"/>
+    <rect x="1308" y="130" width="222" height="34" fill="#241a16" stroke="#6b4f36" stroke-width="2"/>
+    <g fill="#241a16">
+      <rect x="1308" y="86" width="46" height="48"/><rect x="1396" y="86" width="46" height="48"/><rect x="1484" y="86" width="46" height="48"/>
+    </g>
+  </g>
+
+  <!-- gate arch -->
+  <g>
+    <path d="M640 760 L640 520 Q800 400 960 520 L960 760 Z" fill="#050405"/>
+    <path d="M640 760 L640 520 Q800 400 960 520 L960 760" fill="none" stroke="#6b4f36" stroke-width="10"/>
+    <path d="M664 760 L664 534 Q800 424 936 534 L936 760" fill="none" stroke="#3a2a20" stroke-width="5"/>
+    <!-- portcullis -->
+    <g stroke="#2a2018" stroke-width="7" opacity=".9">
+      <path d="M690 470 V760"/><path d="M740 442 V760"/><path d="M790 428 V760"/>
+      <path d="M850 428 V760"/><path d="M900 442 V760"/><path d="M950 470 V760"/>
+      <path d="M640 600 H960"/><path d="M640 690 H960"/>
+    </g>
+    <!-- inner glow -->
+    <ellipse cx="800" cy="720" rx="120" ry="40" fill="#FFC661" opacity=".12"/>
+  </g>
+
+  <!-- banners on wall -->
+  <g>
+    <path d="M300 380 L378 380 L378 610 L339 646 L300 610 Z" fill="url(#f-banner)" stroke="#D89838" stroke-width="3"/>
+    <path d="M1222 380 L1300 380 L1300 610 L1261 646 L1222 610 Z" fill="url(#f-banner)" stroke="#D89838" stroke-width="3"/>
+    <circle cx="339" cy="470" r="26" fill="none" stroke="#F3CE8C" stroke-width="3" opacity=".8"/>
+    <circle cx="1261" cy="470" r="26" fill="none" stroke="#F3CE8C" stroke-width="3" opacity=".8"/>
+    <g stroke="#8A5A16" stroke-width="5">
+      <path d="M339 300 V380"/><path d="M1261 300 V380"/>
+    </g>
+  </g>
+
+  <!-- smoke / dust on the field -->
+  <g fill="#f3ce8c" opacity=".1">
+    <ellipse cx="260" cy="742" rx="280" ry="40"/>
+    <ellipse cx="1340" cy="756" rx="300" ry="36"/>
+    <ellipse cx="800" cy="778" rx="420" ry="34"/>
+  </g>
+
+  <!-- ground + steps + carpet -->
+  <rect x="0" y="760" width="1600" height="140" fill="url(#f-ground)"/>
+  <g stroke="#3a2a20" stroke-width="3" opacity=".7">
+    <path d="M0 792 H1600"/><path d="M0 830 H1600"/>
+  </g>
+  <path d="M700 760 L900 760 L980 900 L620 900 Z" fill="url(#f-carpet)"/>
+  <path d="M700 760 L900 760 L980 900 L620 900 Z" fill="none" stroke="#D89838" stroke-width="3" opacity=".5"/>
+  <g stroke="#F3CE8C" stroke-width="2" opacity=".22">
+    <path d="M710 800 H890"/><path d="M690 850 H910"/>
+  </g>
+
+  <rect x="0" y="560" width="1600" height="340" fill="url(#f-fade)" opacity=".45"/>
+</svg>

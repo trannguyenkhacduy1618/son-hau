@@ -1,0 +1,40 @@
+/* ==========================================================
+   Sơn Hậu · shared palette (sampled from supplied palette board)
+   blue #081898 · red #982018 · gold #D89838
+   ========================================================== */
+:root{
+  /* royal blue */
+  --p-blue-900:#060F52;
+  --p-blue-800:#0A1870;
+  --p-blue-700:#0E1E96;
+  --p-blue:#1630C4;
+  --p-blue-500:#2B49E0;
+  --p-blue-400:#5B74EE;
+  --p-blue-300:#8B9DF5;
+  --p-blue-200:#BCC7FA;
+  --p-blue-100:#DEE4FD;
+  --p-blue-50:#EFF2FF;
+  /* vermilion */
+  --p-red-900:#3E0805;
+  --p-red-700:#6E120C;
+  --p-red:#B8241A;
+  --p-red-500:#D63A2C;
+  --p-red-300:#EE8A7F;
+  --p-red-200:#F6BDB6;
+  --p-red-50:#FDEDEB;
+  /* gold / amber */
+  --p-gold-900:#4A2E0A;
+  --p-gold-700:#8A5A16;
+  --p-gold:#D89838;
+  --p-gold-500:#E8AE4E;
+  --p-gold-300:#F3CE8C;
+  --p-gold-200:#F8E2B8;
+  --p-gold-50:#FDF4E4;
+  /* neutrals */
+  --p-black:#08080E;
+  --p-ink:#141826;
+  --p-cream:#FFF7E9;
+  --p-paper:#FBF3E4;
+  --p-muted:#9DA8CC;
+  --p-line:rgba(216,152,56,.28);
+}

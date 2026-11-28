@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 170" fill="none"
+     stroke="#000" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter">
+  <!-- Mây cuộn khắc gỗ: 3 vòng xoắn vuông giảm dần + đường chân mây -->
+  <path d="M10 132 H74 V64 H138 V132"/>
+  <path d="M38 110 H106 V88 H74"/>
+  <path d="M150 132 H214 V76 H262 V132"/>
+  <path d="M178 112 H232 V96 H206"/>
+  <path d="M262 132 H292"/>
+  <path d="M10 148 H120"/>
+  <path d="M150 148 H236"/>
+  <path d="M74 64 V40 H98"/>
+  <path d="M214 76 V50 H238"/>
+</svg>
