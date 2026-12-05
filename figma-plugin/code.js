@@ -83,7 +83,7 @@ const CARD_ROWS = [
     { n: 'C1',  name: 'Chương I — Yến tiệc',       file: '01-chuong-1-yen-tiec.png',     w: 1216, h: 1880 },
     { n: 'C2',  name: 'Chương II — Mưu cứu giá',   file: '02-chuong-2-muu-cuu-gia.png',  w: 1216, h: 1880 },
     { n: 'C3',  name: 'Chương III — Ngọn đuốc',    file: '03-chuong-3-ngon-duoc.png',    w: 1216, h: 1880 },
-    { n: 'C4',  name: 'Chương IV — Thánh Sơn Hậu', file: '04-chuong-4-thanh-san-hau.png', w: 1216, h: 1880 }
+    { n: 'C4',  name: 'Chương IV — Thành San Hậu', file: '04-chuong-4-thanh-san-hau.png', w: 1216, h: 1880 }
   ]},
   { title: 'Thẻ nhân vật — 4 lá', note: '414 × 586 px · PNG tách lẻ', items: [
     { n: 'NV1', name: 'Đổng Kim Lân',   file: '05-dong-kim-lan.png',   w: 414, h: 586 },
