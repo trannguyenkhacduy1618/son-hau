@@ -2,6 +2,14 @@
    Sơn Hậu · 2D visual novel — 4 chapters
    Palette from supplied board: blue #081898 · red #982018 · gold #D89838
    ========================================================== */
+
+/* Chặn "tự làm tối trang web" (auto dark) của Chrome / Edge / Cốc Cốc.
+   Bộ màu của trang đã cố định: nền navy, hộp thoại giấy ngà. Nếu trình duyệt
+   đảo màu chữ mà không đảo ảnh nền box-blue.png thì chữ thành trắng trên giấy
+   trắng — mất hẳn lời thoại. `only light` là cờ duy nhất trình duyệt tôn trọng
+   để bỏ qua bước đảo màu tự động. */
+:root{color-scheme:only light}
+
 :root{
   --navy:var(--p-blue-900,#060F52);
   --navy-2:var(--p-blue-800,#0A1870);

@@ -3,6 +3,12 @@
    Palette: royal blue #081898 / vermilion #982018 / antique gold #D89838
    ======================================================= */
 
+/* Chặn "tự làm tối trang web" (auto dark) của Chrome / Edge / Cốc Cốc.
+   Bộ màu đã cố định (navy + giấy ngà + vàng son). Nếu trình duyệt tự đảo màu,
+   chữ trên các khối giấy ngà bị đảo thành trắng và mất hẳn. `only light` là cờ
+   duy nhất trình duyệt tôn trọng để bỏ qua bước đảo màu tự động. */
+:root{color-scheme:only light}
+
 :root{
   --bg:#04081F;
   --bg-2:#050C3E;
