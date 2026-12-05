@@ -265,6 +265,61 @@
 .vn-promo-card:hover .vn-promo-sprites img{transform:translateY(-5px)}
 .vn-promo-sprites figcaption{margin-top:8px;font-size:8px;line-height:1.45;letter-spacing:.08em;color:var(--ink)}
 
+/* ---------- landing-page souvenir notebook promo ---------- */
+.so-promo{border-top:1px solid var(--line-soft)}
+.so-promo-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:56px;align-items:center}
+.so-promo-copy>p{max-width:560px}
+.so-promo-card{
+  display:block;padding:20px;border:1px solid var(--line);
+  background:linear-gradient(155deg,rgba(20,30,78,.96),rgba(8,12,34,.96));
+  box-shadow:0 24px 60px rgba(0,0,0,.38);
+  transition:transform .35s var(--ease),border-color .35s,box-shadow .35s;
+}
+.so-promo-card:hover{border-color:var(--gold);box-shadow:0 30px 70px rgba(0,0,0,.5);transform:translateY(-4px)}
+.so-promo-card:focus-visible{outline:2px solid var(--gold-hi);outline-offset:4px}
+.so-promo-head,.so-promo-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:9px;letter-spacing:.18em;color:var(--gold)}
+.so-promo-head{padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+.so-promo-foot{padding-top:12px;border-top:1px solid var(--line-soft);font-size:8px;color:var(--muted-2)}
+.so-promo-foot strong{color:#F7D167;font-weight:600;white-space:nowrap}
+.so-promo-body{padding:30px 4px 26px;perspective:1400px}
+.so-mini{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;
+  width:100%;max-width:430px;margin:0 auto;aspect-ratio:1.41/1;
+  transform:rotateX(8deg) rotateZ(-1.8deg);transform-style:preserve-3d;
+  box-shadow:0 26px 44px -14px rgba(0,0,0,.75),0 2px 0 rgba(0,0,0,.4);
+  transition:transform .5s var(--ease);
+}
+.so-promo-card:hover .so-mini{transform:rotateX(2deg) rotateZ(-.4deg)}
+.so-mini::after{
+  content:'';position:absolute;top:0;bottom:0;left:50%;width:16px;transform:translateX(-50%);
+  background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,.06) 38%,rgba(255,255,255,.1) 50%,rgba(0,0,0,.06) 62%,rgba(0,0,0,.4));
+  pointer-events:none;z-index:2;
+}
+.so-mini__p{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:16px 14px 13px}
+.so-mini__p--dark{
+  align-items:flex-start;justify-content:center;
+  background:radial-gradient(130% 100% at 50% 0%,#12245F 0%,#08123C 58%,#050B22 100%);
+  color:#EFE6D2;padding-left:18px;
+}
+.so-mini__p--light{
+  display:block;padding-bottom:30px;
+  background:radial-gradient(120% 100% at 50% 0%,#FBF6E9 0%,#F7EFDD 62%,#EFE2C8 100%);
+  color:#3A2A16;
+}
+.so-mini__k{font-size:7px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.so-mini__num{font-family:var(--serif);font-size:27px;line-height:.86;color:rgba(232,195,119,.92);margin-bottom:2px}
+.so-mini__h{display:block;font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.02em;color:#FBF3DF;margin-bottom:10px}
+.so-mini__ph{
+  display:block;flex:0 0 auto;width:100%;aspect-ratio:4/3;overflow:hidden;
+  border:1px solid rgba(120,90,40,.32);margin-bottom:9px;
+}
+.so-mini__ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%}
+.so-mini__l{display:block;flex:0 0 auto;width:100%;height:2px;background:rgba(120,90,40,.24);margin-bottom:5px}
+.so-mini__l.d{background:rgba(232,195,119,.24)}
+.so-mini__l.s{width:58%}
+.so-mini__l.m{width:78%}
+.so-mini__cap{position:absolute;left:14px;right:14px;bottom:11px;font-size:5.6px;font-style:italic;color:#8A7450}
+
 .mini-map-card{
   display:block;padding:24px;border:1px solid var(--line);
   background:linear-gradient(155deg,rgba(18,27,73,.96),rgba(9,13,36,.96));
@@ -441,6 +496,7 @@
   .seat-layout{grid-template-columns:minmax(0,1fr)}
   .seat-selection{position:static}
   .vn-promo-inner{grid-template-columns:1fr;gap:36px}
+  .so-promo-inner{grid-template-columns:1fr;gap:36px}
 }
 @media (max-width:720px){
   .seat-section{padding:64px 0 72px}
@@ -466,6 +522,9 @@
   .vn-promo-sprites img{height:clamp(68px,19vw,110px)}
   .vn-promo-sprites figcaption{font-size:7px;letter-spacing:0}
   .vn-promo-head,.vn-promo-foot{font-size:8px;letter-spacing:.08em}
+  .so-promo-card{padding:14px}
+  .so-promo-body{padding:22px 0 18px}
+  .so-promo-head,.so-promo-foot{font-size:8px;letter-spacing:.1em}
 }
 @media (max-width:420px){
   .mini-map-card{padding:14px}
