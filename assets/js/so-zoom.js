@@ -1,91 +1,228 @@
 /* ==========================================================
-   Sơn Hậu · bấm bìa sổ -> phóng to thành quyển sổ thật
-   Trang chủ: dựng lớp phủ chứa bản sao cuốn sách rồi cho nó
-   lớn dần tới đúng cỡ quyển sổ, sau đó mới chuyển trang.
-   Trang sổ: hiện ra như vừa được phóng to lên; bìa sau thì
-   phóng to ra trước mặt rồi khép lại, quay về trang chủ.
+   Sơn Hậu · bấm bìa sổ -> quyển sổ thật hiện ra trước mặt
+   Trang chủ giữ sẵn cuốn sổ trong một khung nạp trước (#soFrame):
+   bấm bìa là khung hiện ra ngay, không có nhịp chờ tải. Bản sao
+   bìa chỉ lo phần "lớn lên" cho tới lúc khung đã sẵn sàng.
+   Khung chưa tải xong thì vẫn điều hướng sang trang sổ như cũ.
+   Trang sổ (đứng riêng hoặc trong khung) lo phần mở bìa và khép sổ.
    ========================================================== */
 (function () {
   'use strict';
 
   var KEY = 'so-zoom';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isEmbed = /[?&]embed=1/.test(location.search);
+  var frame = document.getElementById('soFrame');
 
-  /* dọn sạch lớp phủ còn sót lại (bấm Back thì trình duyệt dựng lại trang từ bộ nhớ) */
-  function cleanup() {
-    ['so-zoom', 'so-photo'].forEach(function (cls) {
-      var n = document.querySelector('.' + cls);
-      if (n && n.parentNode) n.parentNode.removeChild(n);
+  /* ================= TRANG CHỦ: khung nạp sẵn ================= */
+  if (frame) {
+    var link = document.querySelector('.so-book-link');
+    var ready = false;        /* khung đã tải xong nội dung */
+    var isOpen = false;       /* khung đang hiện */
+    var warmed = false;       /* đã hâm nóng (vẽ sẵn) khung chưa */
+
+    /* nạp ngay sau khi trang chủ dựng xong, lúc rảnh tay: đủ sớm để khung sẵn sàng
+       trước lúc người xem cuộn tới khu sổ, mà không tranh chỗ với ảnh đầu trang */
+    function startLoad() {
+      var src = frame.getAttribute('data-src');
+      if (src && !frame.getAttribute('src')) frame.setAttribute('src', src);
+    }
+    function scheduleLoad() {
+      if ('requestIdleCallback' in window) window.requestIdleCallback(startLoad, { timeout: 800 });
+      else window.setTimeout(startLoad, 400);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scheduleLoad);
+    else scheduleLoad();
+
+    function post(msg) {
+      try { frame.contentWindow.postMessage(msg, '*'); } catch (err) { /* bỏ qua */ }
+    }
+
+    frame.addEventListener('load', function () {
+      if (!frame.getAttribute('src')) return;     /* about:blank lúc đầu */
+      ready = true;
+      warmUp();
     });
-    document.body.classList.remove('is-so-zooming');
-    document.body.classList.remove('is-photo-open');
-    document.documentElement.classList.remove('is-so-arriving');
-  }
-  window.addEventListener('pageshow', function (e) {
-    if (e.persisted) cleanup();
-  });
 
-  function cloneAt(el, r) {
-    var veil = document.createElement('div');
-    veil.className = 'so-zoom';
-    var clone = el.cloneNode(true);
-    clone.removeAttribute('id');
-    clone.style.left = r.left + 'px';
-    clone.style.top = r.top + 'px';
-    clone.style.width = r.width + 'px';
-    clone.style.height = r.height + 'px';
-    veil.appendChild(clone);
-    document.body.appendChild(veil);
-    document.body.classList.add('is-so-zooming');
-    return { veil: veil, clone: clone };
-  }
+    /* Trình duyệt không vẽ nội dung của khung khi nó trong suốt, nên lần đầu mở
+       ra phải vẽ 24 trang một lượt -> khựng ~0,5 s. Cho khung hiện ở 1% đúng
+       một nhịp lúc máy rảnh để vẽ sẵn; 1% trên nền navy thì mắt không thấy. */
+    function warmUp() {
+      if (warmed || !ready || isOpen) return;
+      warmed = true;
+      frame.classList.add('is-warm');
+      window.setTimeout(function () { frame.classList.remove('is-warm'); }, 480);
+    }
 
-  /* ---------------- trang chủ: bấm bìa ---------------- */
-  var link = document.querySelector('.so-book-link');
+    /* hiện khung. instant = cắt thẳng, vì bản sao bìa đang đứng đúng chỗ */
+    function reveal(instant) {
+      if (isOpen) return;
+      isOpen = true;
 
-  if (link) {
-    link.addEventListener('click', function (e) {
-      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-      if (reduce) return;                       /* để trình duyệt điều hướng như thường */
+      if (instant) {
+        frame.classList.add('is-instant');
+        frame.classList.add('is-on');
+        void frame.offsetWidth;
+        frame.classList.remove('is-instant');
+      } else {
+        frame.classList.add('is-on');
+      }
 
+      frame.removeAttribute('aria-hidden');
+      document.body.classList.add('so-open');
+      try { history.pushState({ so: 1 }, '', location.href); } catch (err) { /* bỏ qua */ }
+
+      /* để khung kịp vẽ khung hình đầu rồi mới mở bìa; đưa phím vào trong sổ */
+      window.setTimeout(function () {
+        try { frame.contentWindow.focus(); } catch (err) { /* bỏ qua */ }
+        post({ so: 'open' });
+      }, instant ? 90 : 150);
+    }
+
+    function hide(fromPop) {
+      if (!isOpen) return;
+      isOpen = false;
+      frame.classList.remove('is-on');
+      frame.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('so-open');
+      post({ so: 'reset' });                        /* sổ về bìa trước cho lần sau */
+
+      if (link) {
+        try { link.focus({ preventScroll: true }); } catch (err) { link.focus(); }
+      }
+      if (!fromPop) {
+        try {
+          if (history.state && history.state.so) history.back();
+        } catch (err) { /* bỏ qua */ }
+      }
+    }
+
+    window.addEventListener('popstate', function () { hide(true); });
+
+    /* trình duyệt dựng lại trang từ bộ nhớ: dọn mọi thứ còn sót */
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return;
+      isOpen = false;
+      frame.classList.remove('is-on');
+      frame.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('so-open');
+      document.body.classList.remove('is-so-zooming');
+      var veil = document.querySelector('.so-zoom');
+      if (veil && veil.parentNode) veil.parentNode.removeChild(veil);
+      post({ so: 'reset' });
+    });
+
+    window.addEventListener('message', function (e) {
+      if (e.source !== frame.contentWindow) return;
+      var d = e.data || {};
+      if (d.so === 'ready') {
+        ready = true;
+        warmUp();
+      } else if (d.so === 'close') {
+        hide(false);
+      }
+    });
+
+    /* phím khi con trỏ đang ở trang chủ (khung chưa được bấm vào) */
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen) return;
+      if (e.key === 'Escape') {
+        /* để sổ tự quyết: ảnh đang mở thì đóng ảnh, không thì khép sổ */
+        e.preventDefault();
+        post({ so: 'esc' });
+        return;
+      }
+      if (/^(ArrowLeft|ArrowRight|PageUp|PageDown|Home|End)$/.test(e.key)) {
+        e.preventDefault();
+        post({ so: 'key', key: e.key });
+      }
+    });
+
+    /* ---------------- bấm bìa ---------------- */
+    if (link) {
+      link.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+
+        if (!ready) {
+          /* khung chưa kịp nạp: điều hướng như thường, trang sổ tự mở bìa */
+          try { sessionStorage.setItem(KEY, '1'); } catch (err) { /* bỏ qua */ }
+          return;
+        }
+
+        e.preventDefault();
+
+        if (reduce) { reveal(false); return; }
+
+        var book = link.querySelector('.so-book');
+        var t = targetSize();
+
+        /* màn hình hẹp: quyển sổ trong khung còn nhỏ hơn bìa ở đây, thu nhỏ trông kỳ
+           -> chỉ cho khung hiện ra, không dựng bản sao */
+        if (!book || t.w < book.getBoundingClientRect().width) { reveal(false); return; }
+
+        zoomTo(link, t);
+      });
+    }
+
+    /* cỡ cuốn sổ trong khung: đúng --ph của .book bên trong */
+    function targetSize() {
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var h = Math.min(vh * 0.78, 720, (vw - 48) / 1.4106);
+      return { h: h, w: h * 0.7053 };
+    }
+
+    /* bản sao bìa lớn dần tới đúng cỡ cuốn sổ trong khung */
+    function zoomTo(link, t) {
       var book = link.querySelector('.so-book');
-      if (!book) return;
-
-      e.preventDefault();
+      if (!book) { reveal(false); return; }
 
       var r = book.getBoundingClientRect();
       var vw = window.innerWidth, vh = window.innerHeight;
 
-      /* đích: đúng cỡ quyển sổ sẽ mở ra ở trang sau */
-      var targetH = Math.min(vh * 0.78, 720);
-      var targetW = targetH * 0.7053;
-      var scale = targetW / r.width;
+      var scale = t.w / r.width;
       var dx = vw / 2 - (r.left + r.width / 2);
       var dy = vh / 2 - (r.top + r.height / 2);
 
-      var parts = cloneAt(book, r);
-      parts.clone.style.transform =
+      var veil = document.createElement('div');
+      veil.className = 'so-zoom';
+      var clone = book.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.style.left = r.left + 'px';
+      clone.style.top = r.top + 'px';
+      clone.style.width = r.width + 'px';
+      clone.style.height = r.height + 'px';
+      clone.style.transform =
         'perspective(1500px) rotateY(-15deg) rotateX(4deg) rotateZ(-.6deg) translate(0,0) scale(1)';
+      veil.appendChild(clone);
+      document.body.appendChild(veil);
+      document.body.classList.add('is-so-zooming');
 
       /* hai nhịp để trình duyệt kịp vẽ vị trí xuất phát */
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
-          parts.veil.classList.add('is-on');
-          parts.clone.style.transform =
+          veil.classList.add('is-on');
+          clone.style.transform =
             'perspective(1500px) rotateY(0deg) rotateX(0deg) rotateZ(0deg) ' +
             'translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')';
         });
       });
 
-      try { sessionStorage.setItem(KEY, '1'); } catch (err) { /* chế độ riêng tư */ }
-
       window.setTimeout(function () {
-        location.href = link.href;
-      }, 560);
-    });
+        reveal(true);                    /* khung hiện ra đúng chỗ bản sao vừa tới */
+        /* chờ khung vẽ xong hai khung hình rồi mới bỏ lớp phủ -> không chớp */
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            document.body.classList.remove('is-so-zooming');
+            if (veil.parentNode) veil.parentNode.removeChild(veil);
+          });
+        });
+      }, 540);
+    }
+
+    return;
   }
 
-  /* ---------------- trang sổ ---------------- */
+  /* ================= TRANG SỔ ================= */
   var bookEl = document.getElementById('book');
   if (!bookEl) return;
 
@@ -97,7 +234,7 @@
 
   /* trang đã được gắn .is-so-arriving từ <head> (trước khi vẽ khung đầu),
      nên không có nhịp trắng; CSS lo phần hiện ra, ở đây chỉ dọn lớp + mở bìa */
-  if (document.documentElement.classList.contains('is-so-arriving')) {
+  if (!isEmbed && document.documentElement.classList.contains('is-so-arriving')) {
     window.setTimeout(function () {
       document.documentElement.classList.remove('is-so-arriving');
       if (!fromZoom || reduce) return;
@@ -109,11 +246,47 @@
 
   /* ---------------- khép sổ: lớn ra trước mặt rồi về trang chủ ---------------- */
   var busy = false;
+  var restoreTimer = 0;
+
+  function restore() {
+    var veil = document.querySelector('.so-zoom');
+    if (veil && veil.parentNode) veil.parentNode.removeChild(veil);
+    document.body.classList.remove('is-so-closing');
+    bookEl.style.transform = '';
+    bookEl.style.transformOrigin = '';
+    bookEl.style.transition = '';
+    bookEl.style.opacity = '';
+    busy = false;
+  }
+
+  /* trang chủ gọi khi mở sổ lại quá nhanh: trả sổ về trạng thái bình thường ngay */
+  window.soBookShow = function () {
+    window.clearTimeout(restoreTimer);
+    restore();
+  };
+
+  function leave() {
+    if (isEmbed) {
+      /* nhờ trang chủ cất khung đi; sổ đã nằm dưới lớp nền tối nên không thấy gì */
+      try { window.parent.postMessage({ so: 'close' }, '*'); } catch (err) { /* bỏ qua */ }
+      restoreTimer = window.setTimeout(restore, 300);
+    } else {
+      location.href = 'index.html';
+    }
+  }
+
   function closeBook() {
     if (busy) return;
     busy = true;
 
-    if (reduce) { location.href = 'index.html'; return; }
+    /* ảnh đang mở: đóng ảnh trước, không khép sổ theo */
+    if (window.soPhoto && window.soPhoto.isOpen()) {
+      window.soPhoto.close();
+      busy = false;
+      return;
+    }
+
+    if (reduce) { leave(); return; }
 
     var veil = document.createElement('div');
     veil.className = 'so-zoom';
@@ -138,14 +311,33 @@
       });
     });
 
-    window.setTimeout(function () { location.href = 'index.html'; }, 700);
+    window.setTimeout(leave, 700);
   }
 
   var seal = document.getElementById('soClose');
   var backBtn = document.getElementById('soBack');
   if (seal) seal.addEventListener('click', closeBook);
   if (backBtn) backBtn.addEventListener('click', closeBook);
+
+  /* trong khung: "← SƠN HẬU" là khép sổ, không phải mở trang chủ trong khung */
+  var backLink = document.querySelector('.so-back');
+  if (isEmbed && backLink) {
+    backLink.addEventListener('click', function (e) {
+      e.preventDefault();
+      closeBook();
+    });
+  }
+
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && document.querySelector('.so-zoom')) closeBook();
+    if (e.key !== 'Escape') return;
+    /* ảnh đang mở/đang thu về: so-photo.js đã lo, đừng khép sổ theo */
+    if (document.querySelector('.so-photo')) return;
+    closeBook();
+  });
+
+  /* trang chủ nhờ xử lý Esc (khi con trỏ còn ở ngoài khung) */
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    if (d.so === 'esc') closeBook();
   });
 })();

@@ -22,6 +22,10 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var turning = null;
 
+  /* sổ được nạp sẵn trong iframe ở trang chủ -> nhận lệnh từ trang cha */
+  var isEmbed = /[?&]embed=1/.test(location.search);
+  if (isEmbed) document.documentElement.classList.add('is-embed');
+
   /* ---------- tiện ích ---------- */
   function pad(n) { return n < 10 ? '0' + n : String(n); }
 
@@ -82,25 +86,34 @@
     });
   }
 
+  /* ---------- nhảy tức thì (không quay lá nào) ---------- */
+  function jump(k) {
+    k = Math.max(0, Math.min(MAX, k));
+    if (k === spread) return;
+    leaves.forEach(function (l) { l.classList.add('no-anim'); });
+    spread = k;
+    paint();
+    void book.offsetWidth;
+    window.requestAnimationFrame(function () {
+      leaves.forEach(function (l) { l.classList.remove('no-anim'); });
+    });
+  }
+
   /* ---------- lật một lá ---------- */
   function go(k) {
     k = Math.max(0, Math.min(MAX, k));
     if (k === spread) return;
     var from = spread;
-    spread = k;
 
-    if (reduce) { paint(); return; }
+    if (reduce) { spread = k; paint(); return; }
 
     /* nhảy xa (bấm chấm điều hướng): đổi ngay, không cho 5-6 lá cùng quay */
     if (Math.abs(k - from) > 1) {
-      leaves.forEach(function (l) { l.classList.add('no-anim'); });
-      paint();
-      void book.offsetWidth;
-      window.requestAnimationFrame(function () {
-        leaves.forEach(function (l) { l.classList.remove('no-anim'); });
-      });
+      jump(k);
       return;
     }
+
+    spread = k;
 
     /* lá đang chuyển động: ưu tiên z-index cao nhất để nó đi qua cả hai chồng */
     var idx = k > from ? k - 1 : k;
@@ -154,6 +167,31 @@
   var hash = /^#p(\d+)$/.exec(location.hash || '');
   if (hash) spread = spreadForPage(parseInt(hash[1], 10));
   paint();
+
+  /* ---------- sổ nằm trong iframe: nhận lệnh từ trang cha ---------- */
+  if (isEmbed) {
+    window.addEventListener('message', function (e) {
+      var d = e.data;
+      if (!d || typeof d !== 'object' || !d.so) return;
+      if (d.so === 'open') {
+        /* khung vừa hiện ra: chờ một nhịp cho nó vẽ xong rồi mới mở bìa */
+        if (window.soBookShow) window.soBookShow();
+        window.setTimeout(function () { if (spread === 0) next(); }, 60);
+      } else if (d.so === 'reset') {
+        /* cất sổ đi: đóng ảnh đang mở (nếu có) rồi về bìa trước cho lần sau */
+        if (window.soPhoto && window.soPhoto.isOpen()) window.soPhoto.close();
+        jump(0);
+      } else if (d.so === 'key') {
+        if (d.key === 'ArrowRight' || d.key === 'PageDown') next();
+        else if (d.key === 'ArrowLeft' || d.key === 'PageUp') prev();
+        else if (d.key === 'Home') go(0);
+        else if (d.key === 'End') go(MAX);
+      }
+    });
+    /* báo trang cha biết đã sẵn sàng */
+    try { window.parent.postMessage({ so: 'ready' }, '*'); } catch (err) { /* bỏ qua */ }
+    return;
+  }
 
   /* ghi lại vị trí để chia sẻ / tải lại vẫn đúng trang */
   var lastHash = '';

@@ -351,11 +351,14 @@
   opacity:0;transition:opacity .42s ease-out;
 }
 .so-zoom.is-on{opacity:1}
+/* cắt thẳng sang nền navy, không mờ dần */
+.so-zoom.is-cut{transition:none}
 /* trong lúc sổ đang lớn lên thì khoá trang lại, không cho cuộn theo */
 body.is-so-zooming{overflow:hidden}
 body.is-so-zooming .so-book-hint{opacity:0;transition:opacity .25s}
-/* ẩn cuốn sổ nhỏ đi: bản sao đang lớn dần đã đứng đúng chỗ nó */
-body.is-so-zooming .so-book-link{opacity:0;transition:opacity .16s}
+/* ẩn cuốn sổ nhỏ đi: bản sao đang lớn dần đã đứng đúng chỗ nó
+   (phải đủ mạnh để thắng html.js .reveal.is-in, nếu không bìa gốc vẫn lộ ra) */
+body.is-so-zooming .so-book-link.reveal.is-in{opacity:0;pointer-events:none;transition:opacity .16s}
 .so-zoom .so-book{
   position:absolute;
   transform-origin:50% 50%;
@@ -363,6 +366,21 @@ body.is-so-zooming .so-book-link{opacity:0;transition:opacity .16s}
   filter:drop-shadow(0 0 24px rgba(232,195,119,.20)) drop-shadow(0 40px 60px rgba(0,0,0,.72));
   will-change:transform;
 }
+/* sổ lưu niệm nạp sẵn trong iframe, ẩn cho tới khi bấm bìa */
+.so-frame{
+  position:fixed;inset:0;width:100%;height:100%;border:0;
+  background:#04081C;z-index:70;
+  opacity:0;pointer-events:none;
+  transition:opacity .18s ease-out;
+}
+/* hâm nóng: cho khung hiện ra ở 1% trong vài khung hình để trình duyệt vẽ sẵn
+   24 trang; 1% trên nền navy gần như không thấy, mà bấm bìa thì không còn giật */
+.so-frame.is-warm{opacity:.012;transition:none}
+/* bàn giao từ bản sao bìa: cắt thẳng, vì hai bên đang trùng khít nhau */
+.so-frame.is-instant{transition:none}
+.so-frame.is-on{opacity:1;pointer-events:auto;z-index:9998}
+body.so-open{overflow:hidden}
+
 .so-book-hint svg{width:14px;height:14px;flex:none}
 .so-book-link:hover .so-book-hint{color:#F7D167}
 .mini-map-card{

@@ -12,17 +12,8 @@
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/poster.css">
 <link rel="stylesheet" href="assets/css/silk.css">
-<!-- nạp sẵn sổ lưu niệm: bấm bìa là sang ngay, không có nhịp chờ -->
-<link rel="prefetch" href="so-luu-niem.html">
-<link rel="prefetch" href="assets/css/so.css" as="style">
-<link rel="prefetch" href="assets/js/so.js" as="script">
-<link rel="prefetch" href="assets/js/so-photo.js" as="script">
-<link rel="prefetch" href="assets/js/so-zoom.js" as="script">
-<link rel="prefetch" href="assets/img/logo-son-hau-cover.png" as="image">
-<!-- dựng sẵn trang sổ trong nền: bấm bìa là mở tức thì, không có nhịp chờ -->
-<script type="speculationrules">
-{"prerender":[{"source":"list","urls":["so-luu-niem.html"],"eagerness":"eager"}]}
-</script>
+<!-- sổ lưu niệm được nạp sẵn vào khung #soFrame ở cuối trang:
+     bấm bìa là hiện ra ngay, không có nhịp chờ tải -->
 </head>
 <body>
 
@@ -805,6 +796,11 @@
 </div>
 
 <button class="to-top" id="toTop" type="button" aria-label="Cuộn lên đầu trang">↑</button>
+
+<!-- sổ lưu niệm nạp sẵn trong khung: bấm bìa là hiện ra ngay, không phải chờ tải.
+     src do assets/js/so-zoom.js gắn sau khi trang chủ vẽ xong (data-src) -->
+<iframe class="so-frame" id="soFrame" data-src="so-luu-niem.html?embed=1" title="Sổ lưu niệm Sơn Hậu"
+        aria-hidden="true" tabindex="-1"></iframe>
 
 <script src="assets/js/main.js"></script>
 <script src="assets/js/silk.js" defer></script>

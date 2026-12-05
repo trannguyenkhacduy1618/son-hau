@@ -118,6 +118,12 @@
     if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); close(); }
   });
 
+  /* cho các script khác (khép sổ, khung ở trang chủ) hỏi/đóng tấm ảnh đang mở */
+  window.soPhoto = {
+    isOpen: function () { return !!current; },
+    close: function () { close(); }
+  };
+
   /* mở ảnh: bấm chuột hoặc Enter khi đang chọn */
   function bind(img) {
     if (img.dataset.zoomBound) return;
