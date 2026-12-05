@@ -84,6 +84,11 @@ body{
 }
 .book.is-closed{--shift:calc(var(--pw) * -.5)}
 .book.is-end{--shift:calc(var(--pw) * .5)}
+/* sổ đóng: khung .book vẫn rộng hai trang nhưng chỉ một nửa có giấy.
+   Quầng vàng và bóng phải bám đúng nửa có giấy, nếu không sẽ có một
+   đường vàng phát sáng lơ lửng giữa chỗ trống, cạnh bìa. */
+.book.is-closed::after{inset:0 0 0 50%}
+.book.is-end::after{inset:0 50% 0 0}
 
 /* bóng tờ giấy đang dựng lên đổ xuống hai trang đang mở */
 .book::before{
