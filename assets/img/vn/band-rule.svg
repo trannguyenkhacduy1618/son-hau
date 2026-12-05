@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 26" fill="none">
+  <!-- Dải trám lặp ngang, bước 140px — tile khít nên không bao giờ méo -->
+  <g stroke="#A96F18" fill="none" stroke-linejoin="miter">
+    <path d="M14 6L22 14L14 22L6 14ZM42 6L50 14L42 22L34 14ZM70 6L78 14L70 22L62 14ZM98 6L106 14L98 22L90 14ZM126 6L134 14L126 22L118 14Z" stroke-width="1.6" opacity=".5"/>
+    <path d="M0 25H140" stroke-width="1" opacity=".24"/>
+  </g>
+  <g fill="#A96F18" opacity=".3"><circle cx="28" cy="14" r="1.2"/><circle cx="56" cy="14" r="1.2"/><circle cx="84" cy="14" r="1.2"/><circle cx="112" cy="14" r="1.2"/></g>
+</svg>
