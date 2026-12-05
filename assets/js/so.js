@@ -90,6 +90,8 @@
   function jump(k) {
     k = Math.max(0, Math.min(MAX, k));
     if (k === spread) return;
+    /* nhảy tức thì thì không có cú lật nào để bám theo */
+    book.classList.remove('is-hug-r', 'is-hug-l');
     leaves.forEach(function (l) { l.classList.add('no-anim'); });
     spread = k;
     paint();
@@ -115,6 +117,12 @@
 
     spread = k;
 
+    /* Đang lật từ/đến hai đầu sổ: một nửa khung chưa có giấy. Quầng vàng và
+       bóng phải bám nửa còn giấy, nếu không sẽ có một đường vàng lơ lửng
+       chạy ngang khoảng trống (thấy rõ nhất lúc mở bìa). */
+    book.classList.toggle('is-hug-r', from === 0 || k === 0);
+    book.classList.toggle('is-hug-l', from >= MAX || k >= MAX);
+
     /* lá đang chuyển động: ưu tiên z-index cao nhất để nó đi qua cả hai chồng */
     var idx = k > from ? k - 1 : k;
     turning = leaves[idx] || null;
@@ -125,6 +133,7 @@
     window.setTimeout(function () {
       if (moving) moving.classList.remove('is-turning');
       book.classList.remove('is-turning');
+      book.classList.remove('is-hug-r', 'is-hug-l');
       if (turning === moving) turning = null;
       paint();
     }, 740);
