@@ -86,7 +86,7 @@
       }, instant ? 90 : 150);
     }
 
-    function hide(fromPop) {
+    function hide(fromPop, byPointer) {
       if (!isOpen) return;
       isOpen = false;
       frame.classList.remove('is-on');
@@ -96,7 +96,12 @@
       post({ so: 'reset' });                        /* sổ về bìa trước cho lần sau */
 
       if (link) {
-        try { link.focus({ preventScroll: true }); } catch (err) { link.focus(); }
+        /* bấm chuột thì đừng để lại viền focus quanh bìa; đi bằng phím thì trả focus về bìa */
+        if (byPointer) {
+          try { document.activeElement.blur(); } catch (err) { /* bỏ qua */ }
+        } else {
+          try { link.focus({ preventScroll: true }); } catch (err) { link.focus(); }
+        }
       }
       if (!fromPop) {
         try {
@@ -127,8 +132,12 @@
       if (d.so === 'ready') {
         ready = true;
         warmUp();
+      } else if (d.so === 'closing') {
+        /* KHÔNG tắt nền ở đây: sổ đang mờ dần, nếu nền sáng lên cùng lúc thì
+           trang chủ hiện xuyên qua sổ thành hai lớp chồng nhau. Để sổ tan hẳn
+           vào nền tối trước, rồi hide() mới nhấc nền tối lên. */
       } else if (d.so === 'close') {
-        hide(false);
+        hide(false, d.pointer === true);
       }
     });
 
@@ -257,6 +266,7 @@
   /* ---------------- khép sổ: lớn ra trước mặt rồi về trang chủ ---------------- */
   var busy = false;
   var restoreTimer = 0;
+  var closePointer = false;          /* khép sổ bằng chuột hay bằng phím */
 
   function restore() {
     var veil = document.querySelector('.so-zoom');
@@ -267,6 +277,7 @@
     bookEl.style.transition = '';
     bookEl.style.opacity = '';
     busy = false;
+    closePointer = false;
   }
 
   /* trang chủ gọi khi mở sổ lại quá nhanh: trả sổ về trạng thái bình thường ngay */
@@ -278,11 +289,19 @@
   function leave() {
     if (isEmbed) {
       /* nhờ trang chủ cất khung đi; sổ đã nằm dưới lớp nền tối nên không thấy gì */
-      try { window.parent.postMessage({ so: 'close' }, '*'); } catch (err) { /* bỏ qua */ }
-      restoreTimer = window.setTimeout(restore, 300);
+      try {
+        window.parent.postMessage({ so: 'close', pointer: closePointer }, '*');
+      } catch (err) { /* bỏ qua */ }
+      restoreTimer = window.setTimeout(restore, 240);
     } else {
       location.href = 'index.html';
     }
+  }
+
+  /* báo trang chủ bắt đầu trả lại trang: nền sáng dần đúng lúc sổ bắt đầu mờ đi */
+  function tellClosing() {
+    if (!isEmbed) return;
+    try { window.parent.postMessage({ so: 'closing' }, '*'); } catch (err) { /* bỏ qua */ }
   }
 
   function closeBook() {
@@ -296,7 +315,7 @@
       return;
     }
 
-    if (reduce) { leave(); return; }
+    if (reduce) { tellClosing(); leave(); return; }
 
     /* trong khung thì không dựng nền riêng: nền mờ của trang chủ vẫn ở phía sau,
        sổ chỉ lớn ra rồi mờ đi, để lộ lại trang chủ */
@@ -307,6 +326,7 @@
       document.body.appendChild(veil);
     }
     document.body.classList.add('is-so-closing');
+    tellClosing();
 
     var vw = window.innerWidth, vh = window.innerHeight;
     var r = bookEl.getBoundingClientRect();
@@ -320,25 +340,28 @@
       requestAnimationFrame(function () {
         if (veil) veil.classList.add('is-on');
         bookEl.style.transformOrigin = ox + ' 50%';
-        bookEl.style.transition = 'transform .66s cubic-bezier(.3,.72,.2,1), opacity .34s ease-in .32s';
+        /* tan vào nền tối: giữ gần như đặc suốt nửa đầu rồi mờ nhanh ở cuối,
+           để lúc sổ còn nửa trong suốt thì nền phía sau vẫn đang tối */
+        bookEl.style.transition = 'transform .46s cubic-bezier(.3,.72,.2,1), opacity .26s ease-in .20s';
         bookEl.style.transform = 'translateX(var(--shift,0)) scale(' + scale + ')';
         bookEl.style.opacity = '0';
       });
     });
 
-    window.setTimeout(leave, 700);
+    window.setTimeout(leave, 470);
   }
 
   var seal = document.getElementById('soClose');
   var backBtn = document.getElementById('soBack');
-  if (seal) seal.addEventListener('click', closeBook);
-  if (backBtn) backBtn.addEventListener('click', closeBook);
+  if (seal) seal.addEventListener('click', function () { closePointer = true; closeBook(); });
+  if (backBtn) backBtn.addEventListener('click', function () { closePointer = true; closeBook(); });
 
   /* trong khung: "← SƠN HẬU" là khép sổ, không phải mở trang chủ trong khung */
   var backLink = document.querySelector('.so-back');
   if (isEmbed && backLink) {
     backLink.addEventListener('click', function (e) {
       e.preventDefault();
+      closePointer = true;
       closeBook();
     });
   }
@@ -349,6 +372,26 @@
     if (document.querySelector('.so-photo')) return;
     closeBook();
   });
+
+  /* bấm ra ngoài cuốn sổ là khép sổ, quay về trang chủ */
+  if (isEmbed) {
+    var downX = -1, downY = -1;
+    document.addEventListener('pointerdown', function (e) {
+      downX = e.clientX;
+      downY = e.clientY;
+    }, true);
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('.book, .so-bar, .so-nav, .so-photo')) return;
+      /* kéo chuột để bôi chữ / vuốt trang không phải là "bấm ra ngoài":
+         chỉ tính khi con trỏ gần như đứng yên */
+      if (downX >= 0 && Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > 8) return;
+      closePointer = true;
+      closeBook();
+    });
+  }
 
   /* trang chủ nhờ xử lý Esc (khi con trỏ còn ở ngoài khung) */
   window.addEventListener('message', function (e) {

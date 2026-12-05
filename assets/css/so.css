@@ -600,4 +600,12 @@ html.is-embed .so-count{padding:6px 11px}
 html.is-embed .so-nav{background:none}
 /* sổ canh giữa cả khung nhìn, không bị dải trên đẩy xuống */
 html.is-embed .so-stage{min-height:100vh}
+/* bấm ra ngoài sổ = khép sổ: đổi con trỏ để người xem biết chỗ đó bấm được */
+html.is-embed .so-stage{cursor:pointer}
+html.is-embed .so-stage .book{cursor:default}
+/* lúc khép sổ: chip và nút lật mờ đi cùng cuốn sổ, không đứng lại một mình */
+html.is-embed body.is-so-closing .so-bar,
+html.is-embed body.is-so-closing .so-nav{
+  opacity:0;transition:opacity .26s ease-out;
+}
 
