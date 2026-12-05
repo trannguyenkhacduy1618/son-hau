@@ -421,7 +421,7 @@ img{display:block;max-width:100%}
   padding:clamp(40px,4.6vh,50px) clamp(22px,3vw,40px) 44px;
   border-radius:11px;
   background:
-    url('../img/vn/paper-damask.svg') repeat left top/150px 150px,
+    url('../img/vn/paper-damask.svg') repeat left top/112px 112px,
     radial-gradient(150% 130% at 50% -45%,#FFFDF4 0%,#FCF1D6 46%,#F5DFB4 100%);
   box-shadow:
     0 0 0 2px var(--ink),

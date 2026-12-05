@@ -1,4 +1,4 @@
-<svg opacity="0.075" xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+<svg opacity="0.06" xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
   <!-- Gấm chìm: sen giữa + mây cuộn bốn góc + lưới trám. Lặp liền mạch 300px. -->
   <defs>
     <g id="lotus" fill="none" stroke="#D89838" stroke-width="2" stroke-linejoin="miter" stroke-linecap="square">
