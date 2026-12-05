@@ -344,10 +344,11 @@
   margin-top:36px;font-size:11px;letter-spacing:.16em;color:#F0E2C0;
   transition:color .3s;
 }
-/* lớp phủ: bấm bìa -> cuốn sổ lớn dần rồi mở trang */
+/* lớp phủ: bấm bìa -> cuốn sổ lớn dần rồi mở trang.
+   Nền để trong suốt, việc tối + mờ trang chủ do .so-scrim lo */
 .so-zoom{
   position:fixed;inset:0;z-index:9999;pointer-events:none;
-  background:radial-gradient(120% 90% at 50% 0%,#101C52 0%,#070D2A 55%,#04081C 100%);
+  background:transparent;
   opacity:0;transition:opacity .42s ease-out;
 }
 .so-zoom.is-on{opacity:1}
@@ -366,10 +367,25 @@ body.is-so-zooming .so-book-link.reveal.is-in{opacity:0;pointer-events:none;tran
   filter:drop-shadow(0 0 24px rgba(232,195,119,.20)) drop-shadow(0 40px 60px rgba(0,0,0,.72));
   will-change:transform;
 }
+/* lớp nền: trang chủ tối đi và mờ đi, để cuốn sổ nổi lên trên chứ không thay cả trang.
+   Tối hơn ở giữa (sau lưng sổ) để sổ tách khỏi nền, nhạt dần ra bốn phía để
+   vẫn thấy trang chủ thấp thoáng phía sau */
+.so-scrim{
+  position:fixed;inset:0;z-index:9997;
+  background:
+    radial-gradient(72% 62% at 50% 50%,rgba(3,6,20,.86) 0%,rgba(3,6,20,.66) 46%,rgba(3,6,20,.46) 100%),
+    rgba(3,6,20,.34);
+  -webkit-backdrop-filter:blur(16px) saturate(.9);
+  backdrop-filter:blur(16px) saturate(.9);
+  opacity:0;pointer-events:none;
+  transition:opacity .34s ease-out;
+}
+.so-scrim.is-on{opacity:1;pointer-events:auto}
+
 /* sổ lưu niệm nạp sẵn trong iframe, ẩn cho tới khi bấm bìa */
 .so-frame{
   position:fixed;inset:0;width:100%;height:100%;border:0;
-  background:#04081C;z-index:70;
+  background:transparent;z-index:70;
   opacity:0;pointer-events:none;
   transition:opacity .18s ease-out;
 }
@@ -380,6 +396,8 @@ body.is-so-zooming .so-book-link.reveal.is-in{opacity:0;pointer-events:none;tran
 .so-frame.is-instant{transition:none}
 .so-frame.is-on{opacity:1;pointer-events:auto;z-index:9998}
 body.so-open{overflow:hidden}
+/* khoá cuộn mà thanh cuộn biến mất thì trang không được nhảy ngang */
+html{scrollbar-gutter:stable}
 
 .so-book-hint svg{width:14px;height:14px;flex:none}
 .so-book-link:hover .so-book-hint{color:#F7D167}

@@ -798,7 +798,10 @@
 <button class="to-top" id="toTop" type="button" aria-label="Cuộn lên đầu trang">↑</button>
 
 <!-- sổ lưu niệm nạp sẵn trong khung: bấm bìa là hiện ra ngay, không phải chờ tải.
+     Khung trong suốt, nằm trên lớp .so-scrim -> trang chủ vẫn nhìn thấy phía sau,
+     cuốn sổ trôi bên trên chứ không thay cả màn hình.
      src do assets/js/so-zoom.js gắn sau khi trang chủ vẽ xong (data-src) -->
+<div class="so-scrim" id="soScrim" aria-hidden="true"></div>
 <iframe class="so-frame" id="soFrame" data-src="so-luu-niem.html?embed=1" title="Sổ lưu niệm Sơn Hậu"
         aria-hidden="true" tabindex="-1"></iframe>
 

@@ -574,3 +574,30 @@ body.is-so-zooming #book{opacity:0;transition:opacity .1s linear}
 .hit:focus-visible{outline:1px dashed rgba(200,145,47,.6);outline-offset:-6px}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ==========================================================
+   Chế độ nằm trong khung ở trang chủ (?embed=1)
+   Sổ trôi bên trên trang chủ, nên nền phải trong suốt: trang chủ
+   còn nhìn thấy phía sau (đã được .so-scrim làm tối và mờ đi).
+   Thanh công cụ thu lại thành hai chip nhỏ ở hai góc, không thành
+   một dải ngang đè lên thanh của trang chủ phía sau.
+   ========================================================== */
+html.is-embed,html.is-embed body{background:transparent}
+html.is-embed .so-bar{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:transparent;border-bottom-color:transparent;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  padding:16px clamp(12px,3vw,22px);
+}
+html.is-embed .so-title{display:none}
+html.is-embed .so-back,
+html.is-embed .so-count{
+  background:rgba(4,8,26,.55);
+  border:1px solid rgba(200,145,47,.34);border-radius:2px;
+}
+html.is-embed .so-back{padding:7px 12px}
+html.is-embed .so-count{padding:6px 11px}
+html.is-embed .so-nav{background:none}
+/* sổ canh giữa cả khung nhìn, không bị dải trên đẩy xuống */
+html.is-embed .so-stage{min-height:100vh}
+

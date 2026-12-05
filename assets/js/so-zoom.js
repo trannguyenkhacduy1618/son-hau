@@ -13,6 +13,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var isEmbed = /[?&]embed=1/.test(location.search);
   var frame = document.getElementById('soFrame');
+  var scrim = document.getElementById('soScrim');
 
   /* ================= TRANG CHỦ: khung nạp sẵn ================= */
   if (frame) {
@@ -38,6 +39,10 @@
       try { frame.contentWindow.postMessage(msg, '*'); } catch (err) { /* bỏ qua */ }
     }
 
+    /* trang chủ tối + mờ đi, cuốn sổ nổi lên trên */
+    function scrimOn() { if (scrim) scrim.classList.add('is-on'); }
+    function scrimOff() { if (scrim) scrim.classList.remove('is-on'); }
+
     frame.addEventListener('load', function () {
       if (!frame.getAttribute('src')) return;     /* about:blank lúc đầu */
       ready = true;
@@ -58,6 +63,8 @@
     function reveal(instant) {
       if (isOpen) return;
       isOpen = true;
+
+      scrimOn();
 
       if (instant) {
         frame.classList.add('is-instant');
@@ -85,6 +92,7 @@
       frame.classList.remove('is-on');
       frame.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('so-open');
+      scrimOff();
       post({ so: 'reset' });                        /* sổ về bìa trước cho lần sau */
 
       if (link) {
@@ -107,6 +115,7 @@
       frame.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('so-open');
       document.body.classList.remove('is-so-zooming');
+      scrimOff();
       var veil = document.querySelector('.so-zoom');
       if (veil && veil.parentNode) veil.parentNode.removeChild(veil);
       post({ so: 'reset' });
@@ -196,6 +205,7 @@
       veil.appendChild(clone);
       document.body.appendChild(veil);
       document.body.classList.add('is-so-zooming');
+      scrimOn();                        /* trang chủ mờ đi trong lúc bìa lớn lên */
 
       /* hai nhịp để trình duyệt kịp vẽ vị trí xuất phát */
       requestAnimationFrame(function () {
@@ -288,9 +298,14 @@
 
     if (reduce) { leave(); return; }
 
-    var veil = document.createElement('div');
-    veil.className = 'so-zoom';
-    document.body.appendChild(veil);
+    /* trong khung thì không dựng nền riêng: nền mờ của trang chủ vẫn ở phía sau,
+       sổ chỉ lớn ra rồi mờ đi, để lộ lại trang chủ */
+    var veil = null;
+    if (!isEmbed) {
+      veil = document.createElement('div');
+      veil.className = 'so-zoom';
+      document.body.appendChild(veil);
+    }
     document.body.classList.add('is-so-closing');
 
     var vw = window.innerWidth, vh = window.innerHeight;
@@ -303,7 +318,7 @@
 
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
-        veil.classList.add('is-on');
+        if (veil) veil.classList.add('is-on');
         bookEl.style.transformOrigin = ox + ' 50%';
         bookEl.style.transition = 'transform .66s cubic-bezier(.3,.72,.2,1), opacity .34s ease-in .32s';
         bookEl.style.transform = 'translateX(var(--shift,0)) scale(' + scale + ')';
