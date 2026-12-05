@@ -163,7 +163,13 @@ const rgb = ([n, r, g, b]) => ({ name: n, color: { r: r / 255, g: g / 255, b: b 
     } catch (e) { /* bản Figma cũ không cho tạo style — không sao */ }
 
     let top = 0;
-    if (page.children.length > 0) {
+    /* Chạy lại thì THAY bảng cũ cùng tên, không đẻ thêm bảng trùng.
+       Bảng của bản cũ ("Bộ màn hình sản phẩm cuối") khác tên nên vẫn được giữ. */
+    const BOARD_NAME = 'SƠN HẬU · Bộ báo cáo đầy đủ v2';
+    let reuseY = null;
+    const prev = page.children.find(c => c.name === BOARD_NAME);
+    if (prev) { reuseY = prev.y; prev.remove(); }
+    if (reuseY === null && page.children.length > 0) {
       let maxY = 0;
       for (const ch of page.children) maxY = Math.max(maxY, ch.y + ch.height);
       top = maxY + 400;
@@ -190,12 +196,12 @@ const rgb = ([n, r, g, b]) => ({ name: n, color: { r: r / 255, g: g / 255, b: b 
     }
 
     const board = figma.createFrame();
-    board.name = 'SƠN HẬU · Bộ báo cáo đầy đủ v2';
+    board.name = BOARD_NAME;
     board.fills = solid(C.bg);
     board.clipsContent = false;
     page.appendChild(board);
     board.x = 0;
-    board.y = top;
+    board.y = reuseY !== null ? reuseY : top;
 
     const addText = (parent, str, x, y, opts) => {
       const t = figma.createText();
