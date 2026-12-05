@@ -1,10 +1,10 @@
 {
-  "name": "Sơn Hậu — Bộ màn hình",
+  "name": "Sơn Hậu — Bộ báo cáo đầy đủ",
   "api": "1.0.0",
   "main": "code.js",
   "editorType": ["figma"],
   "networkAccess": {
     "allowedDomains": ["https://trannguyenkhacduy1618.github.io"],
-    "reasoning": "Tải 26 ảnh màn hình của website Sơn Hậu đã xuất sẵn trên GitHub Pages."
+    "reasoning": "Tải 46 ảnh báo cáo (1440 × 900) và 8 thẻ bài PNG đã xuất sẵn trên GitHub Pages."
   }
 }
