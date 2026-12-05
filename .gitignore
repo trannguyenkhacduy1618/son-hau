@@ -19,3 +19,6 @@ node_modules/
 _export/
 
 .vercel
+
+# Ảnh tạm khi xuất bảng thiết kế
+figma/_tmp2/
