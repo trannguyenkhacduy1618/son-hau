@@ -89,9 +89,21 @@
     var from = spread;
     spread = k;
 
+    if (reduce) { paint(); return; }
+
+    /* nhảy xa (bấm chấm điều hướng): đổi ngay, không cho 5-6 lá cùng quay */
+    if (Math.abs(k - from) > 1) {
+      leaves.forEach(function (l) { l.classList.add('no-anim'); });
+      paint();
+      void book.offsetWidth;
+      window.requestAnimationFrame(function () {
+        leaves.forEach(function (l) { l.classList.remove('no-anim'); });
+      });
+      return;
+    }
+
     /* lá đang chuyển động: ưu tiên z-index cao nhất để nó đi qua cả hai chồng */
     var idx = k > from ? k - 1 : k;
-    if (reduce) { paint(); return; }
     turning = leaves[idx] || null;
     var moving = turning;
     if (moving) moving.classList.add('is-turning');
@@ -102,7 +114,7 @@
       book.classList.remove('is-turning');
       if (turning === moving) turning = null;
       paint();
-    }, 900);
+    }, 740);
   }
 
   function next() { go(spread + 1); }

@@ -348,7 +348,7 @@
 .so-zoom{
   position:fixed;inset:0;z-index:9999;pointer-events:none;
   background:radial-gradient(120% 90% at 50% 0%,#101C52 0%,#070D2A 55%,#04081C 100%);
-  opacity:0;transition:opacity .5s ease-out;
+  opacity:0;transition:opacity .42s ease-out;
 }
 .so-zoom.is-on{opacity:1}
 /* trong lúc sổ đang lớn lên thì khoá trang lại, không cho cuộn theo */
@@ -359,7 +359,7 @@ body.is-so-zooming .so-book-link{opacity:0;transition:opacity .16s}
 .so-zoom .so-book{
   position:absolute;
   transform-origin:50% 50%;
-  transition:transform .64s cubic-bezier(.3,.7,.2,1);
+  transition:transform .58s cubic-bezier(.3,.7,.2,1);
   filter:drop-shadow(0 0 24px rgba(232,195,119,.20)) drop-shadow(0 40px 60px rgba(0,0,0,.72));
   will-change:transform;
 }
