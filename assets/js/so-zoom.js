@@ -81,7 +81,7 @@
 
       window.setTimeout(function () {
         location.href = link.href;
-      }, 680);
+      }, 560);
     });
   }
 
@@ -95,29 +95,16 @@
     sessionStorage.removeItem(KEY);
   } catch (err) { /* bỏ qua */ }
 
-  if (fromZoom && !reduce) {
-    bookEl.style.transform = 'translateX(var(--shift,0)) scale(1.05)';
-    bookEl.style.opacity = '0';
-    document.documentElement.classList.add('is-so-arriving');
-
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        bookEl.style.transition = 'transform .56s cubic-bezier(.2,.7,.2,1), opacity .42s ease-out';
-        bookEl.style.transform = 'translateX(var(--shift,0)) scale(1)';
-        bookEl.style.opacity = '1';
-
-        window.setTimeout(function () {
-          bookEl.style.transition = '';
-          bookEl.style.transform = '';
-          bookEl.style.opacity = '';
-          document.documentElement.classList.remove('is-so-arriving');
-          /* vừa phóng lên xong thì mở luôn bìa, như lật tờ giấy đầu tiên */
-          var next = document.getElementById('soNext');
-          var counter = document.getElementById('soPage');
-          if (next && counter && counter.textContent.trim() === '01') next.click();
-        }, 640);
-      });
-    });
+  /* trang đã được gắn .is-so-arriving từ <head> (trước khi vẽ khung đầu),
+     nên không có nhịp trắng; CSS lo phần hiện ra, ở đây chỉ dọn lớp + mở bìa */
+  if (document.documentElement.classList.contains('is-so-arriving')) {
+    window.setTimeout(function () {
+      document.documentElement.classList.remove('is-so-arriving');
+      if (!fromZoom || reduce) return;
+      var next = document.getElementById('soNext');
+      var counter = document.getElementById('soPage');
+      if (next && counter && counter.textContent.trim() === '01') next.click();
+    }, reduce ? 0 : 120);
   }
 
   /* ---------------- khép sổ: lớn ra trước mặt rồi về trang chủ ---------------- */
