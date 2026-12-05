@@ -14,8 +14,8 @@
   --navy:#08123C;
   --navy-2:#0E1E5E;
   --red:#8E1C13;
-  --serif:'Noto Serif Display',Georgia,'Times New Roman',serif;
-  --sans:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Poltawski Nowy',Georgia,'Times New Roman',serif;
+  --sans:'Poltawski Nowy',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 
 *{box-sizing:border-box}

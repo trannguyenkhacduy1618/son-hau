@@ -24,8 +24,8 @@
   --gold-deep:#8c6128;
   --line:rgba(211,165,87,.22);
   --line-soft:rgba(211,165,87,.11);
-  --serif:'Noto Serif Display',Georgia,'Times New Roman',serif;
-  --sans:'Be Vietnam Pro','Segoe UI',Arial,sans-serif;
+  --serif:'Poltawski Nowy',Georgia,'Times New Roman',serif;
+  --sans:'Poltawski Nowy','Segoe UI',Arial,sans-serif;
   --ease:cubic-bezier(.22,.68,.24,1);
 }
 

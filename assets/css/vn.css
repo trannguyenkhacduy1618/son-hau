@@ -23,8 +23,8 @@
   --cream:var(--p-cream,#FFF7E9);
   --brown:#3a2a12;
   --line:rgba(216,152,56,.28);
-  --serif:'Noto Serif Display',Georgia,'Times New Roman',serif;
-  --sans:'Be Vietnam Pro','Segoe UI',Arial,sans-serif;
+  --serif:'Poltawski Nowy',Georgia,'Times New Roman',serif;
+  --sans:'Poltawski Nowy','Segoe UI',Arial,sans-serif;
 }
 
 *{box-sizing:border-box}

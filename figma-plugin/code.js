@@ -112,7 +112,9 @@ const PALETTE = [
   ['Vàng kim/gold-200', 0xF8, 0xE2, 0xB8], ['Vàng kim/gold-50',  0xFD, 0xF4, 0xE4],
   ['Trung tính/black', 0x08, 0x08, 0x0E], ['Trung tính/ink', 0x14, 0x18, 0x26],
   ['Trung tính/muted', 0x9D, 0xA8, 0xCC], ['Trung tính/paper', 0xFB, 0xF3, 0xE4],
-  ['Trung tính/cream', 0xFF, 0xF7, 0xE9], ['Trung tính/on-silk', 0xF6, 0xEC, 0xD9]
+  ['Trung tính/cream', 0xFF, 0xF7, 0xE9], ['Trung tính/on-silk', 0xF6, 0xEC, 0xD9],
+  /* viền mảnh trên nền giấy: vàng gốc ở 28% — phần tử thứ 5 là độ đục */
+  ['Trung tính/line', 0xD8, 0x98, 0x38, 0.28]
 ];
 
 /* --- hình học bảng ------------------------------------------------------- */
@@ -157,7 +159,9 @@ const rgb = ([n, r, g, b]) => ({ name: n, color: { r: r / 255, g: g / 255, b: b 
         if (figma.getLocalPaintStyles().some(s => s.name === name)) continue;
         const st = figma.createPaintStyle();
         st.name = name;
-        st.paints = [{ type: 'SOLID', color }];
+        st.paints = [p.length > 4
+          ? { type: 'SOLID', color, opacity: p[4] }
+          : { type: 'SOLID', color }];
         styleCount++;
       }
     } catch (e) { /* bản Figma cũ không cho tạo style — không sao */ }
