@@ -255,12 +255,14 @@ p{margin:0 0 .8em}
 .char span{display:block;font-size:.66em;letter-spacing:.16em;color:#8A7450;margin-top:.15em}
 .char em{display:block;font-size:.66em;line-height:1.5;color:var(--ink-soft);font-style:normal;margin-top:.35em}
 
-/* trang ghi chú — một đường kẻ mỗi 1,72em, vẽ bằng tile để không bị lỗi khi in */
+/* trang ghi chú — giấy kẻ dòng + lề đỏ, vẽ bằng tile để không lỗi khi in */
 .notes{
-  margin-top:.4em;flex:1;
-  background-image:linear-gradient(to bottom,rgba(120,90,40,.24) 0 1px,transparent 1px);
-  background-size:100% 1.72em;
-  background-repeat:repeat-y;
+  margin-top:.4em;flex:1;padding-left:2.4em;
+  background-image:
+    linear-gradient(to right,transparent 0 30px,rgba(178,58,46,.34) 30px 31px,transparent 31px),
+    linear-gradient(to bottom,rgba(120,90,40,.24) 0 1px,transparent 1px);
+  background-size:100% 100%,100% 1.72em;
+  background-repeat:no-repeat,repeat-y;
 }
 
 /* ---------- khối phụ ---------- */
@@ -296,17 +298,60 @@ p{margin:0 0 .8em}
 .figure--foot{margin-top:auto;margin-bottom:0}
 .quote--foot{margin-top:auto}
 
-.steps{list-style:none;margin:.3em 0 0;padding:0;counter-reset:st}
+/* ---------- ảnh dán vào sổ ----------
+   Khung ảnh trắng như ảnh in, hơi nghiêng, một miếng băng dính ở mép trên.
+   Miếng băng nằm ngoài khung nên phải đặt ở figure (không bị overflow cắt). */
+.snap{
+  position:relative;margin:.15em 0 .95em;
+  transform:rotate(-1.1deg);
+}
+.snap > .ph{
+  background:#FFFCF3;
+  padding:5px 5px 8px;
+  border:1px solid rgba(120,90,40,.22);
+  box-shadow:0 10px 20px -11px rgba(58,38,8,.6),0 1px 0 rgba(255,255,255,.7) inset;
+}
+.snap::before{
+  content:'';position:absolute;z-index:6;top:-9px;left:50%;
+  width:66px;height:18px;
+  transform:translateX(-50%) rotate(-2.6deg);
+  background:linear-gradient(180deg,rgba(240,210,146,.9),rgba(198,143,45,.62));
+  box-shadow:0 2px 5px rgba(58,38,8,.32);
+  clip-path:polygon(0 16%,6% 0,94% 4%,100% 20%,95% 88%,88% 100%,7% 96%,2% 80%);
+}
+.snap figcaption{margin-top:.85em}
+.snap--r{transform:rotate(1.2deg)}
+.snap--r::before{transform:translateX(-50%) rotate(2.4deg)}
+.snap--foot{margin-top:auto;margin-bottom:0}
+.snap--small{width:74%;margin-left:auto;margin-right:auto}
+.cap b{
+  font-family:var(--serif);font-weight:600;color:var(--gold);
+  margin-right:.5em;letter-spacing:.04em;
+}
+
+/* dãy ảnh dán kiểu sổ tay: so le, nghiêng mỗi tấm một kiểu */
+.scrap{
+  display:grid;grid-template-columns:1fr 1fr;gap:.85em .55em;
+  flex:1 1 auto;align-content:center;margin-top:.35em;
+}
+.scrap .snap{margin:0}
+.scrap .snap:nth-child(1){transform:rotate(-2.3deg)}
+.scrap .snap:nth-child(2){transform:rotate(1.7deg) translateY(.5em)}
+.scrap .snap:nth-child(3){transform:rotate(1.5deg) translateY(-.15em)}
+.scrap .snap:nth-child(4){transform:rotate(-1.8deg) translateY(.35em)}
+.scrap .snap:nth-child(2)::before{transform:translateX(-50%) rotate(3deg)}
+.scrap .snap:nth-child(3)::before{transform:translateX(-50%) rotate(-1.4deg)}
+.scrap .cap{font-size:.58em;line-height:1.35;margin-top:.32em}
+
+.steps{list-style:none;margin:.55em 0 .8em;padding:0;border-top:1px solid rgba(120,90,40,.26)}
 .steps li{
-  position:relative;padding-left:1.5em;margin-bottom:.5em;
-  font-size:.78em;line-height:1.58;color:var(--ink-soft);
+  padding:.4em 0;border-bottom:1px dotted rgba(120,90,40,.3);
+  font-size:.76em;line-height:1.5;color:var(--ink-soft);
 }
-.steps li::before{
-  counter-increment:st;content:counter(st,upper-roman);
-  position:absolute;left:0;top:.02em;
-  font-family:var(--serif);font-size:.86em;color:var(--gold);letter-spacing:.06em;
+.steps li b{
+  font-family:var(--serif);font-weight:600;color:#2E2010;margin-right:.4em;
+  letter-spacing:.02em;
 }
-.steps li b{color:#2E2010;font-weight:600}
 
 .imprint{text-align:center;margin-top:1.5em;font-size:.62em;line-height:1.7;letter-spacing:.14em;color:rgba(203,185,143,.75)}
 .imprint b{display:block;font-family:var(--serif);font-size:1.5em;letter-spacing:.16em;color:#F3CE8C;margin-bottom:.4em}
