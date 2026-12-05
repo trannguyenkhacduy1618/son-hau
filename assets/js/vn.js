@@ -704,6 +704,13 @@
         '<li><strong>[1]</strong> <a href="https://vi.wikipedia.org/wiki/San_H%E1%BA%ADu" target="_blank" rel="noopener noreferrer">Wikipedia tiếng Việt · San Hậu</a> — nội dung, cấu trúc 3 hồi, nhân vật, tác giả và niên đại.</li>' +
         '<li><strong>[2]</strong> <a href="https://ovietnam.vietnamnews.vn/tuong-the-noble-art-of-viet-nam-post395712.html" target="_blank" rel="noopener noreferrer">Vietnam News · Tuồng, the noble art of Việt Nam (18/01/2026)</a> — ngón tay của Kim Lân, cảnh Linh Tá ôm đầu tiếp tục hát, ánh sáng dẫn đường, quy ước mặt đỏ.</li>' +
         '<li>Danh mục đầy đủ trên trang giới thiệu: <a href="index.html#nguon-tham-khao">Tư liệu tham khảo [1]–[5]</a>.</li></ul>' +
+        '<p><strong>Phông sân khấu</strong> — ảnh gốc tải từ Wikimedia Commons, đã cắt và chỉnh màu cho hợp không khí vở diễn; bản chỉnh lại được phát hành theo đúng giấy phép của ảnh gốc:</p><ul>' +
+        '<li>Sảnh điện — <a href="https://commons.wikimedia.org/wiki/File:DGJ_1196_-_Throne_Room_(3445011603).jpg" target="_blank" rel="noopener noreferrer">DGJ 1196 – Throne Room</a>, Dennis G. Jarvis, CC BY-SA 2.0.</li>' +
+        '<li>Điện Thái Hòa — <a href="https://commons.wikimedia.org/wiki/File:Palace_of_Supreme_Harmony_(Dien_Thai_Hoa),_Nguyen_Dynasty_Forbidden_City,_Hue_(15436857392).jpg" target="_blank" rel="noopener noreferrer">Palace of Supreme Harmony</a>, Gary Todd, CC0.</li>' +
+        '<li>Cổng đá — <a href="https://commons.wikimedia.org/wiki/File:Hue_Vietnam_Citadel-of-Hu%E1%BA%BF-05.jpg" target="_blank" rel="noopener noreferrer">Hue Vietnam Citadel-of-Huế-05</a>, CEphoto – Uwe Aranas, CC BY-SA 3.0.</li>' +
+        '<li>Đèo — <a href="https://commons.wikimedia.org/wiki/File:Hai_Van_Pass_in_dense_fog,_Vietnam.jpg" target="_blank" rel="noopener noreferrer">Hai Van Pass in dense fog</a>, Vyacheslav Argenberg, CC BY 4.0.</li>' +
+        '<li>Cổng Bắc thành nhà Hồ — <a href="https://commons.wikimedia.org/wiki/File:C%E1%BB%95ng_B%E1%BA%AFc_th%C3%A0nh_nh%C3%A0_H%E1%BB%93_.jpg" target="_blank" rel="noopener noreferrer">Cổng Bắc thành nhà Hồ</a>, Gieng Cung, CC BY-SA 4.0.</li>' +
+        '<li>Ngọ Môn — <a href="https://commons.wikimedia.org/wiki/File:Ng%E1%BB%8D_M%C3%B4n_Hu%E1%BA%BF_-_NKS.jpg" target="_blank" rel="noopener noreferrer">Ngọ Môn Huế – NKS</a>, NKSTTSSHNVN, CC BY-SA 4.0.</li></ul>' +
         '<p class="vn-note"><strong>Phân biệt ba lớp nội dung:</strong> (a) sự kiện có chú thích [1]/[2]; ' +
         '(b) lời thoại và cảm xúc nhân vật là <strong>chuyển ngữ kịch tính hoá do game viết lại</strong>, không phải nguyên văn kịch bản tuồng; ' +
         '(c) bảy kết thúc: chỉ <strong>kết thúc 1</strong> bám theo tư liệu, sáu kết thúc còn lại là nhánh giả định do game tạo ra và đều được ghi rõ. ' +
