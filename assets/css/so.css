@@ -71,7 +71,8 @@ body{
   perspective:2600px;
   transform:translateX(var(--shift,0));
   transition:transform .6s cubic-bezier(.3,.7,.3,1);
-  filter:drop-shadow(0 34px 60px rgba(0,0,0,.62));
+  /* quầng vàng quanh sổ để bìa navy không chìm vào nền navy */
+  filter:drop-shadow(0 0 22px rgba(232,195,119,.13)) drop-shadow(0 34px 60px rgba(0,0,0,.62));
 }
 .book.is-closed{--shift:calc(var(--pw) * -.5)}
 .book.is-end{--shift:calc(var(--pw) * .5)}
@@ -114,6 +115,10 @@ body{
     radial-gradient(120% 100% at 50% 0%,var(--paper-2) 0%,var(--paper) 62%,#EFE2C8 100%);
   display:flex;flex-direction:column;
   overflow:hidden;
+  /* mép mạ vàng chạy quanh từng trang: tách sổ khỏi nền navy */
+  box-shadow:
+    inset 0 0 0 2px rgba(201,162,74,.82),
+    inset 0 0 0 4px rgba(255,246,224,.22);
 }
 .page--dark{
   background:
@@ -175,14 +180,12 @@ p{margin:0 0 .8em}
   align-items:center;justify-content:center;text-align:center;
   padding:calc(var(--ph) * .09) calc(var(--ph) * .075);
 }
-.cover__seal{
-  font-family:var(--serif);font-size:1.5em;line-height:1.05;color:var(--gold-hi);
-  border:1px solid rgba(232,195,119,.55);padding:.16em .3em;margin-bottom:.9em;
-  letter-spacing:.02em;
+.cover__logo{
+  margin:0 0 .55em;line-height:0;
 }
-.cover h1{
-  font-size:2.75em;letter-spacing:.12em;color:#FBF3DF;margin:0 0 .12em;
-  text-shadow:0 2px 0 rgba(0,0,0,.35);
+.cover__logo img{
+  width:calc(var(--ph) * .265);height:auto;display:block;
+  filter:drop-shadow(0 8px 22px rgba(0,0,0,.55));
 }
 .cover__sub{font-size:.62em;letter-spacing:.34em;color:var(--gold);margin:0 0 1.5em}
 .cover__rule{
@@ -365,6 +368,11 @@ p{margin:0 0 .8em}
 .backcover__lead{
   max-width:19em;margin:.2em 0 0;font-size:.92em;line-height:1.62;color:#D6DEF5;
 }
+.backcover__logo{
+  width:calc(var(--ph) * .135);height:auto;display:block;
+  margin:0 0 1.7em;opacity:.92;
+  filter:drop-shadow(0 6px 16px rgba(0,0,0,.5));
+}
 
 /* ---------- điều hướng ---------- */
 .so-nav{
@@ -443,7 +451,7 @@ p{margin:0 0 .8em}
   .so-stage{padding:0;display:block}
   .book{width:auto;height:auto;perspective:none;transform:none!important;filter:none}
   .leaf{position:static;width:auto;height:auto;transform:none!important}
-  .side{position:static;backface-visibility:visible;transform:none!important;overflow:visible}
+  .side{position:static;backface-visibility:visible;transform:none!important;overflow:visible;box-shadow:none}
   .side::after{display:none}
   .page{
     position:relative;inset:auto;width:148mm;height:210mm;
@@ -452,6 +460,9 @@ p{margin:0 0 .8em}
     box-shadow:none;
   }
   .page::before,.page::after{display:none}
+  /* bìa in vẫn giữ khung chỉ vàng, đặt theo mm trong vùng an toàn */
+  .page--framed::before{display:block;inset:9mm;border:1px solid rgba(200,145,47,.55)}
+  .page--framed::after{display:block;inset:11mm;border:1px solid rgba(200,145,47,.26)}
   /* trong bản in, vh không còn đúng nên đặt vị trí đầu/chân trang bằng mm */
   .runhead{top:9mm;font-size:2.5mm;letter-spacing:.26em}
   .folio{bottom:8mm;font-size:2.6mm;letter-spacing:.16em}
