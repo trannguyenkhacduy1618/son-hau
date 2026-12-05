@@ -132,93 +132,93 @@ const ASSET_ROWS = [
     { name: 'poster-thuoc-do-thuc-luc.jpg', file: 'assets/img/dien/poster-thuoc-do-thuc-luc.jpg', w: 940, h: 788 }
   ]},
   { title: 'Minh hoạ thẻ nhân vật', note: '4 tệp · hình SVG dùng ở mục nhân vật', h: 300, items: [
-    { name: 'dong-kim-lan.svg  (SVG → PNG)', file: 'figma/assets/img/cards/dong-kim-lan.png', w: 400, h: 500 },
-    { name: 'khuong-linh-ta.svg  (SVG → PNG)', file: 'figma/assets/img/cards/khuong-linh-ta.png', w: 400, h: 500 },
-    { name: 'ta-on-dinh.svg  (SVG → PNG)', file: 'figma/assets/img/cards/ta-on-dinh.png', w: 400, h: 500 },
-    { name: 'ta-thien-lang.svg  (SVG → PNG)', file: 'figma/assets/img/cards/ta-thien-lang.png', w: 400, h: 500 }
+    { name: 'dong-kim-lan.svg  (SVG → PNG)', file: 'figma/assets/img/cards/dong-kim-lan.png', w: 400, h: 500, plate: 'light' },
+    { name: 'khuong-linh-ta.svg  (SVG → PNG)', file: 'figma/assets/img/cards/khuong-linh-ta.png', w: 400, h: 500, plate: 'light' },
+    { name: 'ta-on-dinh.svg  (SVG → PNG)', file: 'figma/assets/img/cards/ta-on-dinh.png', w: 400, h: 500, plate: 'light' },
+    { name: 'ta-thien-lang.svg  (SVG → PNG)', file: 'figma/assets/img/cards/ta-thien-lang.png', w: 400, h: 500, plate: 'light' }
   ]},
   { title: 'Nhân vật trên sân khấu', note: '11 tệp · tư thế đứng và biểu cảm khi đối đầu', h: 300, items: [
-    { name: 'char-1-dong-kim-lan.png', file: 'assets/img/vn/char-1-dong-kim-lan.png', w: 319, h: 367 },
-    { name: 'char-2-ta-on-dinh.png', file: 'assets/img/vn/char-2-ta-on-dinh.png', w: 352, h: 370 },
-    { name: 'char-3-khuong-linh-ta.png', file: 'assets/img/vn/char-3-khuong-linh-ta.png', w: 241, h: 372 },
-    { name: 'char-4-ta-thien-lang.png', file: 'assets/img/vn/char-4-ta-thien-lang.png', w: 271, h: 381 },
-    { name: 'pose-1-1.png', file: 'assets/img/vn/pose-1-1.png', w: 140, h: 231 },
-    { name: 'pose-1-2.png', file: 'assets/img/vn/pose-1-2.png', w: 151, h: 234 },
-    { name: 'pose-1-3.png', file: 'assets/img/vn/pose-1-3.png', w: 171, h: 224 },
-    { name: 'pose-2-1.png', file: 'assets/img/vn/pose-2-1.png', w: 194, h: 252 },
-    { name: 'pose-3-1.png', file: 'assets/img/vn/pose-3-1.png', w: 166, h: 239 },
-    { name: 'pose-4-1.png', file: 'assets/img/vn/pose-4-1.png', w: 190, h: 256 },
-    { name: 'pose-4-2.png', file: 'assets/img/vn/pose-4-2.png', w: 140, h: 228 }
+    { name: 'char-1-dong-kim-lan.png', file: 'assets/img/vn/char-1-dong-kim-lan.png', w: 319, h: 367, plate: 'light' },
+    { name: 'char-2-ta-on-dinh.png', file: 'assets/img/vn/char-2-ta-on-dinh.png', w: 352, h: 370, plate: 'light' },
+    { name: 'char-3-khuong-linh-ta.png', file: 'assets/img/vn/char-3-khuong-linh-ta.png', w: 241, h: 372, plate: 'light' },
+    { name: 'char-4-ta-thien-lang.png', file: 'assets/img/vn/char-4-ta-thien-lang.png', w: 271, h: 381, plate: 'light' },
+    { name: 'pose-1-1.png', file: 'assets/img/vn/pose-1-1.png', w: 140, h: 231, plate: 'light' },
+    { name: 'pose-1-2.png', file: 'assets/img/vn/pose-1-2.png', w: 151, h: 234, plate: 'light' },
+    { name: 'pose-1-3.png', file: 'assets/img/vn/pose-1-3.png', w: 171, h: 224, plate: 'light' },
+    { name: 'pose-2-1.png', file: 'assets/img/vn/pose-2-1.png', w: 194, h: 252, plate: 'light' },
+    { name: 'pose-3-1.png', file: 'assets/img/vn/pose-3-1.png', w: 166, h: 239, plate: 'light' },
+    { name: 'pose-4-1.png', file: 'assets/img/vn/pose-4-1.png', w: 190, h: 256, plate: 'light' },
+    { name: 'pose-4-2.png', file: 'assets/img/vn/pose-4-2.png', w: 140, h: 228, plate: 'light' }
   ]},
   { title: 'Chân dung & biểu cảm', note: '20 tệp · 10 khuôn mặt, bản vuông và bản dọc', h: 150, items: [
-    { name: 'face-1-1.png', file: 'assets/img/vn/face-1-1.png', w: 104, h: 143 },
-    { name: 'face-1-2.png', file: 'assets/img/vn/face-1-2.png', w: 103, h: 144 },
-    { name: 'face-1-3.png', file: 'assets/img/vn/face-1-3.png', w: 104, h: 142 },
-    { name: 'face-2-1.png', file: 'assets/img/vn/face-2-1.png', w: 106, h: 142 },
-    { name: 'face-2-2.png', file: 'assets/img/vn/face-2-2.png', w: 106, h: 142 },
-    { name: 'face-2-3.png', file: 'assets/img/vn/face-2-3.png', w: 106, h: 142 },
-    { name: 'face-3-1.png', file: 'assets/img/vn/face-3-1.png', w: 110, h: 144 },
-    { name: 'face-3-2.png', file: 'assets/img/vn/face-3-2.png', w: 112, h: 143 },
-    { name: 'face-4-1.png', file: 'assets/img/vn/face-4-1.png', w: 122, h: 149 },
-    { name: 'face-4-2.png', file: 'assets/img/vn/face-4-2.png', w: 123, h: 141 },
-    { name: 'face-1-1-sq.png', file: 'assets/img/vn/portrait/face-1-1-sq.png', w: 220, h: 220 },
-    { name: 'face-1-2-sq.png', file: 'assets/img/vn/portrait/face-1-2-sq.png', w: 220, h: 220 },
-    { name: 'face-1-3-sq.png', file: 'assets/img/vn/portrait/face-1-3-sq.png', w: 220, h: 220 },
-    { name: 'face-2-1-sq.png', file: 'assets/img/vn/portrait/face-2-1-sq.png', w: 220, h: 220 },
-    { name: 'face-2-2-sq.png', file: 'assets/img/vn/portrait/face-2-2-sq.png', w: 220, h: 220 },
-    { name: 'face-2-3-sq.png', file: 'assets/img/vn/portrait/face-2-3-sq.png', w: 220, h: 220 },
-    { name: 'face-3-1-sq.png', file: 'assets/img/vn/portrait/face-3-1-sq.png', w: 220, h: 220 },
-    { name: 'face-3-2-sq.png', file: 'assets/img/vn/portrait/face-3-2-sq.png', w: 220, h: 220 },
-    { name: 'face-4-1-sq.png', file: 'assets/img/vn/portrait/face-4-1-sq.png', w: 220, h: 220 },
-    { name: 'face-4-2-sq.png', file: 'assets/img/vn/portrait/face-4-2-sq.png', w: 220, h: 220 }
+    { name: 'face-1-1.png', file: 'assets/img/vn/face-1-1.png', w: 104, h: 143, plate: 'light' },
+    { name: 'face-1-2.png', file: 'assets/img/vn/face-1-2.png', w: 103, h: 144, plate: 'light' },
+    { name: 'face-1-3.png', file: 'assets/img/vn/face-1-3.png', w: 104, h: 142, plate: 'light' },
+    { name: 'face-2-1.png', file: 'assets/img/vn/face-2-1.png', w: 106, h: 142, plate: 'light' },
+    { name: 'face-2-2.png', file: 'assets/img/vn/face-2-2.png', w: 106, h: 142, plate: 'light' },
+    { name: 'face-2-3.png', file: 'assets/img/vn/face-2-3.png', w: 106, h: 142, plate: 'light' },
+    { name: 'face-3-1.png', file: 'assets/img/vn/face-3-1.png', w: 110, h: 144, plate: 'light' },
+    { name: 'face-3-2.png', file: 'assets/img/vn/face-3-2.png', w: 112, h: 143, plate: 'light' },
+    { name: 'face-4-1.png', file: 'assets/img/vn/face-4-1.png', w: 122, h: 149, plate: 'light' },
+    { name: 'face-4-2.png', file: 'assets/img/vn/face-4-2.png', w: 123, h: 141, plate: 'light' },
+    { name: 'face-1-1-sq.png', file: 'assets/img/vn/portrait/face-1-1-sq.png', w: 220, h: 220, plate: 'light' },
+    { name: 'face-1-2-sq.png', file: 'assets/img/vn/portrait/face-1-2-sq.png', w: 220, h: 220, plate: 'light' },
+    { name: 'face-1-3-sq.png', file: 'assets/img/vn/portrait/face-1-3-sq.png', w: 220, h: 220, plate: 'light' },
+    { name: 'face-2-1-sq.png', file: 'assets/img/vn/portrait/face-2-1-sq.png', w: 220, h: 220, plate: 'light' },
+    { name: 'face-2-2-sq.png', file: 'assets/img/vn/portrait/face-2-2-sq.png', w: 220, h: 220, plate: 'light' },
+    { name: 'face-2-3-sq.png', file: 'assets/img/vn/portrait/face-2-3-sq.png', w: 220, h: 220, plate: 'light' },
+    { name: 'face-3-1-sq.png', file: 'assets/img/vn/portrait/face-3-1-sq.png', w: 220, h: 220, plate: 'light' },
+    { name: 'face-3-2-sq.png', file: 'assets/img/vn/portrait/face-3-2-sq.png', w: 220, h: 220, plate: 'light' },
+    { name: 'face-4-1-sq.png', file: 'assets/img/vn/portrait/face-4-1-sq.png', w: 220, h: 220, plate: 'light' },
+    { name: 'face-4-2-sq.png', file: 'assets/img/vn/portrait/face-4-2-sq.png', w: 220, h: 220, plate: 'light' }
   ]},
   { title: 'Giao diện game', note: '9 tệp · khung thoại, nút chọn, dải trang trí', h: 110, items: [
-    { name: 'band-rule.svg  (SVG → PNG)', file: 'figma/assets/img/vn/band-rule.png', w: 280, h: 52 },
-    { name: 'box-blue.png', file: 'assets/img/vn/box-blue.png', w: 488, h: 208 },
-    { name: 'box-red.png', file: 'assets/img/vn/box-red.png', w: 515, h: 208 },
-    { name: 'choice-1.png', file: 'assets/img/vn/choice-1.png', w: 211, h: 51 },
-    { name: 'choice-2.png', file: 'assets/img/vn/choice-2.png', w: 211, h: 52 },
-    { name: 'choice-3.png', file: 'assets/img/vn/choice-3.png', w: 211, h: 52 },
-    { name: 'choice-4.png', file: 'assets/img/vn/choice-4.png', w: 211, h: 56 },
-    { name: 'choice-wide.png', file: 'assets/img/vn/choice-wide.png', w: 900, h: 52 },
-    { name: 'ribbon-gem.svg  (SVG → PNG)', file: 'figma/assets/img/vn/ribbon-gem.png', w: 20, h: 20 }
+    { name: 'band-rule.svg  (SVG → PNG)', file: 'figma/assets/img/vn/band-rule.png', w: 280, h: 52, plate: 'dark' },
+    { name: 'box-blue.png', file: 'assets/img/vn/box-blue.png', w: 488, h: 208, plate: 'dark' },
+    { name: 'box-red.png', file: 'assets/img/vn/box-red.png', w: 515, h: 208, plate: 'dark' },
+    { name: 'choice-1.png', file: 'assets/img/vn/choice-1.png', w: 211, h: 51, plate: 'light' },
+    { name: 'choice-2.png', file: 'assets/img/vn/choice-2.png', w: 211, h: 52, plate: 'light' },
+    { name: 'choice-3.png', file: 'assets/img/vn/choice-3.png', w: 211, h: 52, plate: 'light' },
+    { name: 'choice-4.png', file: 'assets/img/vn/choice-4.png', w: 211, h: 56, plate: 'light' },
+    { name: 'choice-wide.png', file: 'assets/img/vn/choice-wide.png', w: 900, h: 52, plate: 'light' },
+    { name: 'ribbon-gem.svg  (SVG → PNG)', file: 'figma/assets/img/vn/ribbon-gem.png', w: 20, h: 20, plate: 'dark' }
   ]},
   { title: 'Lá tarot', note: '8 tệp · hình vẽ SVG cho 4 chương và 4 nhân vật', h: 260, items: [
-    { name: 'ch-1.svg  (SVG → PNG)', file: 'figma/assets/img/tarot/ch-1.png', w: 480, h: 600 },
-    { name: 'ch-2.svg  (SVG → PNG)', file: 'figma/assets/img/tarot/ch-2.png', w: 480, h: 600 },
-    { name: 'ch-3.svg  (SVG → PNG)', file: 'figma/assets/img/tarot/ch-3.png', w: 480, h: 600 },
-    { name: 'ch-4.svg  (SVG → PNG)', file: 'figma/assets/img/tarot/ch-4.png', w: 480, h: 600 },
+    { name: 'ch-1.svg  (SVG → PNG)', file: 'figma/assets/img/tarot/ch-1.png', w: 480, h: 600, plate: 'light' },
+    { name: 'ch-2.svg  (SVG → PNG)', file: 'figma/assets/img/tarot/ch-2.png', w: 480, h: 600, plate: 'dark' },
+    { name: 'ch-3.svg  (SVG → PNG)', file: 'figma/assets/img/tarot/ch-3.png', w: 480, h: 600, plate: 'light' },
+    { name: 'ch-4.svg  (SVG → PNG)', file: 'figma/assets/img/tarot/ch-4.png', w: 480, h: 600, plate: 'light' },
     { name: 'char-kim-lan.svg  (SVG → PNG)', file: 'figma/assets/img/tarot/char-kim-lan.png', w: 480, h: 600 },
     { name: 'char-linh-ta.svg  (SVG → PNG)', file: 'figma/assets/img/tarot/char-linh-ta.png', w: 480, h: 600 },
     { name: 'char-on-dinh.svg  (SVG → PNG)', file: 'figma/assets/img/tarot/char-on-dinh.png', w: 480, h: 600 },
     { name: 'char-thien-lang.svg  (SVG → PNG)', file: 'figma/assets/img/tarot/char-thien-lang.png', w: 480, h: 600 }
   ]},
-  { title: 'Hoa văn & trang trí', note: '9 tệp · mẫu SVG · nền lụa, đám mây, sen, thổ cẩm', h: 130, items: [
-    { name: 'band.svg  (SVG → PNG)', file: 'figma/assets/img/deco/band.png', w: 960, h: 192 },
-    { name: 'cloud.svg  (SVG → PNG)', file: 'figma/assets/img/deco/cloud.png', w: 600, h: 340 },
-    { name: 'damask-chim-nau.svg  (SVG → PNG)', file: 'figma/assets/img/deco/damask-chim-nau.png', w: 600, h: 600 },
-    { name: 'damask-chim-soft.svg  (SVG → PNG)', file: 'figma/assets/img/deco/damask-chim-soft.png', w: 600, h: 600 },
-    { name: 'damask-chim.svg  (SVG → PNG)', file: 'figma/assets/img/deco/damask-chim.png', w: 600, h: 600 },
-    { name: 'damask.svg  (SVG → PNG)', file: 'figma/assets/img/deco/damask.png', w: 600, h: 600 },
-    { name: 'lotus.svg  (SVG → PNG)', file: 'figma/assets/img/deco/lotus.png', w: 480, h: 280 },
-    { name: 'silk.svg  (SVG → PNG)', file: 'figma/assets/img/deco/silk.png', w: 240, h: 240 },
-    { name: 'weave.svg  (SVG → PNG)', file: 'figma/assets/img/deco/weave.png', w: 48, h: 48 }
+  { title: 'Hoa văn & trang trí', note: '9 tệp · mẫu SVG · nền lụa, đám mây, sen, thổ cẩm (vài mẫu là gấm chìm, cố ý rất nhạt)', h: 220, items: [
+    { name: 'band.svg  (SVG → PNG)', file: 'figma/assets/img/deco/band.png', w: 960, h: 192, plate: 'light' },
+    { name: 'cloud.svg  (SVG → PNG)', file: 'figma/assets/img/deco/cloud.png', w: 600, h: 340, plate: 'light' },
+    { name: 'damask-chim-nau.svg  (SVG → PNG)', file: 'figma/assets/img/deco/damask-chim-nau.png', w: 600, h: 600, plate: 'dark' },
+    { name: 'damask-chim-soft.svg  (SVG → PNG)', file: 'figma/assets/img/deco/damask-chim-soft.png', w: 600, h: 600, plate: 'dark' },
+    { name: 'damask-chim.svg  (SVG → PNG)', file: 'figma/assets/img/deco/damask-chim.png', w: 600, h: 600, plate: 'light' },
+    { name: 'damask.svg  (SVG → PNG)', file: 'figma/assets/img/deco/damask.png', w: 600, h: 600, plate: 'light' },
+    { name: 'lotus.svg  (SVG → PNG)', file: 'figma/assets/img/deco/lotus.png', w: 480, h: 280, plate: 'light' },
+    { name: 'silk.svg  (SVG → PNG)', file: 'figma/assets/img/deco/silk.png', w: 240, h: 240, plate: 'dark' },
+    { name: 'weave.svg  (SVG → PNG)', file: 'figma/assets/img/deco/weave.png', w: 48, h: 48, plate: 'dark' }
   ]},
   { title: 'Bộ nhận diện', note: '9 tệp · biểu tượng và khoá logo, bản sáng / tối', h: 220, items: [
-    { name: 'bieu-tuong-dark-vuong.png', file: 'assets/img/brand/bieu-tuong-dark-vuong.png', w: 342, h: 342 },
-    { name: 'bieu-tuong-dark.png', file: 'assets/img/brand/bieu-tuong-dark.png', w: 247, h: 342 },
-    { name: 'bieu-tuong-light-vuong.png', file: 'assets/img/brand/bieu-tuong-light-vuong.png', w: 342, h: 342 },
-    { name: 'bieu-tuong-light.png', file: 'assets/img/brand/bieu-tuong-light.png', w: 247, h: 342 },
-    { name: 'bieu-tuong-sheet-light.png', file: 'assets/img/brand/bieu-tuong-sheet-light.png', w: 247, h: 342 },
-    { name: 'bieu-tuong-sheet-vuong.png', file: 'assets/img/brand/bieu-tuong-sheet-vuong.png', w: 342, h: 342 },
-    { name: 'bieu-tuong-sheet.png', file: 'assets/img/brand/bieu-tuong-sheet.png', w: 247, h: 342 },
-    { name: 'logo-sheet-dark.png', file: 'assets/img/brand/logo-sheet-dark.png', w: 247, h: 342 },
-    { name: 'logo-sheet-light.png', file: 'assets/img/brand/logo-sheet-light.png', w: 247, h: 342 }
+    { name: 'bieu-tuong-dark-vuong.png', file: 'assets/img/brand/bieu-tuong-dark-vuong.png', w: 342, h: 342, plate: 'light' },
+    { name: 'bieu-tuong-dark.png', file: 'assets/img/brand/bieu-tuong-dark.png', w: 247, h: 342, plate: 'light' },
+    { name: 'bieu-tuong-light-vuong.png', file: 'assets/img/brand/bieu-tuong-light-vuong.png', w: 342, h: 342, plate: 'dark' },
+    { name: 'bieu-tuong-light.png', file: 'assets/img/brand/bieu-tuong-light.png', w: 247, h: 342, plate: 'dark' },
+    { name: 'bieu-tuong-sheet-light.png', file: 'assets/img/brand/bieu-tuong-sheet-light.png', w: 247, h: 342, plate: 'dark' },
+    { name: 'bieu-tuong-sheet-vuong.png', file: 'assets/img/brand/bieu-tuong-sheet-vuong.png', w: 342, h: 342, plate: 'light' },
+    { name: 'bieu-tuong-sheet.png', file: 'assets/img/brand/bieu-tuong-sheet.png', w: 247, h: 342, plate: 'light' },
+    { name: 'logo-sheet-dark.png', file: 'assets/img/brand/logo-sheet-dark.png', w: 247, h: 342, plate: 'light' },
+    { name: 'logo-sheet-light.png', file: 'assets/img/brand/logo-sheet-light.png', w: 247, h: 342, plate: 'dark' }
   ]},
   { title: 'Ảnh nền & ấn phẩm khác', note: '7 tệp · ảnh bìa poster, mã QR, ảnh mua vé, bảng tổng hợp thẻ', h: 240, items: [
-    { name: 'logo-son-hau-cover.png', file: 'assets/img/logo-son-hau-cover.png', w: 494, h: 684 },
-    { name: 'logo-son-hau-light.png', file: 'assets/img/logo-son-hau-light.png', w: 247, h: 342 },
-    { name: 'logo-son-hau.png', file: 'assets/img/logo-son-hau.png', w: 247, h: 342 },
+    { name: 'logo-son-hau-cover.png', file: 'assets/img/logo-son-hau-cover.png', w: 494, h: 684, plate: 'dark' },
+    { name: 'logo-son-hau-light.png', file: 'assets/img/logo-son-hau-light.png', w: 247, h: 342, plate: 'dark' },
+    { name: 'logo-son-hau.png', file: 'assets/img/logo-son-hau.png', w: 247, h: 342, plate: 'light' },
     { name: 'mua-ve.png', file: 'assets/img/mua-ve.png', w: 584, h: 566 },
     { name: 'qr-poster.png', file: 'assets/img/qr-poster.png', w: 1120, h: 1120 },
     { name: 'son-hau-bg.jpg', file: 'assets/img/son-hau-bg.jpg', w: 902, h: 506 },
@@ -262,7 +262,9 @@ const C = {
   bg:    { r: 0.024, g: 0.059, b: 0.322 },   // #060F52
   gold:  { r: 0.910, g: 0.682, b: 0.306 },   // #E8AE4E
   cream: { r: 0.965, g: 0.937, b: 0.890 },
-  mute:  { r: 0.616, g: 0.639, b: 0.741 }
+  mute:  { r: 0.616, g: 0.639, b: 0.741 },
+  plateDark:  { r: 0.086, g: 0.133, b: 0.310 },   // #16224F — nền lót cho nét sáng
+  plateLight: { r: 0.631, g: 0.604, b: 0.549 }    // #A19A8C — nền lót cho nét tối
 };
 const solid = (c, o) => [{ type: 'SOLID', color: c, opacity: o === undefined ? 1 : o }];
 const rgb = ([n, r, g, b]) => ({ name: n, color: { r: r / 255, g: g / 255, b: b / 255 } });
@@ -484,25 +486,69 @@ const rgb = ([n, r, g, b]) => ({ name: n, color: { r: r / 255, g: g / 255, b: b 
       PAD + 4, cursorY + 66, { size: 24, color: C.mute });
     cursorY += HEADER_H;
 
+    /* Kho ảnh có đủ cỡ: ảnh dọc 40 px cạnh ảnh ngang 1 400 px, nên nhãn
+       (tên tệp + kích thước, ~30 ký tự) không thể luôn vừa bề rộng ảnh.
+       Vì vậy: mỗi ô rộng tối thiểu CELL_MIN, nhãn tự xuống dòng trong đúng
+       bề rộng ô, và chiều cao nhãn được ĐỌC LẠI từ Figma (cap.height) để
+       hàng sau không đè lên nhãn hàng trước. */
     const maxW = CONTENT_W - PAD * 2;
+    const CELL_MIN = 230, CELL_GAP = 70;
+
+    /* 69/105 tệp có nền trong suốt (mọi hình SVG đã render + nhân vật, thẻ,
+       biểu tượng). Đặt thẳng lên nền xanh đậm thì nét vẽ tối biến mất. Mỗi
+       tệp được lót một phiếu màu, tông do chính màu nét vẽ quyết định:
+       nét sáng (gấm chìm, biểu tượng vàng) -> phiếu tối; nét tối (viền áo,
+       chân dung) -> phiếu sáng. Ảnh JPEG đục thì không thấy phiếu. */
+    const addAsset = (x, y, w, h, name, caption, file, plate) => {
+      if (plate) {
+        const bg = figma.createRectangle();
+        bg.name = name + ' · nền lót';
+        bg.fills = solid(plate === 'dark' ? C.plateDark : C.plateLight);
+        board.appendChild(bg);
+        bg.resize(w, h);
+        bg.x = x; bg.y = y;
+      }
+
+      const frame = figma.createFrame();
+      frame.name = name;
+      frame.fills = [{ type: 'IMAGE', imageHash: img[file].hash, scaleMode: 'FILL' }];
+      frame.clipsContent = true;
+      board.appendChild(frame);
+      frame.resize(w, h);
+      frame.x = x; frame.y = y;
+
+      const cap = figma.createText();
+      cap.fontName = { family: 'Inter', style: 'Medium' };
+      cap.characters = caption;
+      cap.fontSize = 22;
+      cap.lineHeight = { value: 30, unit: 'PIXELS' };
+      cap.fills = solid(C.cream, 0.9);
+      cap.textAutoResize = 'HEIGHT';
+      cap.resize(Math.max(w, CELL_MIN), 10);
+      board.appendChild(cap);
+      cap.x = x; cap.y = y + h + 20;
+      return cap.height;
+    };
+
     for (const row of ASSET_ROWS) {
       addText(board, row.title, PAD, cursorY, { size: 34, weight: 'Medium', color: C.cream });
       addText(board, row.note, PAD + 460, cursorY + 6, { size: 22, color: C.mute, opacity: 0.8 });
       cursorY += 76;
 
-      let x = PAD, rowH = 0;
+      let x = PAD, rowH = 0, capH = 0;
       for (const a of row.items) {
         const w = Math.max(40, Math.round(a.w * row.h / a.h));
-        if (x > PAD && x + w > PAD + maxW) {
-          cursorY += rowH + CAPTION_H + 70;
-          x = PAD;
+        const cw = Math.max(w, CELL_MIN);
+        if (x > PAD && x + cw > PAD + maxW) {
+          cursorY += rowH + capH + 80;
+          x = PAD; rowH = 0; capH = 0;
         }
-        addShot(x, cursorY, w, row.h, a.name,
-                a.name + '  ·  ' + a.w + '×' + a.h, a.file);
-        x += w + 60;
-        rowH = row.h;
+        capH = Math.max(capH, addAsset(x, cursorY, w, row.h, a.name,
+                        a.name + '  ·  ' + a.w + '×' + a.h, a.file, a.plate));
+        x += cw + CELL_GAP;
+        rowH = Math.max(rowH, row.h);
       }
-      cursorY += rowH + CAPTION_H + 140;
+      cursorY += rowH + capH + 150;
     }
 
     board.resize(CONTENT_W, cursorY + PAD);
