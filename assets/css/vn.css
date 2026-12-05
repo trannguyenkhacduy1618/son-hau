@@ -418,9 +418,11 @@ img{display:block;max-width:100%}
   --rib-1:#1B3A8F;        /* dải tên: trên */
   --rib-2:#080F2E;        /* dải tên: dưới */
   position:relative;flex:1 1 auto;min-width:0;min-height:clamp(132px,15vh,168px);
-  padding:clamp(26px,3.2vh,36px) clamp(22px,3vw,40px) 34px;
+  padding:clamp(40px,4.6vh,50px) clamp(22px,3vw,40px) 44px;
   border-radius:11px;
-  background:radial-gradient(150% 130% at 50% -45%,#FFFDF4 0%,#FCF1D6 46%,#F5DFB4 100%);
+  background:
+    url('../img/vn/paper-damask.svg') repeat left top/150px 150px,
+    radial-gradient(150% 130% at 50% -45%,#FFFDF4 0%,#FCF1D6 46%,#F5DFB4 100%);
   box-shadow:
     0 0 0 2px var(--ink),
     0 0 0 3px #F8EAC8,
@@ -431,12 +433,28 @@ img{display:block;max-width:100%}
   color:var(--brown);cursor:pointer;
 }
 .vn-dialogue.is-red{--ink:#5C0B06;--rib-1:#8E1C13;--rib-2:#400504}
-.vn-dialogue::before,.vn-dialogue::after{
-  content:'';position:absolute;bottom:7px;width:140px;height:44px;pointer-events:none;
+/* dải sóng mây chạy suốt đáy — ảnh lặp theo bước 132px nên không bao giờ bị kéo */
+.vn-dialogue::before{
+  content:'';position:absolute;left:22px;right:22px;bottom:10px;height:20px;pointer-events:none;
+  background:url('../img/vn/cloud-band.svg') repeat-x left bottom/auto 20px;
+}
+/* chỉ vàng chạy sát mép trong + hai cụm mây góc đè lên chỉ */
+.vn-deco{
+  position:absolute;inset:7px;pointer-events:none;
+  border:1px solid rgba(169,111,24,.42);border-radius:7px;
+}
+.vn-deco::before,.vn-deco::after{
+  content:'';position:absolute;bottom:-4px;width:88px;height:42px;
   background:url('../img/vn/ornament.svg') no-repeat center/contain;
 }
-.vn-dialogue::before{left:11px}
-.vn-dialogue::after{right:11px;transform:scaleX(-1)}
+.vn-deco::before{left:5px}
+.vn-deco::after{right:5px;transform:scaleX(-1)}
+/* cụm mây góc trên-phải (góc trên-trái đã có dải tên) */
+.vn-dialogue::after{
+  content:'';position:absolute;top:3px;right:12px;width:88px;height:42px;pointer-events:none;
+  background:url('../img/vn/ornament.svg') no-repeat center/contain;
+  transform:scale(-1,-1);
+}
 .vn-dialogue:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
 .vn-nameplate{
   position:absolute;left:26px;top:-13px;margin:0;height:27px;
@@ -451,7 +469,10 @@ img{display:block;max-width:100%}
 }
 .vn-nameplate::before{
   content:'';position:absolute;inset:1.5px;z-index:-1;
-  background:linear-gradient(180deg,var(--rib-1),var(--rib-2));
+  background:
+    url('../img/vn/ribbon-gem.svg') no-repeat 11px center/6px 6px,
+    url('../img/vn/ribbon-gem.svg') no-repeat right 11px center/6px 6px,
+    linear-gradient(180deg,var(--rib-1),var(--rib-2));
   clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 50%,100% 100%,8px 100%,0 50%);
 }
 .vn-text{
@@ -638,10 +659,11 @@ img{display:block;max-width:100%}
   .vn-portrait span{font-size:11px}
   /* khung giấy: viền dày + hoa văn ở đáy nên phải chừa đủ lề trên/dưới, nếu
      không chữ sẽ tràn lên đè dải tên và tràn xuống đè hoa văn + mũi tên ▼ */
-  .vn-dialogue{min-height:152px;padding:34px 16px 30px}
-  .vn-dialogue::before,.vn-dialogue::after{width:96px;height:30px;bottom:5px}
-  .vn-dialogue::before{left:6px}
-  .vn-dialogue::after{right:6px}
+  .vn-dialogue{min-height:152px;padding:34px 16px 34px}
+  /* máy nhỏ: bỏ cụm mây góc (chữ chạm vào), chỉ giữ dải sóng + chỉ vàng */
+  .vn-dialogue::after,.vn-deco::before,.vn-deco::after{display:none}
+  .vn-dialogue::before{left:14px;right:14px;bottom:9px;height:16px;
+    background-size:auto 16px}
   .vn-nameplate{font-size:8.5px;letter-spacing:.05em;left:14px;top:-11px;height:23px;padding:0 15px 0 19px}
   .vn-text{font-size:11.5px;line-height:1.62;min-height:0;max-width:100%}
   .vn-fact{font-size:9px;line-height:1.45;margin-top:6px;padding:5px 34px 0 0}
@@ -661,9 +683,7 @@ img{display:block;max-width:100%}
   .vn-hud-title strong{display:none}
   .vn-hud-title img{width:14px;height:20px}
   /* máy hẹp: thu hoa văn góc để không chạm dòng chữ cuối và mũi tên ▼ */
-  .vn-dialogue::before,.vn-dialogue::after{width:76px;height:24px;bottom:6px}
-  .vn-dialogue::before{left:5px}
-  .vn-dialogue::after{right:5px}
+  .vn-dialogue::before{left:11px;right:11px;bottom:8px;height:14px;background-size:auto 14px}
   .vn-continue{right:15px;bottom:26px;font-size:11px}
 }
 /* máy hẹp: thu chữ thanh tiện ích để cả 5 mục nằm gọn, không bị cắt cụt chữ đầu */

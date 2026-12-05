@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">
+  <!-- viên ngọc nhỏ hai đầu dải tên -->
+  <path d="M5 0 10 5 5 10 0 5z" fill="#F3CE8C"/>
+  <path d="M5 1.6 8.4 5 5 8.4 1.6 5z" fill="none" stroke="#8A5A16" stroke-width=".7"/>
+</svg>
