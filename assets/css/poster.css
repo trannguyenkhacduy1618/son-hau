@@ -279,7 +279,7 @@
   transform:perspective(1500px) rotateY(-15deg) rotateX(4deg) rotateZ(-.6deg);
   transform-style:preserve-3d;
   /* quầng vàng: tách bìa navy khỏi nền navy */
-  filter:drop-shadow(0 0 26px rgba(232,195,119,.22)) drop-shadow(0 34px 42px rgba(0,0,0,.62));
+  filter:drop-shadow(0 0 18px rgba(232,195,119,.15)) drop-shadow(0 34px 42px rgba(0,0,0,.62));
   transition:transform .55s var(--ease),filter .55s var(--ease);
 }
 .so-book-link:hover .so-book,
@@ -289,11 +289,11 @@
 }
 /* mép giấy phía phải — mạ vàng */
 .so-book__pages{
-  position:absolute;top:8px;bottom:8px;right:-9px;width:16px;border-radius:0 3px 3px 0;
+  position:absolute;top:9px;bottom:9px;right:-8px;width:13px;border-radius:0 2px 2px 0;
   background:
-    repeating-linear-gradient(90deg,rgba(255,246,220,.42) 0 1px,rgba(120,80,14,.30) 1px 2px),
-    linear-gradient(90deg,#EAD096 0%,#C79A45 42%,#9A6B1C 100%);
-  box-shadow:inset -2px 0 4px rgba(90,60,20,.35),0 0 0 1px rgba(232,195,119,.5);
+    repeating-linear-gradient(90deg,rgba(255,246,220,.30) 0 1px,rgba(120,80,14,.26) 1px 2px),
+    linear-gradient(90deg,#E0C68C 0%,#BC8F41 46%,#8C5F19 100%);
+  box-shadow:inset -2px 0 4px rgba(90,60,20,.35),0 0 0 1px rgba(232,195,119,.38);
 }
 /* bìa */
 .so-book__face{
@@ -319,12 +319,18 @@
   flex:0 0 auto;width:56%;height:auto;margin:0 0 8%;
   filter:drop-shadow(0 6px 16px rgba(0,0,0,.55));
 }
-.so-book__s{font-size:7px;letter-spacing:.3em;color:var(--gold);margin:9px 0 0}
+.so-book__s{
+  font-family:var(--serif);font-size:10px;letter-spacing:.005em;
+  color:var(--gold);margin:10px 0 0;
+}
 .so-book__rule{
-  width:44%;height:1px;margin:9% 0 7%;
+  width:44%;height:1px;margin:8% 0 6%;
   background:linear-gradient(90deg,transparent,var(--gold),transparent);
 }
-.so-book__k{font-size:8px;letter-spacing:.34em;color:#CBB98F;margin:0}
+.so-book__k{
+  font-family:var(--serif);font-size:11.5px;letter-spacing:.01em;
+  color:#CBB98F;margin:0;
+}
 /* dải ruy-băng thả khỏi gáy */
 .so-book__ribbon{
   position:absolute;left:22%;bottom:-26px;width:11px;height:40px;
@@ -337,6 +343,25 @@
   display:flex;align-items:center;justify-content:center;gap:8px;
   margin-top:36px;font-size:11px;letter-spacing:.16em;color:#F0E2C0;
   transition:color .3s;
+}
+/* lớp phủ: bấm bìa -> cuốn sổ lớn dần rồi mở trang */
+.so-zoom{
+  position:fixed;inset:0;z-index:9999;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 0%,#101C52 0%,#070D2A 55%,#04081C 100%);
+  opacity:0;transition:opacity .5s ease-out;
+}
+.so-zoom.is-on{opacity:1}
+/* trong lúc sổ đang lớn lên thì khoá trang lại, không cho cuộn theo */
+body.is-so-zooming{overflow:hidden}
+body.is-so-zooming .so-book-hint{opacity:0;transition:opacity .25s}
+/* ẩn cuốn sổ nhỏ đi: bản sao đang lớn dần đã đứng đúng chỗ nó */
+body.is-so-zooming .so-book-link{opacity:0;transition:opacity .16s}
+.so-zoom .so-book{
+  position:absolute;
+  transform-origin:50% 50%;
+  transition:transform .64s cubic-bezier(.3,.7,.2,1);
+  filter:drop-shadow(0 0 24px rgba(232,195,119,.20)) drop-shadow(0 40px 60px rgba(0,0,0,.72));
+  will-change:transform;
 }
 .so-book-hint svg{width:14px;height:14px;flex:none}
 .so-book-link:hover .so-book-hint{color:#F7D167}

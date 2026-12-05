@@ -95,12 +95,14 @@
     turning = leaves[idx] || null;
     var moving = turning;
     if (moving) moving.classList.add('is-turning');
+    book.classList.add('is-turning');
     paint();
     window.setTimeout(function () {
       if (moving) moving.classList.remove('is-turning');
+      book.classList.remove('is-turning');
       if (turning === moving) turning = null;
       paint();
-    }, 820);
+    }, 900);
   }
 
   function next() { go(spread + 1); }
