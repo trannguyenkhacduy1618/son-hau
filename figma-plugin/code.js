@@ -7,6 +7,7 @@
 
 const BASE = 'https://trannguyenkhacduy1618.github.io/son-hau/figma/v2/';
 const CARD_BASE = 'https://trannguyenkhacduy1618.github.io/son-hau/figma/the-bai/';
+const ASSET_BASE = 'https://trannguyenkhacduy1618.github.io/son-hau/';
 
 const W0 = 1440, H0 = 900;
 
@@ -94,6 +95,137 @@ const CARD_ROWS = [
 ];
 const CARD_H = 1000;
 
+/* --- toàn bộ hình ảnh dùng trong dự án: ảnh nền, ảnh chèn, SVG đã render --- */
+const ASSET_ROWS = [
+  { title: 'Phông sân khấu', note: '6 tệp · nền visual novel, sổ lưu niệm và thẻ chương', h: 240, items: [
+    { name: 'battle.jpg', file: 'assets/img/stage/battle.jpg', w: 2400, h: 1200 },
+    { name: 'court.jpg', file: 'assets/img/stage/court.jpg', w: 2400, h: 1200 },
+    { name: 'fortress.jpg', file: 'assets/img/stage/fortress.jpg', w: 2400, h: 1200 },
+    { name: 'mountain.jpg', file: 'assets/img/stage/mountain.jpg', w: 2400, h: 1200 },
+    { name: 'prison.jpg', file: 'assets/img/stage/prison.jpg', w: 2400, h: 1200 },
+    { name: 'throne.jpg', file: 'assets/img/stage/throne.jpg', w: 2400, h: 1200 }
+  ]},
+  { title: 'Ảnh tư liệu', note: '15 tệp · các khối nội dung trang chủ', h: 260, items: [
+    { name: 'ao-dien.jpg', file: 'assets/img/photo/ao-dien.jpg', w: 1200, h: 900 },
+    { name: 'canh-dien.jpg', file: 'assets/img/photo/canh-dien.jpg', w: 1600, h: 1030 },
+    { name: 'cung-dinh.jpg', file: 'assets/img/photo/cung-dinh.jpg', w: 1600, h: 1160 },
+    { name: 'dai-boi.jpg', file: 'assets/img/photo/dai-boi.jpg', w: 1600, h: 1200 },
+    { name: 'dien-tap.jpg', file: 'assets/img/photo/dien-tap.jpg', w: 1500, h: 1125 },
+    { name: 'ganh-hat-1924.jpg', file: 'assets/img/photo/ganh-hat-1924.jpg', w: 800, h: 560 },
+    { name: 'ganh-hat-saigon.jpg', file: 'assets/img/photo/ganh-hat-saigon.jpg', w: 1600, h: 1050 },
+    { name: 'hoa-trang.jpg', file: 'assets/img/photo/hoa-trang.jpg', w: 1200, h: 800 },
+    { name: 'le-ton-vuong.jpg', file: 'assets/img/photo/le-ton-vuong.jpg', w: 1600, h: 1160 },
+    { name: 'mat-na.jpg', file: 'assets/img/photo/mat-na.jpg', w: 1200, h: 900 },
+    { name: 'ngai-vang.jpg', file: 'assets/img/photo/ngai-vang.jpg', w: 1400, h: 1050 },
+    { name: 'nghe-nhan.jpg', file: 'assets/img/photo/nghe-nhan.jpg', w: 1200, h: 800 },
+    { name: 'phuc-trang.jpg', file: 'assets/img/photo/phuc-trang.jpg', w: 1200, h: 1600 },
+    { name: 'san-khau-tuong.jpg', file: 'assets/img/photo/san-khau-tuong.jpg', w: 1600, h: 1160 },
+    { name: 'vu-khi.jpg', file: 'assets/img/photo/vu-khi.jpg', w: 1200, h: 900 }
+  ]},
+  { title: 'Ảnh diễn & poster', note: '7 tệp · mục ảnh diễn và poster báo chí', h: 240, items: [
+    { name: '01-co-kiem-tren-san-khau.jpg', file: 'assets/img/dien/01-co-kiem-tren-san-khau.jpg', w: 812, h: 780 },
+    { name: '02-la-co-lenh.jpg', file: 'assets/img/dien/02-la-co-lenh.jpg', w: 600, h: 400 },
+    { name: '03-guom-va-giap.jpg', file: 'assets/img/dien/03-guom-va-giap.jpg', w: 377, h: 478 },
+    { name: '04-anh-sang-do.jpg', file: 'assets/img/dien/04-anh-sang-do.jpg', w: 510, h: 570 },
+    { name: 'poster-kiet-tac-tuong-co.jpg', file: 'assets/img/dien/poster-kiet-tac-tuong-co.jpg', w: 677, h: 478 },
+    { name: 'poster-son-hau-lotte.jpg', file: 'assets/img/dien/poster-son-hau-lotte.jpg', w: 1100, h: 864 },
+    { name: 'poster-thuoc-do-thuc-luc.jpg', file: 'assets/img/dien/poster-thuoc-do-thuc-luc.jpg', w: 940, h: 788 }
+  ]},
+  { title: 'Minh hoạ thẻ nhân vật', note: '4 tệp · hình SVG dùng ở mục nhân vật', h: 300, items: [
+    { name: 'dong-kim-lan.svg  (SVG → PNG)', file: 'figma/assets/img/cards/dong-kim-lan.png', w: 400, h: 500 },
+    { name: 'khuong-linh-ta.svg  (SVG → PNG)', file: 'figma/assets/img/cards/khuong-linh-ta.png', w: 400, h: 500 },
+    { name: 'ta-on-dinh.svg  (SVG → PNG)', file: 'figma/assets/img/cards/ta-on-dinh.png', w: 400, h: 500 },
+    { name: 'ta-thien-lang.svg  (SVG → PNG)', file: 'figma/assets/img/cards/ta-thien-lang.png', w: 400, h: 500 }
+  ]},
+  { title: 'Nhân vật trên sân khấu', note: '11 tệp · tư thế đứng và biểu cảm khi đối đầu', h: 300, items: [
+    { name: 'char-1-dong-kim-lan.png', file: 'assets/img/vn/char-1-dong-kim-lan.png', w: 319, h: 367 },
+    { name: 'char-2-ta-on-dinh.png', file: 'assets/img/vn/char-2-ta-on-dinh.png', w: 352, h: 370 },
+    { name: 'char-3-khuong-linh-ta.png', file: 'assets/img/vn/char-3-khuong-linh-ta.png', w: 241, h: 372 },
+    { name: 'char-4-ta-thien-lang.png', file: 'assets/img/vn/char-4-ta-thien-lang.png', w: 271, h: 381 },
+    { name: 'pose-1-1.png', file: 'assets/img/vn/pose-1-1.png', w: 140, h: 231 },
+    { name: 'pose-1-2.png', file: 'assets/img/vn/pose-1-2.png', w: 151, h: 234 },
+    { name: 'pose-1-3.png', file: 'assets/img/vn/pose-1-3.png', w: 171, h: 224 },
+    { name: 'pose-2-1.png', file: 'assets/img/vn/pose-2-1.png', w: 194, h: 252 },
+    { name: 'pose-3-1.png', file: 'assets/img/vn/pose-3-1.png', w: 166, h: 239 },
+    { name: 'pose-4-1.png', file: 'assets/img/vn/pose-4-1.png', w: 190, h: 256 },
+    { name: 'pose-4-2.png', file: 'assets/img/vn/pose-4-2.png', w: 140, h: 228 }
+  ]},
+  { title: 'Chân dung & biểu cảm', note: '20 tệp · 10 khuôn mặt, bản vuông và bản dọc', h: 150, items: [
+    { name: 'face-1-1.png', file: 'assets/img/vn/face-1-1.png', w: 104, h: 143 },
+    { name: 'face-1-2.png', file: 'assets/img/vn/face-1-2.png', w: 103, h: 144 },
+    { name: 'face-1-3.png', file: 'assets/img/vn/face-1-3.png', w: 104, h: 142 },
+    { name: 'face-2-1.png', file: 'assets/img/vn/face-2-1.png', w: 106, h: 142 },
+    { name: 'face-2-2.png', file: 'assets/img/vn/face-2-2.png', w: 106, h: 142 },
+    { name: 'face-2-3.png', file: 'assets/img/vn/face-2-3.png', w: 106, h: 142 },
+    { name: 'face-3-1.png', file: 'assets/img/vn/face-3-1.png', w: 110, h: 144 },
+    { name: 'face-3-2.png', file: 'assets/img/vn/face-3-2.png', w: 112, h: 143 },
+    { name: 'face-4-1.png', file: 'assets/img/vn/face-4-1.png', w: 122, h: 149 },
+    { name: 'face-4-2.png', file: 'assets/img/vn/face-4-2.png', w: 123, h: 141 },
+    { name: 'face-1-1-sq.png', file: 'assets/img/vn/portrait/face-1-1-sq.png', w: 220, h: 220 },
+    { name: 'face-1-2-sq.png', file: 'assets/img/vn/portrait/face-1-2-sq.png', w: 220, h: 220 },
+    { name: 'face-1-3-sq.png', file: 'assets/img/vn/portrait/face-1-3-sq.png', w: 220, h: 220 },
+    { name: 'face-2-1-sq.png', file: 'assets/img/vn/portrait/face-2-1-sq.png', w: 220, h: 220 },
+    { name: 'face-2-2-sq.png', file: 'assets/img/vn/portrait/face-2-2-sq.png', w: 220, h: 220 },
+    { name: 'face-2-3-sq.png', file: 'assets/img/vn/portrait/face-2-3-sq.png', w: 220, h: 220 },
+    { name: 'face-3-1-sq.png', file: 'assets/img/vn/portrait/face-3-1-sq.png', w: 220, h: 220 },
+    { name: 'face-3-2-sq.png', file: 'assets/img/vn/portrait/face-3-2-sq.png', w: 220, h: 220 },
+    { name: 'face-4-1-sq.png', file: 'assets/img/vn/portrait/face-4-1-sq.png', w: 220, h: 220 },
+    { name: 'face-4-2-sq.png', file: 'assets/img/vn/portrait/face-4-2-sq.png', w: 220, h: 220 }
+  ]},
+  { title: 'Giao diện game', note: '9 tệp · khung thoại, nút chọn, dải trang trí', h: 110, items: [
+    { name: 'band-rule.svg  (SVG → PNG)', file: 'figma/assets/img/vn/band-rule.png', w: 280, h: 52 },
+    { name: 'box-blue.png', file: 'assets/img/vn/box-blue.png', w: 488, h: 208 },
+    { name: 'box-red.png', file: 'assets/img/vn/box-red.png', w: 515, h: 208 },
+    { name: 'choice-1.png', file: 'assets/img/vn/choice-1.png', w: 211, h: 51 },
+    { name: 'choice-2.png', file: 'assets/img/vn/choice-2.png', w: 211, h: 52 },
+    { name: 'choice-3.png', file: 'assets/img/vn/choice-3.png', w: 211, h: 52 },
+    { name: 'choice-4.png', file: 'assets/img/vn/choice-4.png', w: 211, h: 56 },
+    { name: 'choice-wide.png', file: 'assets/img/vn/choice-wide.png', w: 900, h: 52 },
+    { name: 'ribbon-gem.svg  (SVG → PNG)', file: 'figma/assets/img/vn/ribbon-gem.png', w: 20, h: 20 }
+  ]},
+  { title: 'Lá tarot', note: '8 tệp · hình vẽ SVG cho 4 chương và 4 nhân vật', h: 260, items: [
+    { name: 'ch-1.svg  (SVG → PNG)', file: 'figma/assets/img/tarot/ch-1.png', w: 480, h: 600 },
+    { name: 'ch-2.svg  (SVG → PNG)', file: 'figma/assets/img/tarot/ch-2.png', w: 480, h: 600 },
+    { name: 'ch-3.svg  (SVG → PNG)', file: 'figma/assets/img/tarot/ch-3.png', w: 480, h: 600 },
+    { name: 'ch-4.svg  (SVG → PNG)', file: 'figma/assets/img/tarot/ch-4.png', w: 480, h: 600 },
+    { name: 'char-kim-lan.svg  (SVG → PNG)', file: 'figma/assets/img/tarot/char-kim-lan.png', w: 480, h: 600 },
+    { name: 'char-linh-ta.svg  (SVG → PNG)', file: 'figma/assets/img/tarot/char-linh-ta.png', w: 480, h: 600 },
+    { name: 'char-on-dinh.svg  (SVG → PNG)', file: 'figma/assets/img/tarot/char-on-dinh.png', w: 480, h: 600 },
+    { name: 'char-thien-lang.svg  (SVG → PNG)', file: 'figma/assets/img/tarot/char-thien-lang.png', w: 480, h: 600 }
+  ]},
+  { title: 'Hoa văn & trang trí', note: '9 tệp · mẫu SVG · nền lụa, đám mây, sen, thổ cẩm', h: 130, items: [
+    { name: 'band.svg  (SVG → PNG)', file: 'figma/assets/img/deco/band.png', w: 960, h: 192 },
+    { name: 'cloud.svg  (SVG → PNG)', file: 'figma/assets/img/deco/cloud.png', w: 600, h: 340 },
+    { name: 'damask-chim-nau.svg  (SVG → PNG)', file: 'figma/assets/img/deco/damask-chim-nau.png', w: 600, h: 600 },
+    { name: 'damask-chim-soft.svg  (SVG → PNG)', file: 'figma/assets/img/deco/damask-chim-soft.png', w: 600, h: 600 },
+    { name: 'damask-chim.svg  (SVG → PNG)', file: 'figma/assets/img/deco/damask-chim.png', w: 600, h: 600 },
+    { name: 'damask.svg  (SVG → PNG)', file: 'figma/assets/img/deco/damask.png', w: 600, h: 600 },
+    { name: 'lotus.svg  (SVG → PNG)', file: 'figma/assets/img/deco/lotus.png', w: 480, h: 280 },
+    { name: 'silk.svg  (SVG → PNG)', file: 'figma/assets/img/deco/silk.png', w: 240, h: 240 },
+    { name: 'weave.svg  (SVG → PNG)', file: 'figma/assets/img/deco/weave.png', w: 48, h: 48 }
+  ]},
+  { title: 'Bộ nhận diện', note: '9 tệp · biểu tượng và khoá logo, bản sáng / tối', h: 220, items: [
+    { name: 'bieu-tuong-dark-vuong.png', file: 'assets/img/brand/bieu-tuong-dark-vuong.png', w: 342, h: 342 },
+    { name: 'bieu-tuong-dark.png', file: 'assets/img/brand/bieu-tuong-dark.png', w: 247, h: 342 },
+    { name: 'bieu-tuong-light-vuong.png', file: 'assets/img/brand/bieu-tuong-light-vuong.png', w: 342, h: 342 },
+    { name: 'bieu-tuong-light.png', file: 'assets/img/brand/bieu-tuong-light.png', w: 247, h: 342 },
+    { name: 'bieu-tuong-sheet-light.png', file: 'assets/img/brand/bieu-tuong-sheet-light.png', w: 247, h: 342 },
+    { name: 'bieu-tuong-sheet-vuong.png', file: 'assets/img/brand/bieu-tuong-sheet-vuong.png', w: 342, h: 342 },
+    { name: 'bieu-tuong-sheet.png', file: 'assets/img/brand/bieu-tuong-sheet.png', w: 247, h: 342 },
+    { name: 'logo-sheet-dark.png', file: 'assets/img/brand/logo-sheet-dark.png', w: 247, h: 342 },
+    { name: 'logo-sheet-light.png', file: 'assets/img/brand/logo-sheet-light.png', w: 247, h: 342 }
+  ]},
+  { title: 'Ảnh nền & ấn phẩm khác', note: '7 tệp · ảnh bìa poster, mã QR, ảnh mua vé, bảng tổng hợp thẻ', h: 240, items: [
+    { name: 'logo-son-hau-cover.png', file: 'assets/img/logo-son-hau-cover.png', w: 494, h: 684 },
+    { name: 'logo-son-hau-light.png', file: 'assets/img/logo-son-hau-light.png', w: 247, h: 342 },
+    { name: 'logo-son-hau.png', file: 'assets/img/logo-son-hau.png', w: 247, h: 342 },
+    { name: 'mua-ve.png', file: 'assets/img/mua-ve.png', w: 584, h: 566 },
+    { name: 'qr-poster.png', file: 'assets/img/qr-poster.png', w: 1120, h: 1120 },
+    { name: 'son-hau-bg.jpg', file: 'assets/img/son-hau-bg.jpg', w: 902, h: 506 },
+    { name: '00-tong-hop-8-la.png', file: 'assets/img/the-bai/00-tong-hop-8-la.png', w: 3040, h: 3040 }
+  ]}
+];
+
 /* --- bảng màu để tạo Figma color styles --------------------------------- */
 const PALETTE = [
   ['Xanh hoàng gia/blue-900', 0x06, 0x0F, 0x52], ['Xanh hoàng gia/blue-800', 0x0A, 0x18, 0x70],
@@ -180,7 +312,9 @@ const rgb = ([n, r, g, b]) => ({ name: n, color: { r: r / 255, g: g / 255, b: b 
     }
 
     const img = {};
-    const total = SCREENS.length + CARD_ROWS.reduce((a, r) => a + r.items.length, 0);
+    const total = SCREENS.length
+      + CARD_ROWS.reduce((a, r) => a + r.items.length, 0)
+      + ASSET_ROWS.reduce((a, r) => a + r.items.length, 0);
     let done = 0;
     figma.notify('Đang tải ' + total + ' ảnh…', { timeout: 4000 });
 
@@ -195,6 +329,14 @@ const rgb = ([n, r, g, b]) => ({ name: n, color: { r: r / 255, g: g / 255, b: b 
         const res = await fetch(CARD_BASE + c.file);
         if (!res.ok) throw new Error('Không tải được ' + c.file + ' (HTTP ' + res.status + ')');
         img[c.file] = figma.createImage(new Uint8Array(await res.arrayBuffer()));
+        figma.notify('Đang tải ' + (++done) + '/' + total, { timeout: 900 });
+      }
+    }
+    for (const row of ASSET_ROWS) {
+      for (const a of row.items) {
+        const res = await fetch(ASSET_BASE + a.file);
+        if (!res.ok) throw new Error('Không tải được ' + a.file + ' (HTTP ' + res.status + ')');
+        img[a.file] = figma.createImage(new Uint8Array(await res.arrayBuffer()));
         figma.notify('Đang tải ' + (++done) + '/' + total, { timeout: 900 });
       }
     }
@@ -227,10 +369,10 @@ const rgb = ([n, r, g, b]) => ({ name: n, color: { r: r / 255, g: g / 255, b: b 
     addText(board, 'Bộ báo cáo sản phẩm cuối · tuồng cổ Việt Nam', PAD, cursorY,
       { size: 40, weight: 'Medium', color: C.gold });
     cursorY += 66;
-    addText(board, '46 ảnh 1440 × 900 · gồm 14 khung sổ lưu niệm, 2 bảng phông chữ, 2 bảng tông màu · 8 thẻ bài PNG để riêng',
+    addText(board, '46 ảnh 1440 × 900 · 8 thẻ bài · 105 tệp hình ảnh gốc (nền, ảnh chèn, SVG đã render)',
       PAD, cursorY, { size: 26, color: C.mute });
     cursorY += 60;
-    addText(board, 'Trang chủ  ·  Đặt vé  ·  Visual novel  ·  Sổ lưu niệm  ·  Bảng logo  ·  Điện thoại  ·  Phông chữ  ·  Tông màu',
+    addText(board, 'Trang chủ  ·  Đặt vé  ·  Visual novel  ·  Sổ lưu niệm  ·  Bảng logo  ·  Điện thoại  ·  Phông chữ  ·  Tông màu  ·  Toàn bộ hình ảnh',
       PAD, cursorY, { size: 22, color: C.mute, opacity: 0.8 });
     cursorY += 96;
 
@@ -334,10 +476,39 @@ const rgb = ([n, r, g, b]) => ({ name: n, color: { r: r / 255, g: g / 255, b: b 
       cursorY += CARD_H + CAPTION_H + 110;
     }
 
+    /* --- toàn bộ hình ảnh ------------------------------------------------ */
+    cursorY += 40;
+    addText(board, 'TOÀN BỘ HÌNH ẢNH', PAD, cursorY,
+      { size: 54, weight: 'Bold', color: C.gold, letterSpacing: 2 });
+    addText(board, '105 tệp trong assets/img · ảnh làm nền, ảnh chèn và hình vẽ SVG đã render 2×',
+      PAD + 4, cursorY + 66, { size: 24, color: C.mute });
+    cursorY += HEADER_H;
+
+    const maxW = CONTENT_W - PAD * 2;
+    for (const row of ASSET_ROWS) {
+      addText(board, row.title, PAD, cursorY, { size: 34, weight: 'Medium', color: C.cream });
+      addText(board, row.note, PAD + 460, cursorY + 6, { size: 22, color: C.mute, opacity: 0.8 });
+      cursorY += 76;
+
+      let x = PAD, rowH = 0;
+      for (const a of row.items) {
+        const w = Math.max(40, Math.round(a.w * row.h / a.h));
+        if (x > PAD && x + w > PAD + maxW) {
+          cursorY += rowH + CAPTION_H + 70;
+          x = PAD;
+        }
+        addShot(x, cursorY, w, row.h, a.name,
+                a.name + '  ·  ' + a.w + '×' + a.h, a.file);
+        x += w + 60;
+        rowH = row.h;
+      }
+      cursorY += rowH + CAPTION_H + 140;
+    }
+
     board.resize(CONTENT_W, cursorY + PAD);
     figma.viewport.scrollAndZoomIntoView([board]);
     figma.notify(
-      `Xong · 46 ảnh + 8 thẻ bài` + (styleCount ? ` · ${styleCount} color style` : '') +
+      `Xong · 46 ảnh + 8 thẻ bài + 105 tệp hình` + (styleCount ? ` · ${styleCount} color style` : '') +
       ` → page “${page.name}”`, { timeout: 6000 });
     setTimeout(() => figma.closePlugin(), 1800);
   } catch (err) {
