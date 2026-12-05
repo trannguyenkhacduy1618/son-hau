@@ -63,7 +63,8 @@ body{
 
 /* ---------- quyển sổ ---------- */
 .book{
-  --ph:min(78vh,720px);
+  /* --ph co theo bề ngang để hai trang luôn nằm trong khung nhìn */
+  --ph:min(78vh, 720px, calc((100vw - 48px) / 1.4106));
   --pw:calc(var(--ph) * 0.7053);
   position:relative;
   width:calc(var(--pw) * 2);
@@ -193,10 +194,6 @@ p{margin:0 0 .8em}
   margin:0 auto 1.4em;
 }
 .cover__kind{font-size:.72em;letter-spacing:.42em;color:#CBB98F;margin-bottom:.5em}
-.cover__note{
-  position:absolute;left:0;right:0;bottom:calc(var(--ph) * .085);
-  font-size:.58em;letter-spacing:.3em;color:rgba(203,185,143,.8);
-}
 .cover__orn{
   position:absolute;top:calc(var(--ph) * .05);left:0;right:0;height:calc(var(--ph) * .05);
   background:url('../img/deco/lotus.svg') no-repeat center/contain;
@@ -204,11 +201,12 @@ p{margin:0 0 .8em}
 }
 
 /* ---------- mục lục ---------- */
+.toc-title{font-size:2.2em;margin-bottom:.72em}
 .toc{list-style:none;margin:.2em 0 0;padding:0}
 .toc li{
   display:flex;align-items:baseline;gap:.5em;
-  padding:.42em 0;border-bottom:1px dotted rgba(120,90,40,.32);
-  font-size:.88em;
+  padding:.86em 0;border-bottom:1px dotted rgba(120,90,40,.32);
+  font-size:.95em;
 }
 .toc li:last-child{border-bottom:0}
 .toc .t-num{font-family:var(--serif);color:var(--gold);width:2.4em;flex:none}
@@ -269,14 +267,6 @@ p{margin:0 0 .8em}
 }
 
 /* ---------- khối phụ ---------- */
-.colophon{
-  margin-top:auto;padding-top:.9em;padding-bottom:1.3em;
-  border-top:1px solid rgba(120,90,40,.28);
-  font-size:.63em;line-height:1.62;color:#8A7450;
-}
-.colophon b{color:#2E2010;font-weight:600}
-.colophon span{display:block}
-
 .craft-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75em 1.15em;margin-top:.35em}
 .craft-grid h4{font-size:.88em;margin:0 0 .18em;color:#2E2010;letter-spacing:.005em}
 .craft-grid h4 span{font-family:var(--serif);color:var(--gold);margin-right:.4em}
@@ -310,13 +300,13 @@ p{margin:0 0 .8em}
 }
 .snap > .ph{
   background:#FFFCF3;
-  padding:5px 5px 8px;
+  padding:.36em .36em .58em;
   border:1px solid rgba(120,90,40,.22);
   box-shadow:0 10px 20px -11px rgba(58,38,8,.6),0 1px 0 rgba(255,255,255,.7) inset;
 }
 .snap::before{
-  content:'';position:absolute;z-index:6;top:-9px;left:50%;
-  width:66px;height:18px;
+  content:'';position:absolute;z-index:6;top:-.65em;left:50%;
+  width:4.8em;height:1.3em;
   transform:translateX(-50%) rotate(-2.6deg);
   background:linear-gradient(180deg,rgba(240,210,146,.9),rgba(198,143,45,.62));
   box-shadow:0 2px 5px rgba(58,38,8,.32);
@@ -373,6 +363,10 @@ p{margin:0 0 .8em}
   margin:0 0 1.7em;opacity:.92;
   filter:drop-shadow(0 6px 16px rgba(0,0,0,.5));
 }
+.backcover__mark{
+  position:absolute;left:0;right:0;bottom:calc(var(--ph) * .085);
+  font-size:.58em;letter-spacing:.3em;color:rgba(203,185,143,.7);margin:0;
+}
 
 /* ---------- điều hướng ---------- */
 .so-nav{
@@ -405,69 +399,3 @@ p{margin:0 0 .8em}
 .hit:focus-visible{outline:1px dashed rgba(200,145,47,.6);outline-offset:-6px}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* ---------- điện thoại: đọc dọc ---------- */
-/* Giới hạn ở screen: khi in A5 bề rộng trang chỉ ~559px nên nếu để chung,
-   các luật mobile sẽ đè lên bản in (mất dòng chạy đầu trang, số trang trôi). */
-@media screen and (max-width:860px){
-  .so-bar{gap:8px;padding:8px 10px}
-  .so-title{display:none}
-  .so-back{font-size:10px;padding:5px 9px;white-space:nowrap;flex:none}
-  .so-count{font-size:11px;white-space:nowrap;flex:none;margin-left:auto}
-  .so-lbl{display:none}
-  .so-bar .so-btn{height:32px;padding:0 11px;font-size:9.5px;letter-spacing:.08em;white-space:nowrap;flex:none}
-  .so-stage{display:block;padding:12px 10px 96px}
-  .book{
-    --pw:min(92vw,430px);
-    width:var(--pw);height:auto;perspective:none;transform:none!important;filter:none;
-    margin:0 auto;
-  }
-  .leaf{position:static;width:100%;height:auto;transform:none!important;transition:none}
-  .side{position:static;inset:auto;backface-visibility:visible;transform:none!important;overflow:visible}
-  .side::after{display:none}
-  .page{
-    position:relative;inset:auto;
-    min-height:calc(var(--pw) * 1.418);
-    height:auto;
-    margin:0 auto 14px;
-    box-shadow:0 10px 24px rgba(0,0,0,.45);
-    padding:calc(var(--pw) * .11) calc(var(--pw) * .095) calc(var(--pw) * .1);
-    font-size:calc(var(--pw) * .0425);
-  }
-  .chapter-open,.cover{padding:calc(var(--pw) * .12) calc(var(--pw) * .1)}
-  .chapter-open__card{width:58%}
-  .folio,.runhead{position:static;display:block;margin-top:.6em}
-  .runhead{display:none}
-  .hit{display:none}
-  .so-nav{position:fixed}
-  .so-dots{display:none}
-}
-
-/* ---------- in A5 ---------- */
-@media print{
-  @page{size:A5;margin:0}
-  body{background:#fff}
-  .so-bar,.so-nav,.hit{display:none!important}
-  .so-stage{padding:0;display:block}
-  .book{width:auto;height:auto;perspective:none;transform:none!important;filter:none}
-  .leaf{position:static;width:auto;height:auto;transform:none!important}
-  .side{position:static;backface-visibility:visible;transform:none!important;overflow:visible;box-shadow:none}
-  .side::after{display:none}
-  .page{
-    position:relative;inset:auto;width:148mm;height:210mm;
-    page-break-after:always;break-after:page;
-    padding:15mm 14mm 13mm;font-size:3.9mm;
-    box-shadow:none;
-  }
-  .page::before,.page::after{display:none}
-  /* bìa in vẫn giữ khung chỉ vàng, đặt theo mm trong vùng an toàn */
-  .page--framed::before{display:block;inset:9mm;border:1px solid rgba(200,145,47,.55)}
-  .page--framed::after{display:block;inset:11mm;border:1px solid rgba(200,145,47,.26)}
-  /* trong bản in, vh không còn đúng nên đặt vị trí đầu/chân trang bằng mm */
-  .runhead{top:9mm;font-size:2.5mm;letter-spacing:.26em}
-  .folio{bottom:8mm;font-size:2.6mm;letter-spacing:.16em}
-  .folio--l{left:14mm}
-  .folio--r{right:14mm}
-  .cover__note{bottom:14mm;font-size:2.4mm}
-  .cover__orn{top:9mm;height:11mm}
-}
