@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 46" fill="none">
+  <!-- Hoa văn góc dưới — vector, kích thước cố định nên không bao giờ bị kéo giãn -->
+  <g stroke="#B87C20" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- xoắn mây lớn -->
+    <path d="M14 45c-3.4-12 4.2-21 14.8-21 8 0 14 6 14 13 0 6.2-5 11-11 11-5 0-8-3.2-8-7.6 0-4 2.8-6.9 6-6.9"
+          stroke-width="1.9" opacity=".62"/>
+    <!-- xoắn mây nhỏ -->
+    <path d="M44 45c1-7 7-11.6 13.4-11.6 6 0 10.4 4 11.6 9.2" stroke-width="1.7" opacity=".52"/>
+    <!-- chân mây: hai gò sóng rồi vuốt mảnh -->
+    <path d="M69 45h8c4.6 0 6-4.6 11-4.6 4 0 5.6 3.1 9.6 3.3 3.2.2 5-1.7 7.4-2.9"
+          stroke-width="1.6" opacity=".42"/>
+  </g>
+</svg>
